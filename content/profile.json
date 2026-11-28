@@ -4,8 +4,8 @@
     "en": "As a software engineering student, I specialize in creating modern applications, AI agents, and robust AI infrastructures. My journey has allowed me to develop strong expertise in full-stack development and intelligent architectures."
   },
   "roles": {
-    "fr": ["Ingénieur Logiciel", "Spécialiste LLM & RAG", "Architecte de Systèmes IA"],
-    "en": ["Software Engineer", "LLM & RAG Specialist", "AI Systems Architect"]
+    "fr": ["Développeur Full-Stack", "Explorateur Technologique", "Passionné d'UI/UX"],
+    "en": ["Full-Stack Developer", "Tech Explorer", "UI/UX Lover"]
   },
   "skills": [
     "React",
@@ -13,6 +13,8 @@
     "Next.js",
     "Node.js",
     "TypeScript",
+    "Java",
+    "Python",
     "Tailwind CSS",
     "PostgreSQL",
     "MongoDB",
@@ -26,7 +28,7 @@
     "fr": "Grenoble",
     "en": "Grenoble, France"
   },
-  "email": "",
+  "email": "mayeul.deries@gmail.com",
   "whatsapp": "33699453963",
   "linkedin": "https://www.linkedin.com/in/mayeul-deries/",
   "github": "https://github.com/Mayeul-Deries"

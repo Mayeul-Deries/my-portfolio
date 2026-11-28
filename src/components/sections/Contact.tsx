@@ -15,7 +15,7 @@ export const Contact = ({ dict, profile }: Props) => {
       title: dict.contact,
       links: [
         { href: `mailto:${profile.email}`, label: dict.email, icon: Mail },
-        { href: `https://wa.me/${profile.whatsapp}`, label: dict.whatsapp, icon: MessageCircle },
+        { href: "https://wa.me/", label: dict.whatsapp, icon: MessageCircle, reversedPhone: profile.whatsapp },
       ],
     },
     {
@@ -50,9 +50,15 @@ export const Contact = ({ dict, profile }: Props) => {
               <div key={group.title} className="space-y-6">
                 <h3 className="text-base font-semibold text-green-700 dark:text-green-400">{group.title}</h3>
                 <div className="flex flex-col sm:flex-row gap-2 justify-center items-center w-full">
-                  {group.links.map(({ href, label, icon: Icon }) => (
+                  {group.links.map(({ href, label, icon: Icon, reversedPhone }) => (
                     <Button key={label} asChild variant="pill">
-                      <a href={href} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        // Runs before the browser follows the link, so the real number is only built on click.
+                        onClick={reversedPhone ? (e) => (e.currentTarget.href = href + [...reversedPhone].reverse().join("")) : undefined}
+                      >
                         <Icon className="w-4 h-4" />
                         {label}
                       </a>

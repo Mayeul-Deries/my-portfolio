@@ -52,7 +52,10 @@ export function getContent(lang: Locale) {
     .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity))
     .map(({ role, description, ...e }) => ({ ...e, role: role[lang], description: description[lang] }));
 
-  return { profile: { ...profile, bio: bio[lang], roles: roles[lang], location: location[lang] }, projects, experiences };
+  // The number is sent reversed so it never appears as-is in the HTML; Contact rebuilds it on click.
+  const whatsapp = [...profile.whatsapp].reverse().join("");
+
+  return { profile: { ...profile, whatsapp, bio: bio[lang], roles: roles[lang], location: location[lang] }, projects, experiences };
 }
 
 export type Content = ReturnType<typeof getContent>;
