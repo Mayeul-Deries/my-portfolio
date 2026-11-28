@@ -130,3 +130,18 @@
 .animate-shine {
   animation: shine 5s linear infinite;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 4rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-shine {
+    animation: none;
+  }
+}

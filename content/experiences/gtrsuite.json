@@ -1,0 +1,14 @@
+{
+  "company": "GTRsuite",
+  "type": "work",
+  "start": 2023,
+  "end": 2024,
+  "role": {
+    "fr": "Alternant développeur web full-stack",
+    "en": "Apprentice Full-Stack Web Developer"
+  },
+  "description": {
+    "fr": "Conception et développement de fonctionnalités front-end et back-end sur une application de Drive-To-Store (Vue.js, Node.js, Nest.js) dans un environnement agile.",
+    "en": "Designed and developed front-end and back-end features for a Drive-To-Store marketing platform (Vue.js, Node.js, Nest.js) within an agile environment."
+  }
+}

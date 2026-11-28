@@ -1,24 +1,11 @@
-import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
-import * as en from "../locales/en.json";
-import * as fr from "../locales/fr.json";
+import fr from "@/dictionaries/fr.json";
+import en from "@/dictionaries/en.json";
 
-i18n.use(initReactI18next).init({
-  resources: {
-    en: { translation: en },
-    fr: { translation: fr },
-  },
-  lng: localStorage.getItem("i18nextLng") || navigator.language.split("-")[0] || "fr",
-});
+export const locales = ["fr", "en"] as const;
+export type Locale = (typeof locales)[number];
+export type Dictionary = typeof fr;
+export type Localized<T> = Record<Locale, T>;
 
-export const listOfLocales = ["en", "fr"];
-
-const localeNames: { [key: string]: string } = {
-  en: "English",
-  fr: "Français",
-  // ...
-};
-
-export const getFullNamesOfLocales = (locale: string) => {
-  return localeNames[locale] || "";
-};
+export const SITE_URL = "https://mayeulderies.fr";
+export const localePath = (lang: Locale) => (lang === "fr" ? "/" : `/${lang}`);
+export const getDictionary = (lang: Locale): Dictionary => (lang === "fr" ? fr : en);

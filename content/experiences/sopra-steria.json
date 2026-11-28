@@ -1,0 +1,14 @@
+{
+  "company": "Sopra Steria",
+  "type": "work",
+  "start": 2025,
+  "end": null,
+  "role": {
+    "fr": "Alternant développeur Java",
+    "en": "Apprentice Java Developer"
+  },
+  "description": {
+    "fr": "Participation au développement du projet ARPEGE (système national d'automatisation de la gestion des arrêts maladie et des indemnités journalières pour la Sécurité Sociale) en implémentant des fonctionnalités front-end et back-end (AngularJS, Java, Python) dans un cadre agile.",
+    "en": "Contributed to the development of the ARPEGE project (a national system automating sick leave and daily allowance management for the French Social Security) by implementing front-end and back-end features (AngularJS, Java, Python) in an agile environment."
+  }
+}
