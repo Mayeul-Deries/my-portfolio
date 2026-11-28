@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ThemeScript } from "@/components/customs/ThemeScript";
 import { getDictionary, locales, localePath, SITE_URL, type Locale } from "@/lib/i18n";
 import "./globals.css";
 
@@ -8,8 +9,6 @@ type Props = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
-// Runs before paint so the saved theme applies without a flash; dark is the default.
-const themeScript = `try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")!=="light")}catch(e){}`;
 
 const isLocale = (lang: string): lang is Locale => (locales as readonly string[]).includes(lang);
 
@@ -42,10 +41,10 @@ export default async function RootLayout({ children, params }: Props & { childre
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    // suppressHydrationWarning: themeScript sets the class before React hydrates.
+    // suppressHydrationWarning: ThemeScript sets the class before React hydrates.
     <html lang={lang} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body>{children}</body>
     </html>

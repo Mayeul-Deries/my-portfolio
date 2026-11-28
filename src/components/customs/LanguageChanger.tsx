@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useOptimistic, useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FR, US } from "country-flag-icons/react/3x2";
@@ -16,12 +16,6 @@ export const LanguageChanger = ({ lang, label }: { lang: Locale; label: string }
   // Flips the flag immediately, then settles on the real locale once the new page has loaded.
   const [shown, setShown] = useOptimistic(lang);
   const target = lang === "fr" ? "en" : "fr";
-
-  // The root layout re-renders <html> with the new lang and drops the "dark" class; restore it before paint.
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle("dark", localStorage.getItem("theme") !== "light");
-  }, [lang]);
-
   return (
     <Link
       href={localePath(target)}
