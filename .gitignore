@@ -26,3 +26,6 @@ dist-ssr
 # Next.js
 .next
 next-env.d.ts
+
+# Secrets (Keystatic GitHub App keys)
+.env*

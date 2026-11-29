@@ -4,8 +4,16 @@
     "en": "As a software engineering student, I specialize in creating modern applications, AI agents, and robust AI infrastructures. My journey has allowed me to develop strong expertise in full-stack development and intelligent architectures."
   },
   "roles": {
-    "fr": ["Développeur Full-Stack", "Explorateur Technologique", "Passionné d'UI/UX"],
-    "en": ["Full-Stack Developer", "Tech Explorer", "UI/UX Lover"]
+    "fr": [
+      "Développeur Full-Stack",
+      "Explorateur Technologique",
+      "Passionné d'UI/UX"
+    ],
+    "en": [
+      "Full-Stack Developer",
+      "Tech Explorer",
+      "UI/UX Lover"
+    ]
   },
   "skills": [
     "React",

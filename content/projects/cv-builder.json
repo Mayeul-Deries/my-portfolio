@@ -1,11 +1,18 @@
 {
   "title": "CV Builder",
-  "tags": ["Frontend"],
+  "order": 2,
   "icon": "file-code",
-  "stack": ["Next.js", "TailwindCSS", "OpenAI API", "Deepl API"],
+  "tags": [
+    "Frontend"
+  ],
+  "stack": [
+    "Next.js",
+    "TailwindCSS",
+    "OpenAI API",
+    "Deepl API"
+  ],
   "github": "https://github.com/Mayeul-Deries/resume-builder",
   "demo": "https://design-cv.vercel.app/",
-  "order": 2,
   "description": {
     "fr": "Conception d'un générateur de CV optimisé pour les ATS avec aperçu en temps réel, amélioration de texte alimentée par l'IA et support multilingue.",
     "en": "Designed an ATS-optimized resume builder with real-time preview, AI-powered text enhancement, and multi-language support."

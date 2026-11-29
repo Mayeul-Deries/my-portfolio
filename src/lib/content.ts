@@ -18,7 +18,7 @@ type Experience = {
   company: string;
   type: "work" | "education";
   start: number;
-  end: number | null;
+  end?: number | null;
   role: Localized<string>;
   description: Localized<string>;
 };
@@ -50,7 +50,8 @@ export function getContent(lang: Locale) {
     .map(({ description, features, ...p }) => ({ ...p, description: description[lang], features: features[lang] }));
   const experiences = readCollection<Experience>("experiences")
     .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity))
-    .map(({ role, description, ...e }) => ({ ...e, role: role[lang], description: description[lang] }));
+    // Keystatic omits an empty end year; components expect null for "ongoing".
+    .map(({ role, description, end = null, ...e }) => ({ ...e, end, role: role[lang], description: description[lang] }));
 
   // The number is sent reversed so it never appears as-is in the HTML; Contact rebuilds it on click.
   const whatsapp = [...profile.whatsapp].reverse().join("");

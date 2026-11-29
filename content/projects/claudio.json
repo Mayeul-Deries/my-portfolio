@@ -1,10 +1,17 @@
 {
   "title": "Claudio",
-  "tags": ["Desktop App", "AI"],
-  "icon": "bot",
-  "stack": ["Python", "PyQt6", "Whisper"],
-  "github": "https://github.com/Mayeul-Deries/claudio",
   "order": 5,
+  "icon": "bot",
+  "tags": [
+    "Desktop App",
+    "AI"
+  ],
+  "stack": [
+    "Python",
+    "PyQt6",
+    "Whisper"
+  ],
+  "github": "https://github.com/Mayeul-Deries/claudio",
   "description": {
     "fr": "Outil de transcription vocale basée sur le modèle Whisper d'OpenAI, fonctionnant nativement sur Windows avec une interface utilisateur minimaliste.",
     "en": "Voice transcription tool based on OpenAI's Whisper model, running natively on Windows with a minimalist user interface."
