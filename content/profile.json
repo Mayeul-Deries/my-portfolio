@@ -1,0 +1,43 @@
+{
+  "bio": {
+    "fr": "Étudiant en ingénierie logicielle, je me spécialise dans la création d'applications modernes, d'agents d'intelligence artificielle et d'infrastructures IA robustes. Mon parcours m'a permis de développer une expertise solide en développement full-stack et en architectures intelligentes.",
+    "en": "As a software engineering student, I specialize in creating modern applications, AI agents, and robust AI infrastructures. My journey has allowed me to develop strong expertise in full-stack development and intelligent architectures."
+  },
+  "roles": {
+    "fr": [
+      "Développeur Full-Stack",
+      "Explorateur Technologique",
+      "Passionné d'UI/UX"
+    ],
+    "en": [
+      "Full-Stack Developer",
+      "Tech Explorer",
+      "UI/UX Lover"
+    ]
+  },
+  "skills": [
+    "React",
+    "Angular",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
+    "Java",
+    "Python",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "MongoDB",
+    "Git",
+    "Docker",
+    "Vercel",
+    "Render",
+    "LLMs APIs"
+  ],
+  "location": {
+    "fr": "Grenoble",
+    "en": "Grenoble, France"
+  },
+  "email": "mayeul.deries@gmail.com",
+  "whatsapp": "33699453963",
+  "linkedin": "https://www.linkedin.com/in/mayeul-deries/",
+  "github": "https://github.com/Mayeul-Deries"
+}

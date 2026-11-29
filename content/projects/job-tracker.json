@@ -1,0 +1,37 @@
+{
+  "title": "Job Tracker",
+  "order": 1,
+  "icon": "sheet",
+  "tags": [
+    "Fullstack"
+  ],
+  "stack": [
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "TailwindCSS"
+  ],
+  "github": "https://github.com/Mayeul-Deries/job-tracker",
+  "demo": "https://jobtracker-pro.vercel.app/",
+  "description": {
+    "fr": "Développement d'une application visant à simplifier et à organiser le suivi des candidatures d'emplois du point de vue des candidats.",
+    "en": "Developed an application allowing job seekers to centralize and track their job applications."
+  },
+  "features": {
+    "fr": [
+      "Authentification",
+      "Gestion des candidatures",
+      "Filtrage avancé",
+      "Interface responsive",
+      "Internationalisation"
+    ],
+    "en": [
+      "Authentication",
+      "Job Applications Management",
+      "Advanced Filtering",
+      "Responsive UI",
+      "Internationalization"
+    ]
+  }
+}

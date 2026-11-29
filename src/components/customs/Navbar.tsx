@@ -1,111 +1,93 @@
+"use client";
+
 import { Briefcase, FileText, House, Mail, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
-
+import type { Dictionary, Locale } from "@/lib/i18n";
 import { Separator } from "@/components/ui/separator";
 import { ThemeChanger } from "./ThemeChanger";
 import { LanguageChanger } from "./LanguageChanger";
-import { scrollToSection } from "@/utils/scrollToSection";
 
-export const Navbar = () => {
+type Props = { lang: Locale; dict: Dictionary["nav"] };
+
+export const Navbar = ({ lang, dict }: Props) => {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const { t } = useTranslation();
-
   const navItems = [
-    { id: "home", label: t("navbar.home"), icon: <House className="w-4 h-4" /> },
-    { id: "experiences", label: t("navbar.experiences"), icon: <Briefcase className="w-4 h-4" /> },
-    { id: "projects", label: t("navbar.projects"), icon: <FileText className="w-4 h-4" /> },
-    { id: "contact", label: t("navbar.contact"), icon: <Mail className="w-4 h-4" /> },
+    { id: "home", label: dict.home, icon: <House className="w-4 h-4" /> },
+    { id: "experiences", label: dict.experiences, icon: <Briefcase className="w-4 h-4" /> },
+    { id: "projects", label: dict.projects, icon: <FileText className="w-4 h-4" /> },
+    { id: "contact", label: dict.contact, icon: <Mail className="w-4 h-4" /> },
   ];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node) && open) {
-        setOpen(false);
-      }
+      if (open && menuRef.current && !menuRef.current.contains(event.target as Node)) setOpen(false);
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [open]);
 
   useEffect(() => {
+    const ids = ["home", "experiences", "projects", "contact"];
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      const sections = navItems.map((item) => item.id);
-      let currentSection = "home";
-
-      sections.forEach((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            currentSection = section;
-          }
-        }
+      setIsScrolled(window.scrollY > 50);
+      const current = ids.find((id) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect && rect.top <= 100 && rect.bottom >= 100;
       });
-
-      setActiveSection(currentSection);
+      setActiveSection(current ?? "home");
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const controls = (
+    <>
+      <LanguageChanger lang={lang} label={dict.language} />
+      <ThemeChanger label={dict.theme} />
+    </>
+  );
+
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-100  ${
-        isScrolled ? "bg-background/60 backdrop-blur-md py-3" : "bg-transparent py-3"
-      }`}
+      className={cn(
+        "fixed top-0 z-50 w-full py-3 transition-all duration-100",
+        isScrolled ? "bg-background/60 backdrop-blur-md" : "bg-transparent",
+      )}
     >
       <div className="container mx-auto px-4">
-        {/* Desktop */}
         <div className="hidden md:flex items-center justify-between select-none">
-          <div className="font-medium text-xl">
-            <Link to="/" onClick={(e) => scrollToSection("home", e)}>
-              Mayeul
-            </Link>
-          </div>
-
-          <div className="flex gap-8 font-light text-gray-600 dark:text-neutral-300">
+          <a href="#home" className="font-medium text-xl">
+            Mayeul
+          </a>
+          <nav className="flex gap-8 font-light text-gray-600 dark:text-neutral-300">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.id}
-                to={`#${item.id}`}
-                onClick={(e) => scrollToSection(item.id, e)}
-                className={`transition-all duration-100 ease-in-out hover:scale-105 ${activeSection === item.id ? "text-primary font-medium" : "hover:text-primary"}
-                  `}
+                href={`#${item.id}`}
+                className={cn(
+                  "transition-all duration-100 ease-in-out hover:scale-105",
+                  activeSection === item.id ? "text-primary font-medium" : "hover:text-primary",
+                )}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
-          </div>
-          <div className="flex gap-4 items-center justify-between">
-            <LanguageChanger />
-            <ThemeChanger />
-          </div>
+          </nav>
+          <div className="flex gap-4 items-center justify-between">{controls}</div>
         </div>
 
-        {/* Mobile */}
         <div className="flex md:hidden justify-between items-center p-1">
-          <div className="font-medium text-xl">
-            <Link to="/" onClick={(e) => scrollToSection("home", e)}>
-              Mayeul
-            </Link>
-          </div>
-          <Menu onClick={() => setOpen(!open)} className="cursor-pointer" />
+          <a href="#home" className="font-medium text-xl">
+            Mayeul
+          </a>
+          <button type="button" aria-label={dict.menu} aria-expanded={open} onClick={() => setOpen(!open)}>
+            <Menu />
+          </button>
         </div>
       </div>
 
@@ -117,28 +99,25 @@ export const Navbar = () => {
         )}
       >
         <div className="flex justify-end">
-          <X onClick={() => setOpen(!open)} className="m-4 cursor-pointer" />
+          <button type="button" aria-label={dict.close} onClick={() => setOpen(false)} className="m-4">
+            <X />
+          </button>
         </div>
-        <div className="flex flex-col gap-8 p-8 pt-2">
+        <nav className="flex flex-col gap-8 p-8 pt-2">
           {navItems.map((item) => (
-            <Link
+            <a
               key={item.id}
-              to={`#${item.id}`}
-              onClick={(e) => {
-                (scrollToSection(item.id, e), setOpen(false));
-              }}
-              className={`flex gap-4 items-center justify-start ${activeSection === item.id ? "text-primary" : "hover:text-primary"}`}
+              href={`#${item.id}`}
+              onClick={() => setOpen(false)}
+              className={cn("flex gap-4 items-center justify-start", activeSection === item.id ? "text-primary" : "hover:text-primary")}
             >
               {item.icon}
               {item.label}
-            </Link>
+            </a>
           ))}
           <Separator />
-          <div className="flex gap-8 justify-center items-center">
-            <LanguageChanger />
-            <ThemeChanger />
-          </div>
-        </div>
+          <div className="flex gap-8 justify-center items-center">{controls}</div>
+        </nav>
       </div>
     </header>
   );

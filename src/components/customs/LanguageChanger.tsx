@@ -1,40 +1,38 @@
-import { useTranslation } from "react-i18next";
-import { useState } from "react";
+"use client";
+
+import { useOptimistic, useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FR, US } from "country-flag-icons/react/3x2";
-import { toast } from "sonner";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export const LanguageChanger = () => {
-  const {
-    i18n: { changeLanguage, language },
-    t,
-  } = useTranslation();
+const flagClass = (visible: boolean) =>
+  `h-[1rem] w-[1rem] transition-all duration-300 ${visible ? "rotate-0 scale-100" : "rotate-90 scale-0"}`;
 
-  const [currentLanguage, setCurrentLanguage] = useState(language);
-
-  const handleChangeLanguage = () => {
-    const newLanguage = currentLanguage === "fr" ? "en" : "fr";
-    localStorage.setItem("i18nextLng", newLanguage);
-    setCurrentLanguage(newLanguage);
-    changeLanguage(newLanguage);
-    toast.success(t("navbar.languageChanged"));
-  };
-
+// Shows the current language's flag; clicking switches to the other one.
+export const LanguageChanger = ({ lang, label }: { lang: Locale; label: string }) => {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  // Flips the flag immediately, then settles on the real locale once the new page has loaded.
+  const [shown, setShown] = useOptimistic(lang);
+  const target = lang === "fr" ? "en" : "fr";
   return (
-    <a
+    <Link
+      href={localePath(target)}
+      aria-label={label}
+      aria-disabled={isPending}
+      className="relative inline-flex items-center justify-center h-4 w-8"
       onClick={(e) => {
         e.preventDefault();
-        handleChangeLanguage();
+        if (isPending) return; // ignore extra clicks while the switch is in flight
+        startTransition(() => {
+          setShown(target);
+          router.push(localePath(target), { scroll: false });
+        });
       }}
-      className="relative inline-flex items-center justify-center h-4 w-8 cursor-pointer select-none"
     >
-      <FR
-        className={`h-[1rem] w-[1rem] transition-all duration-300 ${currentLanguage === "fr" ? "rotate-0 scale-100" : "rotate-90 scale-0"}`}
-      />
-      <US
-        className={`absolute h-[1rem] w-[1rem] transition-all duration-300 ${
-          currentLanguage === "en" ? "rotate-0 scale-100" : "rotate-90 scale-0"
-        }`}
-      />
-    </a>
+      <FR className={flagClass(shown === "fr")} />
+      <US className={`absolute ${flagClass(shown === "en")}`} />
+    </Link>
   );
 };

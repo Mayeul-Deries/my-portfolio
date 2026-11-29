@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "experiences": "Expérience",
+    "projects": "Projets",
+    "contact": "Contact",
+    "language": "Langage",
+    "theme": "Changer de thème",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "hero": {
+    "skills": "Technologies & Outils",
+    "contact": "Contactez-moi",
+    "projects": "Mes projets",
+    "scroll": "Voir mon parcours"
+  },
+  "experiences": {
+    "title": "Mon parcours",
+    "present": "Présent"
+  },
+  "projects": {
+    "title": "Mes Projets",
+    "description": "Voici une sélection de projets sur lesquels j'ai travaillé, mettant en avant mes compétences en développement logiciel.",
+    "features": "Fonctionnalités clés",
+    "stack": "Stack technique",
+    "code": "Code source",
+    "demo": "Demo",
+    "no_code": "Code source confidentiel",
+    "no_demo": "Démo non disponible"
+  },
+  "contact": {
+    "title": "Prenez contact",
+    "description": "Je suis toujours ouvert à discuter de nouvelles opportunités, collaborations ou projets. N'hésitez pas à me contacter via l'un des canaux ci-dessous.",
+    "contact": "Contactez Moi",
+    "connect": "Ou connectez-vous avec moi",
+    "email": "Email",
+    "whatsapp": "Chat rapide",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "seo": {
+    "title": "Mayeul Deries | Ingénieur logiciel full-stack",
+    "description": "Portfolio de Mayeul Deries, élève ingénieur en développement logiciel à IMT Mines Alès et développeur full-stack en alternance : projets, expériences et contact.",
+    "jobTitle": "Ingénieur logiciel full-stack"
+  },
+  "footer": {
+    "rights": "Mayeul Deries. Tous droits réservés.",
+    "builtWith": "Mon portfolio | Créé avec Next.js, TailwindCSS & Motion."
+  }
+}

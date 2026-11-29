@@ -1,0 +1,39 @@
+{
+  "title": "Pharmadesk",
+  "order": 3,
+  "icon": "database",
+  "tags": [
+    "Frontend",
+    "Serverless"
+  ],
+  "stack": [
+    "Angular",
+    "Supabase",
+    "PostgreSQL",
+    "TailwindCSS"
+  ],
+  "description": {
+    "fr": "Création d'une plateforme sécurisée et conforme au RGPD pour une pharmacie, réduisant la charge administrative via le stockage de documents et la collaboration d'équipe. Développé en groupe dans le cadre d'un projet scolaire.",
+    "en": "Built a secure and GDPR-compliant platform for a pharmacy client, reducing administrative workload through document storage and team collaboration. Developed as part of a school team project."
+  },
+  "features": {
+    "fr": [
+      "Authentification",
+      "RBAC (contrôle d'accès par rôle)",
+      "Gestion de l'historique des appels aux médecins",
+      "Gestion documentaire (DMS)",
+      "Partage de connaissances entre spécialités",
+      "Interface de communication interne",
+      "Gestion et suivi des vaccins"
+    ],
+    "en": [
+      "Authentication",
+      "RBAC",
+      "Call History Management with Doctors",
+      "Document Management System (DMS)",
+      "Knowledge Sharing Between Specialties",
+      "Internal Communication Interface",
+      "Vaccine Inventory & Tracking"
+    ]
+  }
+}

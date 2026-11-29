@@ -1,0 +1,36 @@
+{
+  "title": "Lets-go lego",
+  "order": 4,
+  "icon": "toy-brick",
+  "tags": [
+    "Fullstack"
+  ],
+  "stack": [
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Styled Components"
+  ],
+  "github": "https://github.com/BerriatMagasin/letsgo-lego",
+  "description": {
+    "fr": "Création d'une plateforme d'enchères en ligne en temps réel dédiée aux fans de Lego, permettant d'acheter, vendre et enchérir sur des produits uniques. Développé en équipe dans le cadre d'un projet scolaire.",
+    "en": "Created an online real-time auction platform for Lego lovers, allowing them to buy, sell, and bid on unique Lego products. Developed as part of a school team project."
+  },
+  "features": {
+    "fr": [
+      "Authentification",
+      "Enchères en temps réel",
+      "RBAC (contrôle d'accès par rôle)",
+      "Gestion des transactions",
+      "WebSocket"
+    ],
+    "en": [
+      "Authentication",
+      "Real-time Bidding",
+      "RBAC",
+      "Transaction Management",
+      "WebSocket"
+    ]
+  }
+}

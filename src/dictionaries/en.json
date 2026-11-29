@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "home": "Home",
+    "experiences": "Experiences",
+    "projects": "Projects",
+    "contact": "Contact",
+    "language": "Language",
+    "theme": "Toggle theme",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "skills": "Main stack & Tools",
+    "contact": "Contact Me",
+    "projects": "My Projects",
+    "scroll": "See my journey"
+  },
+  "experiences": {
+    "title": "My Journey",
+    "present": "Present"
+  },
+  "projects": {
+    "title": "My Projects",
+    "description": "Here is a selection of projects I have worked on, showcasing my skills in software development.",
+    "features": "Key Features",
+    "stack": "Tech Stack",
+    "code": "Source code",
+    "demo": "Demo",
+    "no_code": "Confidential source code",
+    "no_demo": "Demo not available"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "description": "I'm always open to discussing new opportunities, collaborations, or projects. Feel free to reach out through one of the channels below.",
+    "contact": "Contact Me",
+    "connect": "Or connect with Me",
+    "email": "Email",
+    "whatsapp": "Quick Chat",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "seo": {
+    "title": "Mayeul Deries | Full-Stack Software Engineer",
+    "description": "Portfolio of Mayeul Deries, software engineering student at IMT Mines Alès and full-stack apprentice developer: projects, experience and contact.",
+    "jobTitle": "Full-Stack Software Engineer"
+  },
+  "footer": {
+    "rights": "Mayeul Deries. All rights reserved.",
+    "builtWith": "My portfolio | Built with Next.js, TailwindCSS & Motion."
+  }
+}
