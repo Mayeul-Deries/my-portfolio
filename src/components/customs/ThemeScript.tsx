@@ -2,8 +2,12 @@
 
 import { useLayoutEffect } from "react";
 
-// Dark is the default; "light" is only stored when the user picks it.
-const applyTheme = () => document.documentElement.classList.toggle("dark", localStorage.getItem("theme") !== "light");
+// The user's saved choice wins; otherwise follow the OS/browser preference.
+const applyTheme = () => {
+  const saved = localStorage.getItem("theme");
+  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle("dark", dark);
+};
 const inline = `try{(${applyTheme})()}catch(e){}`;
 
 // The server-rendered script applies the theme before first paint.
