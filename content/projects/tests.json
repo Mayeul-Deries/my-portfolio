@@ -1,0 +1,22 @@
+{
+  "title": "tests",
+  "order": 1,
+  "icon": "sheet",
+  "tags": [
+    "etest"
+  ],
+  "stack": [],
+  "github": "stststs",
+  "description": {
+    "fr": "etsteetest",
+    "en": "sssstr"
+  },
+  "features": {
+    "fr": [
+      "etst"
+    ],
+    "en": [
+      "stes<t"
+    ]
+  }
+}
