@@ -21,6 +21,10 @@ type Props = { dict: Dictionary["experiences"]; experiences: Content["experience
 export const Experiences = ({ dict, experiences }: Props) => {
   const period = (start: number, end: number | null) =>
     end === null ? `${start} - ${dict.present}` : start === end ? `${start}` : `${start} - ${end}`;
+  const groups = [
+    { type: "work", title: dict.work, Icon: Briefcase },
+    { type: "education", title: dict.education, Icon: GraduationCap },
+  ].map((g) => ({ ...g, items: experiences.filter((e) => e.type === g.type) }));
 
   return (
     <section id="experiences" className="py-24 px-6 bg-muted/30">
@@ -34,44 +38,51 @@ export const Experiences = ({ dict, experiences }: Props) => {
         >
           <h2 className="text-4xl md:text-5xl font-bold text-balance text-center">{dict.title}</h2>
 
-          <div className="relative min-h-full">
-            <motion.div
-              initial={{ scaleY: 0, opacity: 0 }}
-              whileInView={{ scaleY: 1, opacity: 1 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
-              viewport={{ once: true }}
-              className="hidden sm:block absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-primary/50 origin-top"
-            />
+          {groups.map(({ type, title, Icon, items }) => (
+            <div key={type} className="space-y-6">
+              <h3 className="flex items-center gap-2 text-2xl font-semibold">
+                <Icon className="h-6 w-6 text-primary" />
+                {title}
+              </h3>
+              <div className="relative min-h-full">
+                <motion.div
+                  initial={{ scaleY: 0, opacity: 0 }}
+                  whileInView={{ scaleY: 1, opacity: 1 }}
+                  transition={{ duration: 1.2, ease: "easeOut" }}
+                  viewport={{ once: true }}
+                  className="hidden sm:block absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-primary/50 origin-top"
+                />
 
-            <div className="space-y-8">
-              {experiences.map((exp) => {
-                const Icon = exp.type === "education" ? GraduationCap : Briefcase;
-                return (
-                  <motion.div key={exp.company} variants={itemVariants} className="relative sm:pl-20">
-                    <div className="hidden sm:block absolute left-6 top-6 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-lg" />
+                <div className="space-y-8">
+                  {items.map((exp) => {
+                    return (
+                      <motion.div key={exp.company} variants={itemVariants} className="relative sm:pl-20">
+                        <div className="hidden sm:block absolute left-6 top-6 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-lg" />
 
-                    <Card className="w-full p-6 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 border-2 border-border/50 hover:border-green-700/50 bg-card/80 backdrop-blur-sm">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                          <Icon className="h-6 w-6" />
-                        </div>
-                        <div className="flex-1 space-y-2">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="text-xl font-bold text-foreground">{exp.company}</h3>
-                            <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
-                              {period(exp.start, exp.end)}
-                            </span>
+                        <Card className="w-full p-6 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 border-2 border-border/50 hover:border-green-700/50 bg-card/80 backdrop-blur-sm">
+                          <div className="flex items-start gap-4">
+                            <div className="p-3 rounded-lg bg-primary/10 text-primary">
+                              <Icon className="h-6 w-6" />
+                            </div>
+                            <div className="flex-1 space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h3 className="text-xl font-bold text-foreground">{exp.company}</h3>
+                                <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
+                                  {period(exp.start, exp.end)}
+                                </span>
+                              </div>
+                              <p className="text-base font-medium text-muted-foreground">{exp.role}</p>
+                              <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{exp.description}</p>
+                            </div>
                           </div>
-                          <p className="text-base font-medium text-muted-foreground">{exp.role}</p>
-                          <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{exp.description}</p>
-                        </div>
-                      </div>
-                    </Card>
-                  </motion.div>
-                );
-              })}
+                        </Card>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </motion.div>
       </div>
     </section>
