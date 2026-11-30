@@ -17,6 +17,8 @@
   },
   "experiences": {
     "title": "Mon parcours",
+    "work": "Expérience professionnelle",
+    "education": "Formation",
     "present": "Présent"
   },
   "projects": {
