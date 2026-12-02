@@ -25,7 +25,7 @@ Content moves from `content/*.json` (Keystatic, GitHub storage, one commit and r
 `signInWithOtp` with `shouldCreateUser: false` (the admin user is created once in the dashboard) plus an `ADMIN_EMAIL` allowlist, checked in three places: the proxy (optimistic redirect), `requireAdmin()` at the top of every admin page, and every Server Action. No GitHub OAuth app to configure. Limit: the link must be opened in the browser that requested it (PKCE).
 
 ### 2026-12-02 — Data access server-side only, with the secret key
-RLS is enabled on every table with no policies, so the Supabase Data API exposes nothing, even with the publishable key. The WhatsApp number is therefore only readable by the server. The publishable key is used for auth only, server-side; there is no `NEXT_PUBLIC_*` variable.
+RLS is enabled on every table with no policies, so the Supabase Data API exposes nothing, even with the publishable key. The WhatsApp number is therefore only readable by the server. The publishable key is used for auth only, server-side; there is no `NEXT_PUBLIC_*` variable. The Supabase security advisor therefore reports `rls_enabled_no_policy` (INFO) on the three tables: this is intended, not a finding to fix.
 
 ### 2026-12-02 — Localized fields as `jsonb` `{ fr, en }`
 Same shape as the existing `Localized<T>`, so components barely change. The shape is enforced by Zod at write time (the admin is the single write path).
