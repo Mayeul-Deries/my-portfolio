@@ -58,3 +58,32 @@ export const parseProject = (fd: FormData) =>
     github_url: optionalText(fd, "github_url"),
     demo_url: optionalText(fd, "demo_url"),
   });
+
+// <input type="month"> gives YYYY-MM; rows store the 1st of the month.
+const month = z.string().regex(/^\d{4}-\d{2}$/, "Mois requis").transform((m) => `${m}-01`);
+
+export const experienceSchema = z
+  .object({
+    organization: required,
+    kind: z.enum(["work", "education"], { error: "Type inconnu" }),
+    role: requiredLocalized,
+    description: requiredLocalized,
+    achievements: stringLines,
+    start_date: month,
+    end_date: month.nullable(),
+  })
+  .refine((e) => e.end_date === null || e.end_date >= e.start_date, { path: ["end_date"], error: "La fin doit suivre le début." });
+
+export const parseExperience = (fd: FormData) => {
+  const ongoing = fd.get("ongoing") === "on";
+  return experienceSchema.safeParse({
+    organization: text(fd, "organization"),
+    kind: text(fd, "kind"),
+    role: localized(fd, "role"),
+    description: localized(fd, "description"),
+    achievements: localizedLines(fd, "achievements"),
+    start_date: text(fd, "start"),
+    // Ongoing clears the end date; otherwise an empty end fails the month check.
+    end_date: ongoing ? null : text(fd, "end"),
+  });
+};

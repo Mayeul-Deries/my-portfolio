@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseProject } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseProject } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -62,5 +62,43 @@ describe("parseProject", () => {
 
   it("rejects an unknown icon", () => {
     expect(parseProject(form({ ...validProject, icon: "rocket" })).success).toBe(false);
+  });
+});
+
+const validExperience = {
+  organization: "Acme",
+  kind: "work",
+  role_fr: "Dev",
+  role_en: "Dev",
+  description_fr: "D",
+  description_en: "D",
+  achievements_fr: "A\nB",
+  start: "2024-09",
+  end: "2025-06",
+};
+
+describe("parseExperience", () => {
+  it("converts months to the 1st of the month", () => {
+    const r = parseExperience(form(validExperience));
+    expect(r.data).toMatchObject({ start_date: "2024-09-01", end_date: "2025-06-01", achievements: { fr: ["A", "B"], en: [] } });
+  });
+
+  it("stores a null end date when ongoing, whatever the end field holds", () => {
+    expect(parseExperience(form({ ...validExperience, ongoing: "on", end: "2020-01" })).data?.end_date).toBeNull();
+  });
+
+  it("rejects an end before the start", () => {
+    const r = parseExperience(form({ ...validExperience, end: "2024-08" }));
+    expect(r.success).toBe(false);
+    expect(fieldErrors(r.error!).end_date).toBeDefined();
+  });
+
+  it("requires an end date when not ongoing", () => {
+    const r = parseExperience(form({ ...validExperience, end: "" }));
+    expect(fieldErrors(r.error!).end_date).toBeDefined();
+  });
+
+  it("accepts the same start and end month", () => {
+    expect(parseExperience(form({ ...validExperience, end: "2024-09" })).success).toBe(true);
   });
 });
