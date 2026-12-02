@@ -7,9 +7,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Content } from "@/lib/content";
 import type { Dictionary } from "@/lib/i18n";
+import type { ProjectIcon } from "@/lib/schemas";
 
-// Icon names stored in content files; unknown names fall back to a folder.
-const icons: Record<string, LucideIcon> = { sheet: Sheet, "file-code": FileCode, database: Database, "toy-brick": ToyBrick, bot: Bot };
+// Icon names stored in the database; satisfies keeps this map in sync with the admin's choices.
+const icons: Record<string, LucideIcon> = {
+  folder: Folder,
+  sheet: Sheet,
+  "file-code": FileCode,
+  database: Database,
+  "toy-brick": ToyBrick,
+  bot: Bot,
+} satisfies Record<ProjectIcon, LucideIcon>;
 
 const containerVariants = {
   hidden: { opacity: 0 },
