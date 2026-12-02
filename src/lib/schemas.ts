@@ -87,3 +87,32 @@ export const parseExperience = (fd: FormData) => {
     end_date: ongoing ? null : text(fd, "end"),
   });
 };
+
+const requiredUrl = z.url({ protocol: /^https?$/, error: "URL http(s) invalide" });
+const nonEmptyLines = z.array(z.string()).min(1, "Au moins une ligne");
+
+export const profileSchema = z.object({
+  bio: requiredLocalized,
+  roles: z.object({ fr: nonEmptyLines, en: nonEmptyLines }),
+  skills: z.array(z.string()),
+  location: requiredLocalized,
+  availability: optionalLocalized,
+  email: z.email({ error: "Email invalide" }),
+  // Digits only, country code included: Contact builds the wa.me link from it.
+  whatsapp: z.string().regex(/^\d{8,15}$/, "8 à 15 chiffres, indicatif inclus, sans + ni espaces"),
+  linkedin_url: requiredUrl,
+  github_url: requiredUrl,
+});
+
+export const parseProfile = (fd: FormData) =>
+  profileSchema.safeParse({
+    bio: localized(fd, "bio"),
+    roles: localizedLines(fd, "roles"),
+    skills: lines(fd, "skills"),
+    location: localized(fd, "location"),
+    availability: localized(fd, "availability"),
+    email: text(fd, "email"),
+    whatsapp: text(fd, "whatsapp"),
+    linkedin_url: text(fd, "linkedin_url"),
+    github_url: text(fd, "github_url"),
+  });

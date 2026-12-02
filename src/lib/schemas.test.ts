@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseExperience, parseProject } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseProfile, parseProject } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -100,5 +100,38 @@ describe("parseExperience", () => {
 
   it("accepts the same start and end month", () => {
     expect(parseExperience(form({ ...validExperience, end: "2024-09" })).success).toBe(true);
+  });
+});
+
+const validProfile = {
+  bio_fr: "Bio",
+  bio_en: "Bio",
+  roles_fr: "Dev",
+  roles_en: "Dev",
+  skills: "TS\nReact",
+  location_fr: "Grenoble",
+  location_en: "Grenoble",
+  email: "a@b.co",
+  whatsapp: "33612345678",
+  linkedin_url: "https://linkedin.com/in/x",
+  github_url: "https://github.com/x",
+};
+
+describe("parseProfile", () => {
+  it("parses a valid form with no availability", () => {
+    const r = parseProfile(form(validProfile));
+    expect(r.data).toMatchObject({ skills: ["TS", "React"], availability: null, whatsapp: "33612345678" });
+  });
+
+  it("rejects a formatted WhatsApp number", () => {
+    for (const whatsapp of ["+33612345678", "06 12 34 56 78", "1234"]) {
+      expect(fieldErrors(parseProfile(form({ ...validProfile, whatsapp })).error!).whatsapp).toBeDefined();
+    }
+  });
+
+  it("requires at least one role per language and a valid email", () => {
+    const errors = fieldErrors(parseProfile(form({ ...validProfile, roles_en: "", email: "nope" })).error!);
+    expect(errors.roles).toBeDefined();
+    expect(errors.email).toBeDefined();
   });
 });
