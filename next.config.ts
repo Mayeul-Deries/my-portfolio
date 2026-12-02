@@ -4,7 +4,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Image uploads (4 MB max) go through Server Actions.
   experimental: { serverActions: { bodySizeLimit: "5mb" } },
-  images: { remotePatterns: [new URL(`${process.env.SUPABASE_URL}/storage/v1/object/public/**`)] },
+  // CI runs typegen without Supabase env: no URL means no remote images instead of a crash.
+  images: {
+    remotePatterns: process.env.SUPABASE_URL ? [new URL(`${process.env.SUPABASE_URL}/storage/v1/object/public/**`)] : [],
+  },
   // No strict CSP: the inline JSON-LD and ThemeScript would need nonces, i.e. dynamic rendering (see docs/decisions.md).
   async headers() {
     return [
