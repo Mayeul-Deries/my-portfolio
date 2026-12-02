@@ -10,7 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 export default async function Page({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const dict = getDictionary(lang);
-  const { profile, projects, experiences } = getContent(lang);
+  const { profile, projects, experiences } = await getContent(lang);
 
   // One consistent identity for Google: same name, title and profiles everywhere.
   const jsonLd = {
@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
       <Navbar lang={lang} dict={dict.nav} />
       <main>
         <Hero dict={dict.hero} profile={profile} />
-        <Experiences dict={dict.experiences} experiences={experiences} />
+        <Experiences lang={lang} dict={dict.experiences} experiences={experiences} />
         <Projects dict={dict.projects} projects={projects} />
         <Contact dict={dict.contact} profile={profile} />
       </main>

@@ -4,7 +4,7 @@ import { easeOut, motion } from "framer-motion";
 import { Briefcase, GraduationCap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import type { Content } from "@/lib/content";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
 const containerVariants = {
   hidden: { opacity: 0, y: 50 },
@@ -16,11 +16,14 @@ const itemVariants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: easeOut } },
 };
 
-type Props = { dict: Dictionary["experiences"]; experiences: Content["experiences"] };
+type Props = { lang: Locale; dict: Dictionary["experiences"]; experiences: Content["experiences"] };
 
-export const Experiences = ({ dict, experiences }: Props) => {
-  const period = (start: number, end: number | null) =>
-    end === null ? `${start} - ${dict.present}` : start === end ? `${start}` : `${start} - ${end}`;
+export const Experiences = ({ lang, dict, experiences }: Props) => {
+  // UTC: the dates are calendar days, a local timezone could shift them to the previous month.
+  const month = new Intl.DateTimeFormat(lang, { month: "short", year: "numeric", timeZone: "UTC" });
+  const fmt = (date: string) => month.format(new Date(date));
+  const period = (start: string, end: string | null) =>
+    end === null ? `${fmt(start)} - ${dict.present}` : start === end ? fmt(start) : `${fmt(start)} - ${fmt(end)}`;
   const groups = [
     { type: "work", title: dict.work, Icon: Briefcase },
     { type: "education", title: dict.education, Icon: GraduationCap },
@@ -56,7 +59,7 @@ export const Experiences = ({ dict, experiences }: Props) => {
                 <div className="space-y-8">
                   {items.map((exp) => {
                     return (
-                      <motion.div key={exp.company} variants={itemVariants} className="relative sm:pl-20">
+                      <motion.div key={exp.company + exp.start} variants={itemVariants} className="relative sm:pl-20">
                         <div className="hidden sm:block absolute left-6 top-6 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-lg" />
 
                         <Card className="w-full p-6 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 border-2 border-border/50 hover:border-green-700/50 bg-card/80 backdrop-blur-sm">

@@ -1,0 +1,83 @@
+import { describe, expect, it, vi } from "vitest";
+import { localize, type ExperienceRow, type ProfileRow, type ProjectRow } from "./content";
+
+// localize is pure; keep the Supabase client (and its server-only guard) out of the test.
+vi.mock("./db", () => ({ db: {} }));
+
+const l = (fr: string, en = `${fr}-en`) => ({ fr, en });
+
+const project = (title: string, sort_order: number): ProjectRow => ({
+  id: title,
+  title: l(title),
+  description: l("desc"),
+  role: null,
+  context: null,
+  result: null,
+  features: { fr: ["f"], en: ["f-en"] },
+  tags: [],
+  stack: [],
+  icon: "bot",
+  github_url: null,
+  demo_url: "https://demo.test",
+  image_path: null,
+  sort_order,
+  published: true,
+});
+
+const experience = (organization: string, start_date: string, end_date: string | null): ExperienceRow => ({
+  id: organization,
+  organization,
+  kind: "work",
+  role: l("role"),
+  description: l("desc"),
+  achievements: { fr: [], en: [] },
+  start_date,
+  end_date,
+  published: true,
+});
+
+const profile: ProfileRow = {
+  id: 1,
+  bio: l("bio"),
+  roles: { fr: ["Dev"], en: ["Dev-en"] },
+  skills: ["TS"],
+  location: l("Grenoble"),
+  availability: null,
+  email: "a@b.c",
+  whatsapp: "33612345678",
+  linkedin_url: "https://linkedin.test",
+  github_url: "https://github.test",
+  cv_path: null,
+};
+
+const rows = {
+  projects: [project("B", 2), project("A", 1), project("C", 3)],
+  experiences: [
+    experience("old", "2021-09-01", "2023-06-01"),
+    experience("done", "2024-09-01", "2025-06-01"),
+    experience("ongoing", "2024-09-01", null),
+    experience("newest", "2025-09-01", "2026-01-01"),
+  ],
+  profile,
+};
+
+describe("localize", () => {
+  it("sorts projects by sort_order", () => {
+    expect(localize(rows, "fr").projects.map((p) => p.title)).toEqual(["A", "B", "C"]);
+  });
+
+  it("sorts experiences newest first, ongoing before finished on equal start", () => {
+    expect(localize(rows, "fr").experiences.map((e) => e.company)).toEqual(["newest", "ongoing", "done", "old"]);
+  });
+
+  it("picks the requested language and keeps the component keys", () => {
+    const { projects, experiences, profile: p } = localize(rows, "en");
+    expect(projects[0]).toMatchObject({ title: "A-en", description: "desc-en", features: ["f-en"], github: null, demo: "https://demo.test" });
+    expect(experiences[0]).toMatchObject({ role: "role-en", type: "work", start: "2025-09-01", end: "2026-01-01" });
+    expect(p).toMatchObject({ bio: "bio-en", roles: ["Dev-en"], location: "Grenoble-en", linkedin: "https://linkedin.test" });
+  });
+
+  it("reverses the WhatsApp number", () => {
+    expect(localize(rows, "fr").profile.whatsapp).toBe("87654321633");
+  });
+});

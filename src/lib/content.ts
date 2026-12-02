@@ -1,62 +1,102 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Locale, Localized } from "@/lib/i18n";
+import { db } from "./db";
 
-type Project = {
-  title: string;
-  order: number;
-  tags: string[];
-  icon: string;
-  stack: string[];
-  github?: string;
-  demo?: string;
+export type ProjectRow = {
+  id: string;
+  title: Localized<string>;
   description: Localized<string>;
+  role: Localized<string> | null;
+  context: Localized<string> | null;
+  result: Localized<string> | null;
   features: Localized<string[]>;
+  tags: string[];
+  stack: string[];
+  icon: string;
+  github_url: string | null;
+  demo_url: string | null;
+  image_path: string | null;
+  sort_order: number;
+  published: boolean;
 };
 
-type Experience = {
-  company: string;
-  type: "work" | "education";
-  start: number;
-  end?: number | null;
+export type ExperienceRow = {
+  id: string;
+  organization: string;
+  kind: "work" | "education";
   role: Localized<string>;
   description: Localized<string>;
+  achievements: Localized<string[]>;
+  start_date: string; // YYYY-MM-DD
+  end_date: string | null; // null = ongoing
+  published: boolean;
 };
 
-type Profile = {
+export type ProfileRow = {
+  id: 1;
   bio: Localized<string>;
   roles: Localized<string[]>;
   skills: string[];
   location: Localized<string>;
+  availability: Localized<string> | null;
   email: string;
   whatsapp: string;
-  linkedin: string;
-  github: string;
+  linkedin_url: string;
+  github_url: string;
+  cv_path: string | null;
 };
 
-const dir = path.join(process.cwd(), "content");
-const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
-const readCollection = <T>(name: string): T[] =>
-  fs
-    .readdirSync(path.join(dir, name))
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => readJson<T>(path.join(name, f)));
+type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };
 
-// Content files hold both languages; components only ever see the strings of the current one.
-export function getContent(lang: Locale) {
-  const { bio, roles, location, ...profile } = readJson<Profile>("profile.json");
-  const projects = readCollection<Project>("projects")
-    .sort((a, b) => a.order - b.order)
-    .map(({ description, features, ...p }) => ({ ...p, description: description[lang], features: features[lang] }));
-  const experiences = readCollection<Experience>("experiences")
-    .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity))
-    // Keystatic omits an empty end year; components expect null for "ongoing".
-    .map(({ role, description, end = null, ...e }) => ({ ...e, end, role: role[lang], description: description[lang] }));
-
-  // The number is sent reversed so it never appears as-is in the HTML; Contact rebuilds it on click.
-  const whatsapp = [...profile.whatsapp].reverse().join("");
-
-  return { profile: { ...profile, whatsapp, bio: bio[lang], roles: roles[lang], location: location[lang] }, projects, experiences };
+// Rows hold both languages; components only ever see the strings of the current one.
+export function localize({ projects, experiences, profile }: Rows, lang: Locale) {
+  return {
+    profile: {
+      bio: profile.bio[lang],
+      roles: profile.roles[lang],
+      skills: profile.skills,
+      location: profile.location[lang],
+      email: profile.email,
+      // The number is sent reversed so it never appears as-is in the HTML; Contact rebuilds it on click.
+      whatsapp: [...profile.whatsapp].reverse().join(""),
+      linkedin: profile.linkedin_url,
+      github: profile.github_url,
+    },
+    projects: [...projects]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((p) => ({
+        title: p.title[lang],
+        description: p.description[lang],
+        features: p.features[lang],
+        tags: p.tags,
+        stack: p.stack,
+        icon: p.icon,
+        github: p.github_url,
+        demo: p.demo_url,
+      })),
+    experiences: [...experiences]
+      // Newest first; on equal start, ongoing ("9999") before finished.
+      .sort((a, b) => b.start_date.localeCompare(a.start_date) || (b.end_date ?? "9999").localeCompare(a.end_date ?? "9999"))
+      .map((e) => ({
+        company: e.organization,
+        type: e.kind,
+        role: e.role[lang],
+        description: e.description[lang],
+        start: e.start_date,
+        end: e.end_date,
+      })),
+  };
 }
 
-export type Content = ReturnType<typeof getContent>;
+export async function getContent(lang: Locale) {
+  const [projects, experiences, profile] = await Promise.all([
+    db.from("projects").select("*").eq("published", true),
+    db.from("experiences").select("*").eq("published", true),
+    db.from("profile").select("*").single(),
+  ]);
+  // Fail the build rather than publish an empty page.
+  const error = projects.error ?? experiences.error ?? profile.error;
+  if (error) throw new Error(`Failed to load content: ${error.message}`);
+  return localize({ projects: projects.data!, experiences: experiences.data!, profile: profile.data }, lang);
+}
+
+export type Content = ReturnType<typeof localize>;
