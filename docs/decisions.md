@@ -44,3 +44,6 @@ The repo is public, the number may already have been collected, and a force-push
 
 ### 2026-12-02 — Two phases
 Phase 1: data + admin with the current design, plus tooling and security headers (they protect the CRUD code). Phase 2: visual redesign, accessibility fixes (menu `inert`/Escape/focus, `MotionConfig reducedMotion="user"`, H1 and bio visible without JS) and display of the new fields (role, context, result, image, CV, availability). Accessibility fixes wait for phase 2 because those components will be rewritten; fixing them twice is wasted work.
+
+### 2026-12-02 — Security headers without a strict CSP
+Every response gets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` and a `Permissions-Policy` that disables camera, microphone and geolocation. No strict Content-Security-Policy: the inline JSON-LD and `ThemeScript` would need per-request nonces, which force dynamic rendering and break the static site. HSTS is already sent by Vercel.
