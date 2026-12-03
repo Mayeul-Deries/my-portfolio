@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/admin/login", "/admin/auth/callback"];
+const PUBLIC_PATHS = ["/admin/login"];
 
 // Refreshes the session cookie and redirects anonymous visitors. Optimistic only: requireAdmin() does the real check.
 export async function proxy(request: NextRequest) {

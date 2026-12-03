@@ -5,7 +5,7 @@ Personal portfolio of Mayeul Deries: French at `/`, English at `/en`.
 ## Stack
 
 - Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript
-- Supabase: Postgres (content), Storage (images, CV), Auth (admin magic link)
+- Supabase: Postgres (content), Storage (images, CV), Auth (admin email + password)
 - Zod (form validation), Vitest (tests), ESLint
 - Hosted on Vercel
 
@@ -38,12 +38,12 @@ pnpm build
 
 ## Admin
 
-Go to `/admin`, enter the admin email and open the magic link **in the same browser** (PKCE). Projects, experiences and the profile are edited there; each save is live immediately.
+Go to `/admin` and sign in with the admin email and password. Projects, experiences and the profile are edited there; each save is live immediately.
 
 One-time Supabase setup:
 
-1. Auth → URL Configuration: add `http://localhost:3000/admin/auth/callback` and `https://<production domain>/admin/auth/callback` to the redirect URLs.
-2. Auth → Users: create (or invite) the user whose email is `ADMIN_EMAIL`. Sign-ups are never created from the login form.
+1. Auth → Users: create the user whose email is `ADMIN_EMAIL`, with a password. The login form never creates accounts.
+2. Auth → Sign In / Providers: turn off "Allow new users to sign up". Other accounts are refused anyway, but there is no reason to let them exist.
 
 ## Database
 

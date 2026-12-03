@@ -47,3 +47,6 @@ Phase 1: data + admin with the current design, plus tooling and security headers
 
 ### 2026-12-02 — Security headers without a strict CSP
 Every response gets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` and a `Permissions-Policy` that disables camera, microphone and geolocation. No strict Content-Security-Policy: the inline JSON-LD and `ThemeScript` would need per-request nonces, which force dynamic rendering and break the static site. HSTS is already sent by Vercel.
+
+### 2026-12-03 — Admin auth by email and password (supersedes the magic link)
+`signInWithPassword` on the single Supabase account whose email is `ADMIN_EMAIL`. The form rejects any other email before calling Supabase, and `requireAdmin()` still checks the email on every page and Server Action. Chosen over the magic link for convenience: no email round trip and no same-browser constraint. Trade-off: a password that can leak or be guessed (Supabase rate-limits attempts); someone with access to the mailbox can reset it either way. The `/admin/auth/callback` route is removed. Public sign-ups should be disabled in the Supabase dashboard.
