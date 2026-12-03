@@ -2,5 +2,3 @@ dist/
 .next/
 node-modules/
 pnpm-lock.yaml
-# Written by Keystatic in its own format
-content/

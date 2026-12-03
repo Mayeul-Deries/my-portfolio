@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ThemeScript } from "@/components/customs/ThemeScript";
 import { getDictionary, locales, localePath, SITE_URL, type Locale } from "@/lib/i18n";
-import "./globals.css";
+import "../globals.css";
 
 type Props = { params: Promise<{ lang: string }> };
 

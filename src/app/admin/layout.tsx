@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ThemeScript } from "@/components/customs/ThemeScript";
+import { signOut } from "./actions";
+import "../globals.css";
+
+export const metadata: Metadata = {
+  title: "Admin",
+  robots: { index: false, follow: false },
+  icons: { icon: "/lettre-m.svg" },
+};
+
+const links = [
+  { href: "/admin/projects", label: "Projets" },
+  { href: "/admin/experiences", label: "Expériences" },
+  { href: "/admin/profile", label: "Profil" },
+  { href: "/", label: "Voir le site" },
+];
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return (
+    // suppressHydrationWarning: ThemeScript sets the class before React hydrates.
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <header className="border-b">
+          <nav aria-label="Admin" className="mx-auto flex max-w-4xl flex-wrap items-center gap-4 px-6 py-4 text-sm">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="font-medium hover:text-primary">
+                {l.label}
+              </Link>
+            ))}
+            <form action={signOut} className="ml-auto">
+              <button type="submit" className="text-muted-foreground hover:text-foreground">
+                Déconnexion
+              </button>
+            </form>
+          </nav>
+        </header>
+        <main className="mx-auto max-w-4xl px-6 py-8">{children}</main>
+      </body>
+    </html>
+  );
+}
