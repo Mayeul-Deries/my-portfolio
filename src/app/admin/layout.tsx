@@ -14,7 +14,6 @@ const links = [
   { href: "/admin/projects", label: "Projets" },
   { href: "/admin/experiences", label: "Expériences" },
   { href: "/admin/profile", label: "Profil" },
-  { href: "/", label: "Voir le site" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -32,6 +31,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 {l.label}
               </Link>
             ))}
+            {/* Plain link: the site is another root layout (full reload anyway), and <Link> RSC-fetches the rewritten "/", which 404s. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/" className="font-medium hover:text-primary">
+              Voir le site
+            </a>
             <form action={signOut} className="ml-auto">
               <button type="submit" className="text-muted-foreground hover:text-foreground">
                 Déconnexion
