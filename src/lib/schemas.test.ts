@@ -144,6 +144,7 @@ const validProfile = {
   skills: "TS\nReact",
   location_fr: "Grenoble",
   location_en: "Grenoble",
+  availability_status: "available",
   email: "a@b.co",
   whatsapp: "33612345678",
   linkedin_url: "https://linkedin.com/in/x",
@@ -151,9 +152,15 @@ const validProfile = {
 };
 
 describe("parseProfile", () => {
-  it("parses a valid form with no availability", () => {
+  it("parses a valid form with no headline or booking link", () => {
     const r = parseProfile(form(validProfile));
-    expect(r.data).toMatchObject({ skills: ["TS", "React"], availability: null, whatsapp: "33612345678" });
+    expect(r.data).toMatchObject({ skills: ["TS", "React"], headline: null, booking_url: null, whatsapp: "33612345678" });
+  });
+
+  it("rejects an unknown availability or a non-http booking link", () => {
+    const errors = fieldErrors(parseProfile(form({ ...validProfile, availability_status: "busy", booking_url: "javascript:alert(1)" })).error!);
+    expect(errors.availability_status).toBeDefined();
+    expect(errors.booking_url).toBeDefined();
   });
 
   it("rejects a formatted WhatsApp number", () => {

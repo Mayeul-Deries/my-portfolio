@@ -1,6 +1,6 @@
 import type { Locale, Localized } from "@/lib/i18n";
 import { db } from "./db";
-import type { ProjectKind } from "./schemas";
+import type { AvailabilityStatus, ProjectKind } from "./schemas";
 
 export type ProjectRow = {
   id: string;
@@ -51,6 +51,9 @@ export type ProfileRow = {
   linkedin_url: string;
   github_url: string;
   cv_path: string | null;
+  headline: Localized<string> | null;
+  availability_status: AvailabilityStatus;
+  booking_url: string | null;
 };
 
 type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };

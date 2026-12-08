@@ -134,12 +134,17 @@ export const parseExperience = (fd: FormData) => {
 const requiredUrl = z.url({ protocol: /^https?$/, error: "URL http(s) invalide" });
 const nonEmptyLines = z.array(z.string()).min(1, "Au moins une ligne");
 
+export const availabilityStatuses = { available: "Disponible", unavailable: "Complet" } as const;
+export type AvailabilityStatus = keyof typeof availabilityStatuses;
+
 export const profileSchema = z.object({
   bio: requiredLocalized,
   roles: z.object({ fr: nonEmptyLines, en: nonEmptyLines }),
   skills: z.array(z.string()),
   location: requiredLocalized,
-  availability: optionalLocalized,
+  headline: optionalLocalized,
+  availability_status: z.enum(["available", "unavailable"], { error: "Statut inconnu" }),
+  booking_url: optionalUrl,
   email: z.email({ error: "Email invalide" }),
   // Digits only, country code included: Contact builds the wa.me link from it.
   whatsapp: z.string().regex(/^\d{8,15}$/, "8 à 15 chiffres, indicatif inclus, sans + ni espaces"),
@@ -153,7 +158,9 @@ export const parseProfile = (fd: FormData) =>
     roles: localizedLines(fd, "roles"),
     skills: lines(fd, "skills"),
     location: localized(fd, "location"),
-    availability: localized(fd, "availability"),
+    headline: localized(fd, "headline"),
+    availability_status: text(fd, "availability_status"),
+    booking_url: optionalText(fd, "booking_url"),
     email: text(fd, "email"),
     whatsapp: text(fd, "whatsapp"),
     linkedin_url: text(fd, "linkedin_url"),
