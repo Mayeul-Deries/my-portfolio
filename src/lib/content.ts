@@ -89,6 +89,19 @@ export type FaqRow = {
   published: boolean;
 };
 
+export type LeadRow = {
+  id: string;
+  created_at: string;
+  name: string;
+  email: string;
+  company: string | null;
+  project_type: string | null;
+  budget: string | null;
+  message: string;
+  locale: Locale;
+  source: string | null;
+};
+
 type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };
 
 // Rows hold both languages; components only ever see the strings of the current one.

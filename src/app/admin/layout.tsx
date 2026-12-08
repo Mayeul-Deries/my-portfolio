@@ -17,6 +17,7 @@ const links = [
   { href: "/admin/testimonials", label: "Témoignages" },
   { href: "/admin/faq", label: "FAQ" },
   { href: "/admin/profile", label: "Profil" },
+  { href: "/admin/leads", label: "Demandes" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
