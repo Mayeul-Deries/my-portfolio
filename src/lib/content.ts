@@ -1,5 +1,5 @@
 import type { Locale, Localized } from "@/lib/i18n";
-import { db } from "./db";
+import { db, mediaUrl } from "./db";
 import type { AvailabilityStatus, ProjectKind, ServiceIcon } from "./schemas";
 
 export type ProjectRow = {
@@ -102,10 +102,19 @@ export type LeadRow = {
   source: string | null;
 };
 
-type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };
+type Rows = {
+  projects: ProjectRow[];
+  experiences: ExperienceRow[];
+  profile: ProfileRow;
+  services: ServiceRow[];
+  testimonials: TestimonialRow[];
+  faqs: FaqRow[];
+};
+
+const bySortOrder = <T extends { sort_order: number }>(rows: T[]) => [...rows].sort((a, b) => a.sort_order - b.sort_order);
 
 // Rows hold both languages; components only ever see the strings of the current one.
-export function localize({ projects, experiences, profile }: Rows, lang: Locale) {
+export function localize({ projects, experiences, profile, services, testimonials, faqs }: Rows, lang: Locale) {
   return {
     profile: {
       bio: profile.bio[lang],
@@ -118,18 +127,16 @@ export function localize({ projects, experiences, profile }: Rows, lang: Locale)
       linkedin: profile.linkedin_url,
       github: profile.github_url,
     },
-    projects: [...projects]
-      .sort((a, b) => a.sort_order - b.sort_order)
-      .map((p) => ({
-        title: p.title[lang],
-        description: p.description[lang],
-        features: p.features[lang],
-        tags: p.tags,
-        stack: p.stack,
-        icon: p.icon,
-        github: p.github_url,
-        demo: p.demo_url,
-      })),
+    projects: bySortOrder(projects).map((p) => ({
+      title: p.title[lang],
+      description: p.description[lang],
+      features: p.features[lang],
+      tags: p.tags,
+      stack: p.stack,
+      icon: p.icon,
+      github: p.github_url,
+      demo: p.demo_url,
+    })),
     experiences: [...experiences]
       // Newest first; on equal start, ongoing ("9999") before finished.
       .sort((a, b) => b.start_date.localeCompare(a.start_date) || (b.end_date ?? "9999").localeCompare(a.end_date ?? "9999"))
@@ -141,19 +148,51 @@ export function localize({ projects, experiences, profile }: Rows, lang: Locale)
         start: e.start_date,
         end: e.end_date,
       })),
+    services: bySortOrder(services).map((s) => ({
+      slug: s.slug,
+      title: s.title[lang],
+      summary: s.summary[lang],
+      deliverables: s.deliverables[lang],
+      priceFrom: s.price_from,
+      priceUnit: s.price_unit,
+      icon: s.icon,
+    })),
+    testimonials: bySortOrder(testimonials).map((t) => ({
+      author: t.author,
+      role: t.author_role?.[lang] || null,
+      company: t.company,
+      quote: t.quote[lang],
+      avatar: t.avatar_path ? mediaUrl(t.avatar_path) : null,
+      projectId: t.project_id,
+    })),
+    faqs: bySortOrder(faqs).map((f) => ({ question: f.question[lang], answer: f.answer[lang] })),
   };
 }
 
 export async function getContent(lang: Locale) {
-  const [projects, experiences, profile] = await Promise.all([
-    db.from("projects").select("*").eq("published", true),
-    db.from("experiences").select("*").eq("published", true),
+  const published = (table: string) => db.from(table).select("*").eq("published", true);
+  const [projects, experiences, profile, services, testimonials, faqs] = await Promise.all([
+    published("projects"),
+    published("experiences"),
     db.from("profile").select("*").single(),
+    published("services"),
+    published("testimonials"),
+    published("faqs"),
   ]);
   // Fail the build rather than publish an empty page.
-  const error = projects.error ?? experiences.error ?? profile.error;
+  const error = projects.error ?? experiences.error ?? profile.error ?? services.error ?? testimonials.error ?? faqs.error;
   if (error) throw new Error(`Failed to load content: ${error.message}`);
-  return localize({ projects: projects.data!, experiences: experiences.data!, profile: profile.data }, lang);
+  return localize(
+    {
+      projects: projects.data!,
+      experiences: experiences.data!,
+      profile: profile.data,
+      services: services.data!,
+      testimonials: testimonials.data!,
+      faqs: faqs.data!,
+    },
+    lang,
+  );
 }
 
 export type Content = ReturnType<typeof localize>;
