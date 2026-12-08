@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseExperience, parseProfile, parseProject, parseService, parseTestimonial, slugify } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseFaq, parseProfile, parseProject, parseService, parseTestimonial, slugify } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -225,5 +225,15 @@ describe("parseTestimonial", () => {
     expect(errors.author).toBeDefined();
     expect(errors.quote).toBeDefined();
     expect(errors.project_id).toBeDefined();
+  });
+});
+
+describe("parseFaq", () => {
+  it("requires the question and answer in both languages", () => {
+    const valid = { question_fr: "Q ?", question_en: "Q?", answer_fr: "R", answer_en: "A" };
+    expect(parseFaq(form(valid)).success).toBe(true);
+    const errors = fieldErrors(parseFaq(form({ ...valid, question_en: "", answer_fr: " " })).error!);
+    expect(errors.question).toBeDefined();
+    expect(errors.answer).toBeDefined();
   });
 });

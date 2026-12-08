@@ -81,6 +81,14 @@ export type TestimonialRow = {
   published: boolean;
 };
 
+export type FaqRow = {
+  id: string;
+  question: Localized<string>;
+  answer: Localized<string>;
+  sort_order: number;
+  published: boolean;
+};
+
 type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };
 
 // Rows hold both languages; components only ever see the strings of the current one.

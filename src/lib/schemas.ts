@@ -211,3 +211,7 @@ export const parseTestimonial = (fd: FormData) =>
     quote: localized(fd, "quote"),
     project_id: optionalText(fd, "project_id"),
   });
+
+export const faqSchema = z.object({ question: requiredLocalized, answer: requiredLocalized });
+
+export const parseFaq = (fd: FormData) => faqSchema.safeParse({ question: localized(fd, "question"), answer: localized(fd, "answer") });
