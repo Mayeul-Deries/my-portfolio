@@ -79,12 +79,7 @@ export const Hero = ({ dict, profile }: Props) => {
               <div className="flex flex-wrap justify-center gap-2">
                 {profile.skills.map((skill) => (
                   <motion.div key={skill} whileHover={{ y: -3 }} variants={itemVariants}>
-                    <Badge
-                      variant="secondary"
-                      className="bg-accent text-accent-foreground"
-                    >
-                      {skill}
-                    </Badge>
+                    <Badge variant="accent">{skill}</Badge>
                   </motion.div>
                 ))}
               </div>
@@ -101,7 +96,7 @@ export const Hero = ({ dict, profile }: Props) => {
             <Button
               asChild
               variant="pill"
-              className="border-primary bg-primary text-primary-foreground hover:bg-primary-hover dark:bg-primary dark:hover:bg-primary-hover"
+              className="border-primary bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground dark:bg-primary dark:hover:bg-primary-hover"
             >
               <a href="#projects">
                 <FolderOpen className="w-4 h-4" />

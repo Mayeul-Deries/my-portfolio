@@ -89,11 +89,7 @@ export const Projects = ({ dict, projects }: Props) => (
                     <h4 className="text-sm font-semibold text-foreground">{dict.stack}</h4>
                     <div className="flex flex-wrap gap-2">
                       {proj.stack.map((tech) => (
-                        <Badge
-                          key={tech}
-                          variant="secondary"
-                          className="bg-accent text-accent-foreground"
-                        >
+                        <Badge key={tech} variant="accent">
                           {tech}
                         </Badge>
                       ))}

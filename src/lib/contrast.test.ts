@@ -45,6 +45,12 @@ const pairs = [
   ["background", "destructive"],
 ];
 
+// The "featured" card puts muted text on --accent in light mode only (see card.tsx).
+it("muted-foreground on accent is at least 4.5:1 in light mode", () => {
+  const theme = tokens(":root");
+  expect(ratio(theme["muted-foreground"], theme.accent)).toBeGreaterThanOrEqual(4.5);
+});
+
 describe.each([":root", ".dark"] as const)("%s text contrast", (selector) => {
   const theme = tokens(selector);
 
