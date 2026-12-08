@@ -23,6 +23,45 @@ export async function saveRow(table: SortedTable, id: string | null, values: obj
   return (await db.from(table).insert({ ...values, sort_order: (last?.sort_order ?? 0) + 1, published: false })).error;
 }
 
+const IMAGE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+
+// saveRow plus the optional "image" file of the form. Call requireAdmin() first, like for saveRow.
+export async function saveRowWithImage(
+  table: "projects" | "testimonials",
+  column: "image_path" | "avatar_path",
+  id: string | null,
+  values: object,
+  fd: FormData,
+) {
+  const file = fd.get("image");
+  const image = file instanceof File && file.size > 0 ? file : null;
+  if (image && !IMAGE_TYPES[image.type]) return { imageError: "PNG, JPEG ou WebP uniquement." };
+  if (image && image.size > MAX_IMAGE_BYTES) return { imageError: "4 Mo maximum." };
+
+  const rowId = id ?? crypto.randomUUID();
+  let oldPath: string | null = null;
+  if (id) {
+    const { data, error } = await db.from(table).select(column).eq("id", id).single();
+    if (error) return { error };
+    oldPath = (data as unknown as Record<string, string | null>)[column];
+  }
+
+  let path = oldPath;
+  if (image) {
+    // Versioned name: the Storage CDN caches by path, so a replaced image needs a new one.
+    path = `${table}/${rowId}-${Date.now()}.${IMAGE_TYPES[image.type]}`;
+    const { error } = await db.storage.from("media").upload(path, image, { contentType: image.type });
+    if (error) return { imageError: `Envoi de l’image impossible : ${error.message}` };
+  }
+
+  const error = await saveRow(table, id, { ...values, ...(!id && { id: rowId }), [column]: path });
+  // Drop whichever file the row does not point to: the replaced one on success, the new upload on failure.
+  const orphan = path === oldPath ? null : error ? path : oldPath;
+  if (orphan) await db.storage.from("media").remove([orphan]);
+  return { error };
+}
+
 export async function togglePublishedRow(table: Exclude<Table, "leads">, id: string, published: boolean) {
   await requireAdmin();
   const { error } = await db.from(table).update({ published: !published }).eq("id", id);

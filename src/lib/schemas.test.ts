@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseExperience, parseProfile, parseProject } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseProfile, parseProject, slugify } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -10,6 +10,7 @@ const form = (values: Record<string, string>) => {
 const validProject = {
   title_fr: "Projet",
   title_en: "Project",
+  kind: "personal",
   description_fr: "Desc",
   description_en: "Desc EN",
   features_fr: "A\nB",
@@ -62,6 +63,38 @@ describe("parseProject", () => {
 
   it("rejects an unknown icon", () => {
     expect(parseProject(form({ ...validProject, icon: "rocket" })).success).toBe(false);
+  });
+
+  it("derives the slug from the French title when left empty", () => {
+    expect(parseProject(form({ ...validProject, title_fr: "Résumés YouTube → Notion" })).data?.slug).toBe("resumes-youtube-notion");
+    expect(parseProject(form({ ...validProject, slug: "mon-slug-2" })).data?.slug).toBe("mon-slug-2");
+  });
+
+  it("rejects an invalid slug", () => {
+    for (const slug of ["Avec Majuscule", "a/b", "é"]) {
+      expect(fieldErrors(parseProject(form({ ...validProject, slug })).error!).slug).toBeDefined();
+    }
+  });
+
+  it("parses one metric per line", () => {
+    const r = parseProject(form({ ...validProject, metrics: "−60 % | de saisie | less typing\n3 h|par semaine|per week" }));
+    expect(r.data?.metrics).toEqual([
+      { value: "−60 %", label: { fr: "de saisie", en: "less typing" } },
+      { value: "3 h", label: { fr: "par semaine", en: "per week" } },
+    ]);
+  });
+
+  it("rejects a metric without both labels", () => {
+    for (const metrics of ["−60 % | de saisie", "| a | b", "1 | a | b | c"]) {
+      expect(fieldErrors(parseProject(form({ ...validProject, metrics })).error!).metrics).toBeDefined();
+    }
+  });
+
+  it("requires a kind and accepts empty client and year", () => {
+    expect(fieldErrors(parseProject(form({ ...validProject, kind: "" })).error!).kind).toBeDefined();
+    expect(parseProject(form(validProject)).data).toMatchObject({ client: null, year: null, metrics: [], featured: false });
+    expect(parseProject(form({ ...validProject, year: "2026", featured: "on" })).data).toMatchObject({ year: 2026, featured: true });
+    expect(fieldErrors(parseProject(form({ ...validProject, year: "26" })).error!).year).toBeDefined();
   });
 });
 
@@ -133,5 +166,11 @@ describe("parseProfile", () => {
     const errors = fieldErrors(parseProfile(form({ ...validProfile, roles_en: "", email: "nope" })).error!);
     expect(errors.roles).toBeDefined();
     expect(errors.email).toBeDefined();
+  });
+});
+
+describe("slugify", () => {
+  it("strips accents, ligatures and punctuation", () => {
+    expect(slugify("  Mise en œuvre : l'Été ! ")).toBe("mise-en-oeuvre-l-ete");
   });
 });

@@ -22,6 +22,13 @@ const project = (title: string, sort_order: number): ProjectRow => ({
   image_path: null,
   sort_order,
   published: true,
+  slug: null,
+  kind: null,
+  client: null,
+  year: null,
+  solution: null,
+  metrics: [],
+  featured: false,
 });
 
 const experience = (organization: string, start_date: string, end_date: string | null): ExperienceRow => ({

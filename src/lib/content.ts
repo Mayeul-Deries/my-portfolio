@@ -1,5 +1,6 @@
 import type { Locale, Localized } from "@/lib/i18n";
 import { db } from "./db";
+import type { ProjectKind } from "./schemas";
 
 export type ProjectRow = {
   id: string;
@@ -17,6 +18,13 @@ export type ProjectRow = {
   image_path: string | null;
   sort_order: number;
   published: boolean;
+  slug: string | null;
+  kind: ProjectKind | null;
+  client: string | null;
+  year: number | null;
+  solution: Localized<string> | null;
+  metrics: { value: string; label: Localized<string> }[];
+  featured: boolean;
 };
 
 export type ExperienceRow = {

@@ -5,8 +5,8 @@ import Link from "next/link";
 import { startTransition, useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import type { ProjectRow } from "@/lib/content";
-import { projectIcons } from "@/lib/schemas";
-import { Field, inputClass, LocalizedField } from "../../fields";
+import { projectIcons, projectKinds } from "@/lib/schemas";
+import { Field, LocalizedField, SelectField } from "../../fields";
 import type { FormState } from "../actions";
 
 type Props = {
@@ -33,10 +33,51 @@ export function ProjectForm({ action, project: p, imageUrl }: Props) {
       noValidate
     >
       <LocalizedField label="Titre" name="title" defaultValue={p?.title} errors={e.title} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field
+          label="Slug"
+          name="slug"
+          defaultValue={p?.slug ?? ""}
+          errors={e.slug}
+          hint="URL de l’étude de cas. Vide : généré depuis le titre FR. Le changer casse les liens existants."
+        />
+        <SelectField label="Type" name="kind" defaultValue={p?.kind ?? ""} errors={e.kind}>
+          <option value="" disabled>
+            Choisir…
+          </option>
+          {Object.entries(projectKinds).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
+        <Field label="Client (optionnel)" name="client" defaultValue={p?.client ?? ""} errors={e.client} />
+        <Field label="Année (optionnel)" name="year" inputMode="numeric" defaultValue={p?.year?.toString()} errors={e.year} />
+      </div>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="featured" defaultChecked={p?.featured} />
+        Mis en avant sur l’accueil
+      </label>
       <LocalizedField label="Description" name="description" defaultValue={p?.description} errors={e.description} multiline />
       <LocalizedField label="Rôle (optionnel)" name="role" defaultValue={p?.role ?? undefined} errors={e.role} />
-      <LocalizedField label="Contexte (optionnel)" name="context" defaultValue={p?.context ?? undefined} errors={e.context} multiline />
+      <LocalizedField
+        label="Problème (optionnel)"
+        name="context"
+        defaultValue={p?.context ?? undefined}
+        errors={e.context}
+        hint="Sépare les paragraphes par une ligne vide (idem pour la solution et le résultat)."
+        multiline
+      />
+      <LocalizedField label="Solution (optionnel)" name="solution" defaultValue={p?.solution ?? undefined} errors={e.solution} multiline />
       <LocalizedField label="Résultat (optionnel)" name="result" defaultValue={p?.result ?? undefined} errors={e.result} multiline />
+      <Field
+        label="Chiffres clés (optionnel)"
+        name="metrics"
+        defaultValue={p?.metrics.map((m) => `${m.value} | ${m.label.fr} | ${m.label.en}`).join("\n")}
+        errors={e.metrics}
+        hint="Un par ligne : valeur | libellé FR | libellé EN. Uniquement des chiffres réels."
+        multiline
+      />
       <LocalizedField
         label="Fonctionnalités"
         name="features"
@@ -49,16 +90,11 @@ export function ProjectForm({ action, project: p, imageUrl }: Props) {
         <Field label="Tags" name="tags" defaultValue={p?.tags.join("\n")} errors={e.tags} hint="Un par ligne." multiline />
         <Field label="Stack" name="stack" defaultValue={p?.stack.join("\n")} errors={e.stack} hint="Une techno par ligne." multiline />
       </div>
-      <div className="space-y-1">
-        <label htmlFor="icon" className="block text-sm font-medium">
-          Icône
-        </label>
-        <select id="icon" name="icon" defaultValue={p?.icon ?? "folder"} className={inputClass} aria-invalid={!!e.icon || undefined}>
-          {projectIcons.map((icon) => (
-            <option key={icon}>{icon}</option>
-          ))}
-        </select>
-      </div>
+      <SelectField label="Icône" name="icon" defaultValue={p?.icon ?? "folder"} errors={e.icon}>
+        {projectIcons.map((icon) => (
+          <option key={icon}>{icon}</option>
+        ))}
+      </SelectField>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Lien GitHub" name="github_url" type="url" defaultValue={p?.github_url ?? ""} errors={e.github_url} />
         <Field label="Lien démo" name="demo_url" type="url" defaultValue={p?.demo_url ?? ""} errors={e.demo_url} />
