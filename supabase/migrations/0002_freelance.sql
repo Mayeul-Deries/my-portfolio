@@ -55,3 +55,18 @@ alter table leads enable row level security;
 
 -- Supabase no longer grants new tables automatically; without this the secret key gets "permission denied".
 grant select, insert, update, delete on table services, testimonials, faqs, leads to service_role;
+
+-- Case studies. "context" and "result" (0001) hold the problem and the outcome.
+alter table projects
+  add column slug text unique,
+  add column kind text check (kind in ('client', 'personal', 'school', 'work')),
+  add column client text,
+  add column year smallint,
+  add column solution jsonb,                       -- { fr, en } | null
+  add column metrics jsonb not null default '[]',  -- [{ value, label: { fr, en } }]
+  add column featured boolean not null default false;
+
+alter table profile
+  add column headline jsonb,                       -- { fr, en } | null
+  add column availability_status text not null default 'available' check (availability_status in ('available', 'unavailable')),
+  add column booking_url text;

@@ -47,7 +47,12 @@ One-time Supabase setup:
 
 ## Database
 
-The schema lives in `supabase/migrations/0001_init.sql`: tables `projects`, `experiences` and `profile` (single row), plus the public `media` bucket. Apply it to a new project with the Supabase SQL editor or the Supabase CLI.
+The schema lives in `supabase/migrations/`:
+
+- `0001_init.sql`: tables `projects`, `experiences` and `profile` (single row), plus the public `media` bucket;
+- `0002_freelance.sql`: tables `services`, `testimonials`, `faqs` and `leads`, and the case-study columns.
+
+Apply them in order with the Supabase SQL editor or the Supabase CLI, **before** deploying the code that reads them: the build fails on a missing table.
 
 Row Level Security is enabled with no policies on purpose: the Supabase Data API exposes nothing, and the server reads and writes with the secret key. The security advisor's "RLS enabled, no policy" notices are expected.
 
