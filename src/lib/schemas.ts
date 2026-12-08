@@ -194,3 +194,20 @@ export const parseService = (fd: FormData) =>
     price_from: optionalText(fd, "price_from")?.replace(/\s/g, "") ?? null,
     icon: text(fd, "icon"),
   });
+
+export const testimonialSchema = z.object({
+  author: required,
+  author_role: optionalLocalized,
+  company: z.string().nullable(),
+  quote: requiredLocalized,
+  project_id: z.uuid({ error: "Projet inconnu" }).nullable(),
+});
+
+export const parseTestimonial = (fd: FormData) =>
+  testimonialSchema.safeParse({
+    author: text(fd, "author"),
+    author_role: localized(fd, "author_role"),
+    company: optionalText(fd, "company"),
+    quote: localized(fd, "quote"),
+    project_id: optionalText(fd, "project_id"),
+  });

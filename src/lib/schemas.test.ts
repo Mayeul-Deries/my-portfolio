@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseExperience, parseProfile, parseProject, parseService, slugify } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseProfile, parseProject, parseService, parseTestimonial, slugify } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -210,5 +210,20 @@ describe("parseService", () => {
       expect(fieldErrors(parseService(form({ ...validService, price_from })).error!).price_from).toBeDefined();
     }
     expect(parseService(form({ ...validService, icon: "rocket" })).success).toBe(false);
+  });
+});
+
+const validTestimonial = { author: "Camille", quote_fr: "Super", quote_en: "Great" };
+
+describe("parseTestimonial", () => {
+  it("nulls the empty optional fields", () => {
+    expect(parseTestimonial(form(validTestimonial)).data).toMatchObject({ author_role: null, company: null, project_id: null });
+  });
+
+  it("requires an author and both quotes, and a real project id", () => {
+    const errors = fieldErrors(parseTestimonial(form({ ...validTestimonial, author: "", quote_en: "", project_id: "abc" })).error!);
+    expect(errors.author).toBeDefined();
+    expect(errors.quote).toBeDefined();
+    expect(errors.project_id).toBeDefined();
   });
 });

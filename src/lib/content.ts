@@ -69,6 +69,18 @@ export type ServiceRow = {
   published: boolean;
 };
 
+export type TestimonialRow = {
+  id: string;
+  author: string;
+  author_role: Localized<string> | null;
+  company: string | null;
+  quote: Localized<string>;
+  avatar_path: string | null;
+  project_id: string | null;
+  sort_order: number;
+  published: boolean;
+};
+
 type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };
 
 // Rows hold both languages; components only ever see the strings of the current one.
