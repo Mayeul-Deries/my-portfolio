@@ -7,7 +7,6 @@ import "../globals.css";
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
-  icons: { icon: "/lettre-m.svg" },
 };
 
 const links = [

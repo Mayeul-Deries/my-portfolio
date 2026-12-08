@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mayeul Deries">
+  <title>Mayeul Deries</title>
+  <style>.t{fill:#16110e}.g{stroke:#ff7f11}@media (prefers-color-scheme:dark){.t{fill:#ff7f11}.g{stroke:#16110e}}</style>
+  <rect class="t" width="64" height="64" rx="14"/>
+  <path d="M11.75 47.5V16.5L22.75 33.0L33.75 16.5H36.75A15.5 15.5 0 0 1 36.75 47.5H33.75V16.5" fill="none" class="g" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="butt"/>
+</svg>

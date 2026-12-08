@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: lang === "fr" ? "fr_FR" : "en_US",
     },
     twitter: { card: "summary_large_image" },
-    icons: { icon: "/lettre-m.svg" },
   };
 }
 
