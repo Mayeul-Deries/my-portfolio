@@ -38,7 +38,7 @@ pnpm build
 
 ## Admin
 
-Go to `/admin` and sign in with the admin email and password. Projects, experiences and the profile are edited there; each save is live immediately.
+Go to `/admin` and sign in with the admin email and password. Projects (case studies), experiences, services, testimonials, the FAQ and the profile are edited there; each save is live immediately. Contact requests are listed under Demandes, where they can only be read and deleted.
 
 One-time Supabase setup:
 
