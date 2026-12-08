@@ -48,7 +48,7 @@ export const Contact = ({ dict, profile }: Props) => {
           <div className="space-y-14 md:col-span-2">
             {groups.map((group) => (
               <div key={group.title} className="space-y-6">
-                <h3 className="text-base font-semibold text-green-700 dark:text-green-400">{group.title}</h3>
+                <h3 className="text-base font-semibold text-primary">{group.title}</h3>
                 <div className="flex flex-col sm:flex-row gap-2 justify-center items-center w-full">
                   {group.links.map(({ href, label, icon: Icon, reversedPhone }) => (
                     <Button key={label} asChild variant="pill">
@@ -75,7 +75,7 @@ export const Contact = ({ dict, profile }: Props) => {
             </div>
             <h3 className="text-xl font-semibold mt-4">Mayeul Deries</h3>
             <div className="flex items-center justify-center gap-2 text-muted-foreground">
-              <MapPin className="w-4 h-4 text-green-700" />
+              <MapPin className="w-4 h-4 text-primary" />
               <span>{profile.location}</span>
             </div>
           </div>

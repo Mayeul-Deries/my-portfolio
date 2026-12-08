@@ -64,7 +64,7 @@ export const Navbar = ({ lang, dict }: Props) => {
           <a href="#home" className="font-medium text-xl">
             Mayeul
           </a>
-          <nav className="flex gap-8 font-light text-gray-600 dark:text-neutral-300">
+          <nav className="flex gap-8 font-light text-muted-foreground">
             {navItems.map((item) => (
               <a
                 key={item.id}

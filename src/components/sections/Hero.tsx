@@ -40,7 +40,7 @@ export const Hero = ({ dict, profile }: Props) => {
         <motion.div className="text-center max-w-5xl mx-auto" initial="hidden" animate="visible" variants={containerVariants}>
           <div className="mb-4">
             <motion.h1 className="text-4xl sm:text-6xl font-bold mb-2" variants={itemVariants}>
-              <span className="bg-gradient-to-r from-black dark:from-white/80 via-green-500 to-black dark:to-white/80 bg-[length:200%_100%] animate-shine bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-[length:200%_100%] animate-shine bg-clip-text text-transparent">
                 Mayeul Deries
               </span>
             </motion.h1>
@@ -72,7 +72,7 @@ export const Hero = ({ dict, profile }: Props) => {
             <div>
               <h2 className="text-xl font-semibold mb-4 flex justify-center items-center gap-2">
                 <motion.div whileHover={{ scale: 3, rotate: -30, x: -10 }} whileTap={{ scale: 0.95 }}>
-                  <Heart className="h-5 w-5 text-red-500" />
+                  <Heart className="h-5 w-5 text-primary" />
                 </motion.div>
                 {dict.skills}
               </h2>
@@ -81,7 +81,7 @@ export const Hero = ({ dict, profile }: Props) => {
                   <motion.div key={skill} whileHover={{ y: -3 }} variants={itemVariants}>
                     <Badge
                       variant="secondary"
-                      className="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 hover:bg-green-200 dark:hover:bg-green-800 transition-colors"
+                      className="bg-accent text-accent-foreground"
                     >
                       {skill}
                     </Badge>
@@ -101,7 +101,7 @@ export const Hero = ({ dict, profile }: Props) => {
             <Button
               asChild
               variant="pill"
-              className="bg-green-300 hover:bg-green-300/80 dark:bg-green-950 dark:text-white hover:dark:text-green-200"
+              className="border-primary bg-primary text-primary-foreground hover:bg-primary-hover dark:bg-primary dark:hover:bg-primary-hover"
             >
               <a href="#projects">
                 <FolderOpen className="w-4 h-4" />

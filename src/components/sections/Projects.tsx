@@ -55,10 +55,10 @@ export const Projects = ({ dict, projects }: Props) => (
           const Icon = icons[proj.icon] ?? Folder;
           return (
             <motion.div key={proj.title} whileHover={{ y: -3 }} variants={itemVariants}>
-              <Card className="flex flex-col overflow-hidden h-full border-2 border-border/50 hover:border-green-700/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 bg-card/50 backdrop-blur-sm">
+              <Card className="flex flex-col overflow-hidden h-full border-2 border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 bg-card/50 backdrop-blur-sm">
                 <CardHeader className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-green-500/10 flex-shrink-0">
-                    <Icon className="h-6 w-6 text-green-500 dark:text-green-400" />
+                  <div className="p-3 rounded-lg bg-primary/10 flex-shrink-0">
+                    <Icon className="h-6 w-6 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="text-2xl font-bold text-foreground">{proj.title}</h3>
@@ -79,7 +79,7 @@ export const Projects = ({ dict, projects }: Props) => (
                     <ul className="grid grid-cols-2 gap-2">
                       {proj.features.map((feature) => (
                         <li key={feature} className="flex items-center gap-2">
-                          <div className="w-1 h-1 rounded-full bg-green-700 flex-shrink-0" />
+                          <div className="w-1 h-1 rounded-full bg-primary flex-shrink-0" />
                           <span className="text-xs text-muted-foreground">{feature}</span>
                         </li>
                       ))}
@@ -92,7 +92,7 @@ export const Projects = ({ dict, projects }: Props) => (
                         <Badge
                           key={tech}
                           variant="secondary"
-                          className="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 hover:bg-green-200 dark:hover:bg-green-800 transition-colors"
+                          className="bg-accent text-accent-foreground"
                         >
                           {tech}
                         </Badge>
