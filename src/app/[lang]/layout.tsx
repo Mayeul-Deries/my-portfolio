@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ThemeScript } from "@/components/customs/ThemeScript";
+import { fontVariables } from "@/lib/fonts";
 import { getDictionary, locales, localePath, SITE_URL, type Locale } from "@/lib/i18n";
 import "../globals.css";
 
@@ -41,7 +42,7 @@ export default async function RootLayout({ children, params }: Props & { childre
   if (!isLocale(lang)) notFound();
   return (
     // suppressHydrationWarning: ThemeScript sets the class before React hydrates.
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
