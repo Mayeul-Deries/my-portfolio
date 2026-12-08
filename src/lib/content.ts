@@ -1,6 +1,6 @@
 import type { Locale, Localized } from "@/lib/i18n";
 import { db } from "./db";
-import type { AvailabilityStatus, ProjectKind } from "./schemas";
+import type { AvailabilityStatus, ProjectKind, ServiceIcon } from "./schemas";
 
 export type ProjectRow = {
   id: string;
@@ -54,6 +54,19 @@ export type ProfileRow = {
   headline: Localized<string> | null;
   availability_status: AvailabilityStatus;
   booking_url: string | null;
+};
+
+export type ServiceRow = {
+  id: string;
+  slug: string;
+  title: Localized<string>;
+  summary: Localized<string>;
+  deliverables: Localized<string[]>;
+  price_from: number | null; // null = on quote
+  price_unit: "project" | "day";
+  icon: ServiceIcon;
+  sort_order: number;
+  published: boolean;
 };
 
 type Rows = { projects: ProjectRow[]; experiences: ExperienceRow[]; profile: ProfileRow };

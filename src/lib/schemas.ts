@@ -166,3 +166,31 @@ export const parseProfile = (fd: FormData) =>
     linkedin_url: text(fd, "linkedin_url"),
     github_url: text(fd, "github_url"),
   });
+
+// One per kind of offer; the public icon map comes with the redesign.
+export const serviceIcons = ["globe", "layout-dashboard", "workflow", "app-window"] as const;
+export type ServiceIcon = (typeof serviceIcons)[number];
+
+export const serviceSchema = z.object({
+  slug,
+  title: requiredLocalized,
+  summary: requiredLocalized,
+  deliverables: stringLines,
+  price_from: z
+    .string()
+    .regex(/^\d{1,7}$/, "Montant entier en euros")
+    .transform(Number)
+    .nullable(),
+  icon: z.enum(serviceIcons, { error: "Icône inconnue" }),
+});
+
+export const parseService = (fd: FormData) =>
+  serviceSchema.safeParse({
+    slug: slugField(fd),
+    title: localized(fd, "title"),
+    summary: localized(fd, "summary"),
+    deliverables: localizedLines(fd, "deliverables"),
+    // "1 790" is how the amount is usually typed.
+    price_from: optionalText(fd, "price_from")?.replace(/\s/g, "") ?? null,
+    icon: text(fd, "icon"),
+  });

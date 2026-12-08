@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseExperience, parseProfile, parseProject, slugify } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseProfile, parseProject, parseService, slugify } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -179,5 +179,36 @@ describe("parseProfile", () => {
 describe("slugify", () => {
   it("strips accents, ligatures and punctuation", () => {
     expect(slugify("  Mise en œuvre : l'Été ! ")).toBe("mise-en-oeuvre-l-ete");
+  });
+});
+
+const validService = {
+  title_fr: "Site vitrine",
+  title_en: "Showcase website",
+  summary_fr: "R",
+  summary_en: "S",
+  deliverables_fr: "1 à 3 pages\nFormulaire",
+  price_from: "1 790",
+  icon: "globe",
+};
+
+describe("parseService", () => {
+  it("parses a spaced price and derives the slug", () => {
+    expect(parseService(form(validService)).data).toMatchObject({
+      slug: "site-vitrine",
+      price_from: 1790,
+      deliverables: { fr: ["1 à 3 pages", "Formulaire"], en: [] },
+    });
+  });
+
+  it("treats an empty price as on quote", () => {
+    expect(parseService(form({ ...validService, price_from: "" })).data?.price_from).toBeNull();
+  });
+
+  it("rejects a non-integer price and an unknown icon", () => {
+    for (const price_from of ["-5", "990,50", "990 €"]) {
+      expect(fieldErrors(parseService(form({ ...validService, price_from })).error!).price_from).toBeDefined();
+    }
+    expect(parseService(form({ ...validService, icon: "rocket" })).success).toBe(false);
   });
 });
