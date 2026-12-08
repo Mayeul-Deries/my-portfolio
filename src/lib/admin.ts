@@ -13,4 +13,7 @@ export async function requireAdmin() {
   return user;
 }
 
-export const revalidateSite = () => revalidatePath("/[lang]", "layout");
+export const revalidateSite = () => {
+  revalidatePath("/[lang]", "layout");
+  revalidatePath("/sitemap.xml");
+};
