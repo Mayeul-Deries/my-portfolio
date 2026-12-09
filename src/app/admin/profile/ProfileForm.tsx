@@ -10,10 +10,9 @@ import type { FormState } from "../projects/actions";
 type Props = {
   action: (prev: FormState, fd: FormData) => Promise<FormState>;
   profile: ProfileRow;
-  cvUrl: string | null;
 };
 
-export function ProfileForm({ action, profile: p, cvUrl }: Props) {
+export function ProfileForm({ action, profile: p }: Props) {
   const [state, formAction, pending] = useActionState(action, undefined);
   const e = state?.errors ?? {};
 
@@ -76,22 +75,6 @@ export function ProfileForm({ action, profile: p, cvUrl }: Props) {
         <Field label="LinkedIn" name="linkedin_url" type="url" defaultValue={p.linkedin_url} errors={e.linkedin_url} />
         <Field label="GitHub" name="github_url" type="url" defaultValue={p.github_url} errors={e.github_url} />
       </div>
-      <div className="space-y-2">
-        {cvUrl && (
-          <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">
-            Voir le CV actuel
-          </a>
-        )}
-        <Field
-          label={cvUrl ? "Remplacer le CV" : "CV"}
-          name="cv"
-          type="file"
-          accept="application/pdf"
-          errors={e.cv}
-          hint="PDF, 4 Mo maximum. Affiché en phase 2."
-        />
-      </div>
-
       <p role="status" className="text-sm text-destructive">
         {state?.message ?? (Object.keys(e).length ? "Corrige les champs en erreur." : "")}
       </p>

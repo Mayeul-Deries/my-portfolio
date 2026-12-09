@@ -5,7 +5,7 @@ Personal portfolio of Mayeul Deries: French at `/`, English at `/en`.
 ## Stack
 
 - Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript
-- Supabase: Postgres (content), Storage (images, CV), Auth (admin email + password)
+- Supabase: Postgres (content), Storage (images), Auth (admin email + password)
 - Zod (form validation), Vitest (tests), ESLint
 - Hosted on Vercel
 
@@ -62,4 +62,4 @@ Decisions and their reasons are logged in [`docs/decisions.md`](docs/decisions.m
 
 ## Roadmap
 
-Phase 2: visual redesign, accessibility fixes, and display of the new fields (project role, context, result and image; CV; availability).
+Phase 2: visual redesign, accessibility fixes, and display of the new fields (project role, context, result and image; availability).

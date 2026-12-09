@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin";
 import type { ProfileRow } from "@/lib/content";
-import { db, mediaUrl } from "@/lib/db";
+import { db } from "@/lib/db";
 import { saveProfile } from "./actions";
 import { ProfileForm } from "./ProfileForm";
 
@@ -17,7 +17,7 @@ export default async function ProfileAdmin({ searchParams }: { searchParams: Pro
       <p role="status" className="text-sm text-primary">
         {saved && "Enregistré, en ligne immédiatement."}
       </p>
-      <ProfileForm action={saveProfile} profile={profile} cvUrl={profile.cv_path ? mediaUrl(profile.cv_path) : null} />
+      <ProfileForm action={saveProfile} profile={profile} />
     </div>
   );
 }
