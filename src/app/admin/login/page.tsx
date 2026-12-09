@@ -1,6 +1,6 @@
 import { signIn } from "./actions";
 
-const inputClass = "w-full rounded-md border bg-background px-3 py-2";
+const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;

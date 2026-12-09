@@ -3,7 +3,7 @@
 import type { Localized } from "@/lib/i18n";
 
 // Native inputs styled with Tailwind; errors are wired to inputs through aria-invalid / aria-describedby.
-export const inputClass = "w-full rounded-md border bg-background px-3 py-2 text-sm aria-invalid:border-destructive";
+export const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2 text-sm aria-invalid:border-destructive";
 
 type Common = { label: string; name: string; errors?: string[]; hint?: string; multiline?: boolean };
 

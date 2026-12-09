@@ -58,3 +58,11 @@ describe.each([":root", ".dark"] as const)("%s text contrast", (selector) => {
     expect(ratio(theme[fg], theme[bg])).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// WCAG 1.4.11: the border that outlines a form field must be at least 3:1 against the page.
+describe.each([":root", ".dark"] as const)("%s field border contrast", (selector) => {
+  it("input on background is at least 3:1", () => {
+    const theme = tokens(selector);
+    expect(ratio(theme.input, theme.background)).toBeGreaterThanOrEqual(3);
+  });
+});
