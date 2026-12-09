@@ -50,7 +50,6 @@ export type ProfileRow = {
   whatsapp: string;
   linkedin_url: string;
   github_url: string;
-  cv_path: string | null;
   headline: Localized<string> | null;
   availability_status: AvailabilityStatus;
   booking_url: string | null;

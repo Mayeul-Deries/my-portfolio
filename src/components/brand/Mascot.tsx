@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-// Inline copy of brand/mascot/mascot-hover-v2.svg: the logo turns into a little robot and back (4.5 s).
+// Inline copy of public/brand/mascot-hover-v2.svg: the logo turns into a little robot and back (4.5 s).
 // SMIL because Safari cannot animate `d` in CSS. It plays once on load (4.5 s, under WCAG 2.2.2's 5 s), then rests on the logo,
 // and once more on each hover. With reduced motion, only the static logo is shown.
 const M_LOGO = "M11.75 47.5L11.75 16.5L22.75 33L33.75 16.5L38.25 16.5";

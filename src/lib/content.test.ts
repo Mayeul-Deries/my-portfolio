@@ -62,7 +62,6 @@ const profile: ProfileRow = {
   whatsapp: "33612345678",
   linkedin_url: "https://linkedin.test",
   github_url: "https://github.test",
-  cv_path: null,
   headline: null,
   availability_status: "available",
   booking_url: null,
