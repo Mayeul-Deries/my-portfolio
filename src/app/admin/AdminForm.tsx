@@ -8,7 +8,7 @@ import type { FormState } from "./projects/actions";
 
 type Props = {
   action: (prev: FormState, fd: FormData) => Promise<FormState>;
-  cancelHref: string;
+  cancelHref?: string;
   children: (errors: FieldErrors) => React.ReactNode;
 };
 
@@ -35,9 +35,11 @@ export function AdminForm({ action, cancelHref, children }: Props) {
         <Button type="submit" disabled={pending}>
           {pending ? "Enregistrement…" : "Enregistrer"}
         </Button>
-        <Button asChild variant="ghost">
-          <Link href={cancelHref}>Annuler</Link>
-        </Button>
+        {cancelHref && (
+          <Button asChild variant="ghost">
+            <Link href={cancelHref}>Annuler</Link>
+          </Button>
+        )}
       </div>
     </form>
   );
