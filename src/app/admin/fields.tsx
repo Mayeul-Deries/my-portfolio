@@ -110,9 +110,14 @@ export function SelectField({
   );
 }
 
-export function ConfirmButton({ message, children, className }: { message: string; children: React.ReactNode; className?: string }) {
+// Destructive by default: it only guards deletions.
+export function ConfirmButton({ message, children }: { message: string; children: React.ReactNode }) {
   return (
-    <button type="submit" className={className} onClick={(e) => !confirm(message) && e.preventDefault()}>
+    <button
+      type="submit"
+      className="h-8 rounded-md px-3 text-sm font-medium text-destructive hover:bg-destructive/10"
+      onClick={(e) => !confirm(message) && e.preventDefault()}
+    >
       {children}
     </button>
   );

@@ -35,12 +35,7 @@ export default async function LeadsAdmin({ searchParams }: { searchParams: Promi
                   {l.email}
                 </a>
                 <form action={deleteLead.bind(null, l.id)} className="ml-auto">
-                  <ConfirmButton
-                    message={`Supprimer définitivement la demande de « ${l.name} » ?`}
-                    className="h-8 rounded-md px-3 text-sm font-medium text-destructive hover:bg-destructive/10"
-                  >
-                    Supprimer
-                  </ConfirmButton>
+                  <ConfirmButton message={`Supprimer définitivement la demande de « ${l.name} » ?`}>Supprimer</ConfirmButton>
                 </form>
               </div>
               <p className="text-xs text-muted-foreground">

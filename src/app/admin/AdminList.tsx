@@ -60,12 +60,7 @@ export function AdminList({ title, newLabel, basePath, saved, rows, toggle, remo
                   <Link href={`${basePath}/${row.id}`}>Éditer</Link>
                 </Button>
                 <form action={remove.bind(null, row.id)}>
-                  <ConfirmButton
-                    message={`Supprimer « ${row.label} » ?`}
-                    className="h-8 rounded-md px-3 text-sm font-medium text-destructive hover:bg-destructive/10"
-                  >
-                    Supprimer
-                  </ConfirmButton>
+                  <ConfirmButton message={`Supprimer « ${row.label} » ?`}>Supprimer</ConfirmButton>
                 </form>
               </div>
             </Card>
