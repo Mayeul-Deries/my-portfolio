@@ -1,15 +1,21 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card"
-      className={cn("bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm", className)}
-      {...props}
-    />
-  );
+const cardVariants = cva("text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm", {
+  variants: {
+    variant: {
+      default: "bg-card",
+      // Highlighted block: cream in light mode; in dark mode a mandarine border keeps muted text readable.
+      featured: "bg-accent border-highlight dark:bg-card",
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
+function Card({ className, variant, ...props }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
+  return <div data-slot="card" className={cn(cardVariants({ variant }), className)} {...props} />;
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {

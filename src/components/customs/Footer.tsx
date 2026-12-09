@@ -12,15 +12,15 @@ export const Footer = ({ dict, profile }: Props) => {
   ];
 
   return (
-    <footer className="border-t border-gray-200 dark:border-neutral-800">
+    <footer className="border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8">
         <div className="flex flex-col items-center space-y-3">
-          <div className="text-xl font-bold text-black dark:text-white">Mayeul Deries</div>
+          <div className="text-xl font-bold">Mayeul Deries</div>
           <p className="text-center text-xs sm:text-sm text-muted-foreground max-w-lg">{profile.roles.join(" | ")}</p>
-          <span className="w-full text-center sm:w-auto text-sm text-gray-600 dark:text-neutral-300">{dict.builtWith}</span>
+          <span className="w-full text-center sm:w-auto text-sm text-muted-foreground">{dict.builtWith}</span>
         </div>
         <div className="flex flex-col pt-2 justify-between items-center">
-          <p className="text-sm text-gray-500 dark:text-neutral-400">
+          <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} {dict.rights}
           </p>
           <div className="flex gap-8 md:pt-2">
@@ -31,7 +31,7 @@ export const Footer = ({ dict, profile }: Props) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="mt-4 md:mt-0 text-gray-500 dark:text-white hover:text-black dark:hover:text-neutral-300 transition"
+                className="mt-4 md:mt-0 text-muted-foreground hover:text-primary transition"
               >
                 <Icon className="w-4 h-4" />
               </a>

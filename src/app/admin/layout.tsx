@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeScript } from "@/components/customs/ThemeScript";
+import { fontVariables } from "@/lib/fonts";
 import { signOut } from "./actions";
 import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
-  icons: { icon: "/lettre-m.svg" },
 };
 
 const links = [
@@ -23,7 +23,7 @@ const links = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: ThemeScript sets the class before React hydrates.
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" className={fontVariables} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
