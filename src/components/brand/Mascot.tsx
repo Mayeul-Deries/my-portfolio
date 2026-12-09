@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 // Inline copy of brand/mascot/mascot-hover-v2.svg: the logo turns into a little robot and back (4.5 s).
-// SMIL because Safari cannot animate `d` in CSS. It plays twice on load, then rests on the logo,
+// SMIL because Safari cannot animate `d` in CSS. It plays once on load (4.5 s, under WCAG 2.2.2's 5 s), then rests on the logo,
 // and once more on each hover. With reduced motion, only the static logo is shown.
 const M_LOGO = "M11.75 47.5L11.75 16.5L22.75 33L33.75 16.5L38.25 16.5";
 const M_LEGS = "M25 51L25 38L32 39.5L39 38L39 51";
@@ -16,7 +16,7 @@ const poses = (logo: string, mascot: string) => [logo, logo, mascot, mascot, mas
 export function Mascot({ className = "size-40", label = "Mayeul Deries" }: { className?: string; label?: string }) {
   // SMIL parses "id.mouseenter": keep only characters that cannot be read as an offset or a separator.
   const id = `mascot${useId().replace(/\W/g, "")}`;
-  const timing = { dur: "4.5s", begin: `0s;4.5s;${id}.mouseenter`, restart: "whenNotActive" as const };
+  const timing = { dur: "4.5s", begin: `0s;${id}.mouseenter`, restart: "whenNotActive" as const };
   const motion = {
     ...timing,
     fill: "freeze",
