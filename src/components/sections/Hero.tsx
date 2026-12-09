@@ -96,7 +96,7 @@ export const Hero = ({ dict, profile }: Props) => {
             <Button
               asChild
               variant="pill"
-              className="border-primary bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground dark:bg-primary dark:hover:bg-primary-hover"
+              className="border-primary bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground dark:bg-primary dark:hover:bg-primary/90"
             >
               <a href="#projects">
                 <FolderOpen className="w-4 h-4" />
