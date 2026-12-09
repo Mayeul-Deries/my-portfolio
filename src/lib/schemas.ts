@@ -48,7 +48,7 @@ const metric = z.string().transform((line, ctx) => {
 });
 
 // Honest label shown on every case study.
-export const projectKinds = { client: "Client", personal: "Personnel", school: "École", work: "Entreprise" } as const;
+export const projectKinds = { client: "Client", personal: "Personnel", school: "École" } as const;
 export type ProjectKind = keyof typeof projectKinds;
 
 // Keys of the icon map in src/components/sections/Projects.tsx.

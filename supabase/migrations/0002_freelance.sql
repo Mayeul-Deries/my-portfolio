@@ -59,7 +59,7 @@ grant select, insert, update, delete on table services, testimonials, faqs, lead
 -- Case studies. "context" and "result" (0001) hold the problem and the outcome.
 alter table projects
   add column slug text unique,
-  add column kind text check (kind in ('client', 'personal', 'school', 'work')),
+  add column kind text check (kind in ('client', 'personal', 'school')),
   add column client text,
   add column year smallint,
   add column solution jsonb,                       -- { fr, en } | null

@@ -92,6 +92,7 @@ describe("parseProject", () => {
 
   it("requires a kind and accepts empty client and year", () => {
     expect(fieldErrors(parseProject(form({ ...validProject, kind: "" })).error!).kind).toBeDefined();
+    expect(fieldErrors(parseProject(form({ ...validProject, kind: "work" })).error!).kind).toBeDefined();
     expect(parseProject(form(validProject)).data).toMatchObject({ client: null, year: null, metrics: [], featured: false });
     expect(parseProject(form({ ...validProject, year: "2026", featured: "on" })).data).toMatchObject({ year: 2026, featured: true });
     expect(fieldErrors(parseProject(form({ ...validProject, year: "26" })).error!).year).toBeDefined();
