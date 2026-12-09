@@ -26,12 +26,48 @@ const stringLines = z.object({ fr: z.array(z.string()), en: z.array(z.string()) 
 // http(s) only: these links are rendered as hrefs on the public site.
 const optionalUrl = z.url({ protocol: /^https?$/, error: "URL http(s) invalide" }).nullable();
 
+// URL segment: "Café & Co" → "cafe-co".
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replaceAll("œ", "oe")
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const slug = z.string().regex(/^[a-z0-9-]+$/, "Minuscules, chiffres et tirets uniquement");
+// Left empty, the slug comes from the French title.
+const slugField = (fd: FormData) => text(fd, "slug") || slugify(text(fd, "title_fr"));
+
+// One "value | label FR | label EN" line per metric.
+const metric = z.string().transform((line, ctx) => {
+  const [value, fr, en, ...rest] = line.split("|").map((s) => s.trim());
+  if (value && fr && en && !rest.length) return { value, label: { fr, en } };
+  ctx.addIssue({ code: "custom", message: `« ${line} » : attendu « valeur | libellé FR | libellé EN ».` });
+  return z.NEVER;
+});
+
+// Honest label shown on every case study.
+export const projectKinds = { client: "Client", personal: "Personnel", school: "École", work: "Entreprise" } as const;
+export type ProjectKind = keyof typeof projectKinds;
+
 // Keys of the icon map in src/components/sections/Projects.tsx.
 export const projectIcons = ["folder", "bot", "database", "file-code", "sheet", "toy-brick"] as const;
 export type ProjectIcon = (typeof projectIcons)[number];
 
 export const projectSchema = z.object({
   title: requiredLocalized,
+  slug,
+  kind: z.enum(Object.keys(projectKinds) as [ProjectKind, ...ProjectKind[]], { error: "Choisis un type" }),
+  client: z.string().nullable(),
+  year: z
+    .string()
+    .regex(/^20\d{2}$/, "Année sur 4 chiffres")
+    .transform(Number)
+    .nullable(),
+  solution: optionalLocalized,
+  metrics: z.array(metric),
+  featured: z.boolean(),
   description: requiredLocalized,
   role: optionalLocalized,
   context: optionalLocalized,
@@ -47,6 +83,13 @@ export const projectSchema = z.object({
 export const parseProject = (fd: FormData) =>
   projectSchema.safeParse({
     title: localized(fd, "title"),
+    slug: slugField(fd),
+    kind: text(fd, "kind"),
+    client: optionalText(fd, "client"),
+    year: optionalText(fd, "year"),
+    solution: localized(fd, "solution"),
+    metrics: lines(fd, "metrics"),
+    featured: fd.get("featured") === "on",
     description: localized(fd, "description"),
     role: localized(fd, "role"),
     context: localized(fd, "context"),
@@ -91,12 +134,17 @@ export const parseExperience = (fd: FormData) => {
 const requiredUrl = z.url({ protocol: /^https?$/, error: "URL http(s) invalide" });
 const nonEmptyLines = z.array(z.string()).min(1, "Au moins une ligne");
 
+export const availabilityStatuses = { available: "Disponible", unavailable: "Complet" } as const;
+export type AvailabilityStatus = keyof typeof availabilityStatuses;
+
 export const profileSchema = z.object({
   bio: requiredLocalized,
   roles: z.object({ fr: nonEmptyLines, en: nonEmptyLines }),
   skills: z.array(z.string()),
   location: requiredLocalized,
-  availability: optionalLocalized,
+  headline: optionalLocalized,
+  availability_status: z.enum(["available", "unavailable"], { error: "Statut inconnu" }),
+  booking_url: optionalUrl,
   email: z.email({ error: "Email invalide" }),
   // Digits only, country code included: Contact builds the wa.me link from it.
   whatsapp: z.string().regex(/^\d{8,15}$/, "8 à 15 chiffres, indicatif inclus, sans + ni espaces"),
@@ -110,9 +158,60 @@ export const parseProfile = (fd: FormData) =>
     roles: localizedLines(fd, "roles"),
     skills: lines(fd, "skills"),
     location: localized(fd, "location"),
-    availability: localized(fd, "availability"),
+    headline: localized(fd, "headline"),
+    availability_status: text(fd, "availability_status"),
+    booking_url: optionalText(fd, "booking_url"),
     email: text(fd, "email"),
     whatsapp: text(fd, "whatsapp"),
     linkedin_url: text(fd, "linkedin_url"),
     github_url: text(fd, "github_url"),
   });
+
+// One per kind of offer; the public icon map comes with the redesign.
+export const serviceIcons = ["globe", "layout-dashboard", "workflow", "app-window"] as const;
+export type ServiceIcon = (typeof serviceIcons)[number];
+
+export const serviceSchema = z.object({
+  slug,
+  title: requiredLocalized,
+  summary: requiredLocalized,
+  deliverables: stringLines,
+  price_from: z
+    .string()
+    .regex(/^\d{1,7}$/, "Montant entier en euros")
+    .transform(Number)
+    .nullable(),
+  icon: z.enum(serviceIcons, { error: "Icône inconnue" }),
+});
+
+export const parseService = (fd: FormData) =>
+  serviceSchema.safeParse({
+    slug: slugField(fd),
+    title: localized(fd, "title"),
+    summary: localized(fd, "summary"),
+    deliverables: localizedLines(fd, "deliverables"),
+    // "1 790" is how the amount is usually typed.
+    price_from: optionalText(fd, "price_from")?.replace(/\s/g, "") ?? null,
+    icon: text(fd, "icon"),
+  });
+
+export const testimonialSchema = z.object({
+  author: required,
+  author_role: optionalLocalized,
+  company: z.string().nullable(),
+  quote: requiredLocalized,
+  project_id: z.uuid({ error: "Projet inconnu" }).nullable(),
+});
+
+export const parseTestimonial = (fd: FormData) =>
+  testimonialSchema.safeParse({
+    author: text(fd, "author"),
+    author_role: localized(fd, "author_role"),
+    company: optionalText(fd, "company"),
+    quote: localized(fd, "quote"),
+    project_id: optionalText(fd, "project_id"),
+  });
+
+export const faqSchema = z.object({ question: requiredLocalized, answer: requiredLocalized });
+
+export const parseFaq = (fd: FormData) => faqSchema.safeParse({ question: localized(fd, "question"), answer: localized(fd, "answer") });

@@ -13,7 +13,11 @@ export const metadata: Metadata = {
 const links = [
   { href: "/admin/projects", label: "Projets" },
   { href: "/admin/experiences", label: "Expériences" },
+  { href: "/admin/services", label: "Offres" },
+  { href: "/admin/testimonials", label: "Témoignages" },
+  { href: "/admin/faq", label: "FAQ" },
   { href: "/admin/profile", label: "Profil" },
+  { href: "/admin/leads", label: "Demandes" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

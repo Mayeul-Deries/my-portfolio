@@ -3,7 +3,8 @@
 import { startTransition, useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import type { ProfileRow } from "@/lib/content";
-import { Field, LocalizedField } from "../fields";
+import { availabilityStatuses } from "@/lib/schemas";
+import { Field, LocalizedField, SelectField } from "../fields";
 import type { FormState } from "../projects/actions";
 
 type Props = {
@@ -39,12 +40,29 @@ export function ProfileForm({ action, profile: p, cvUrl }: Props) {
       <Field label="Compétences" name="skills" defaultValue={p.skills.join("\n")} errors={e.skills} hint="Une par ligne." multiline />
       <LocalizedField label="Localisation" name="location" defaultValue={p.location} errors={e.location} />
       <LocalizedField
-        label="Disponibilité (optionnel)"
-        name="availability"
-        defaultValue={p.availability ?? undefined}
-        errors={e.availability}
-        hint="Stockée maintenant, affichée en phase 2."
+        label="Accroche (optionnel)"
+        name="headline"
+        defaultValue={p.headline ?? undefined}
+        errors={e.headline}
+        hint="La promesse en haut de l’accueil."
       />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <SelectField label="Disponibilité" name="availability_status" defaultValue={p.availability_status} errors={e.availability_status}>
+          {Object.entries(availabilityStatuses).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
+        <Field
+          label="Lien de réservation (optionnel)"
+          name="booking_url"
+          type="url"
+          defaultValue={p.booking_url ?? ""}
+          errors={e.booking_url}
+          hint="Page Cal.com pour l’appel découverte."
+        />
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Email" name="email" type="email" defaultValue={p.email} errors={e.email} />
         <Field

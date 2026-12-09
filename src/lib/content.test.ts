@@ -1,8 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
-import { localize, type ExperienceRow, type ProfileRow, type ProjectRow } from "./content";
+import {
+  localize,
+  type ExperienceRow,
+  type FaqRow,
+  type ProfileRow,
+  type ProjectRow,
+  type ServiceRow,
+  type TestimonialRow,
+} from "./content";
 
 // localize is pure; keep the Supabase client (and its server-only guard) out of the test.
-vi.mock("./db", () => ({ db: {} }));
+vi.mock("./db", () => ({ db: {}, mediaUrl: (path: string) => `https://cdn.test/${path}` }));
 
 const l = (fr: string, en = `${fr}-en`) => ({ fr, en });
 
@@ -22,6 +30,13 @@ const project = (title: string, sort_order: number): ProjectRow => ({
   image_path: null,
   sort_order,
   published: true,
+  slug: null,
+  kind: null,
+  client: null,
+  year: null,
+  solution: null,
+  metrics: [],
+  featured: false,
 });
 
 const experience = (organization: string, start_date: string, end_date: string | null): ExperienceRow => ({
@@ -48,9 +63,52 @@ const profile: ProfileRow = {
   linkedin_url: "https://linkedin.test",
   github_url: "https://github.test",
   cv_path: null,
+  headline: null,
+  availability_status: "available",
+  booking_url: null,
 };
 
+const service = (slug: string, sort_order: number): ServiceRow => ({
+  id: slug,
+  slug,
+  title: l(slug),
+  summary: l("summary"),
+  deliverables: { fr: ["page"], en: ["page-en"] },
+  price_from: 990,
+  price_unit: "project",
+  icon: "globe",
+  sort_order,
+  published: true,
+});
+
+const testimonial = (author: string, sort_order: number, extra: Partial<TestimonialRow> = {}): TestimonialRow => ({
+  id: author,
+  author,
+  author_role: null,
+  company: null,
+  quote: l("quote"),
+  avatar_path: null,
+  project_id: null,
+  sort_order,
+  published: true,
+  ...extra,
+});
+
+const faq = (question: string, sort_order: number): FaqRow => ({
+  id: question,
+  question: l(question),
+  answer: l("answer"),
+  sort_order,
+  published: true,
+});
+
 const rows = {
+  services: [service("app", 2), service("site", 1)],
+  testimonials: [
+    testimonial("second", 2),
+    testimonial("first", 1, { author_role: { fr: "Gérante", en: "" }, avatar_path: "testimonials/a.png", project_id: "p1" }),
+  ],
+  faqs: [faq("Délais", 2), faq("Prix", 1)],
   projects: [project("B", 2), project("A", 1), project("C", 3)],
   experiences: [
     experience("old", "2021-09-01", "2023-06-01"),
@@ -79,5 +137,33 @@ describe("localize", () => {
 
   it("reverses the WhatsApp number", () => {
     expect(localize(rows, "fr").profile.whatsapp).toBe("87654321633");
+  });
+});
+
+describe("localize: services, testimonials and faqs", () => {
+  it("sorts each section by sort_order and picks the language", () => {
+    const { services, testimonials, faqs } = localize(rows, "en");
+    expect(services.map((s) => s.title)).toEqual(["site-en", "app-en"]);
+    expect(services[0]).toMatchObject({ slug: "site", summary: "summary-en", deliverables: ["page-en"], priceFrom: 990 });
+    expect(testimonials.map((t) => t.author)).toEqual(["first", "second"]);
+    expect(faqs).toEqual([
+      { question: "Prix-en", answer: "answer-en" },
+      { question: "Délais-en", answer: "answer-en" },
+    ]);
+  });
+
+  it("resolves the avatar URL and nulls a role missing in that language", () => {
+    expect(localize(rows, "fr").testimonials[0]).toMatchObject({
+      role: "Gérante",
+      avatar: "https://cdn.test/testimonials/a.png",
+      projectId: "p1",
+    });
+    expect(localize(rows, "en").testimonials[0].role).toBeNull();
+    expect(localize(rows, "en").testimonials[1]).toMatchObject({ role: null, avatar: null, projectId: null });
+  });
+
+  it("returns empty sections when nothing is published", () => {
+    const { services, testimonials, faqs } = localize({ ...rows, services: [], testimonials: [], faqs: [] }, "fr");
+    expect([services, testimonials, faqs]).toEqual([[], [], []]);
   });
 });

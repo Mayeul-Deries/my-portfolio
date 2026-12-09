@@ -82,6 +82,34 @@ export function LocalizedField({ label, name, errors, hint, multiline, defaultVa
   );
 }
 
+export function SelectField({
+  label,
+  name,
+  errors,
+  hint,
+  children,
+  ...rest
+}: Omit<Common, "multiline"> & React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className="space-y-1">
+      <label htmlFor={name} className="block text-sm font-medium">
+        {label}
+      </label>
+      <select
+        id={name}
+        name={name}
+        className={inputClass}
+        aria-invalid={!!errors?.length || undefined}
+        aria-describedby={describedBy(name, hint, errors)}
+        {...rest}
+      >
+        {children}
+      </select>
+      <Messages name={name} hint={hint} errors={errors} />
+    </div>
+  );
+}
+
 export function ConfirmButton({ message, children, className }: { message: string; children: React.ReactNode; className?: string }) {
   return (
     <button type="submit" className={className} onClick={(e) => !confirm(message) && e.preventDefault()}>
