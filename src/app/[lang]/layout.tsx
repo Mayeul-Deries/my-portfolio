@@ -46,7 +46,15 @@ export default async function RootLayout({ children, params }: Props & { childre
       <head>
         <ThemeScript />
       </head>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-md bg-primary font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:px-4 focus:py-3"
+        >
+          {getDictionary(lang).nav.skip}
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

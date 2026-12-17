@@ -8,7 +8,6 @@
     "about": "About",
     "faq": "FAQ",
     "cta": "Let's talk about your project",
-    "language": "Language",
     "theme": "Toggle theme",
     "menu": "Menu",
     "close": "Close"
@@ -105,6 +104,8 @@
   },
   "footer": {
     "tagline": "Mayeul Deries, freelance web developer in Grenoble",
+    "label": "Footer",
+    "email": "Email",
     "services": "Services",
     "work": "Work",
     "faq": "FAQ",

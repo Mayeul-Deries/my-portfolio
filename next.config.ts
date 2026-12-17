@@ -4,7 +4,8 @@ import { redirects, rewrites } from "./src/lib/routes";
 // French lives at "/" (best URL for ranking on the name), English at "/en".
 const nextConfig: NextConfig = {
   // Image uploads (4 MB max) go through Server Actions.
-  experimental: { serverActions: { bodySizeLimit: "5mb" } },
+  // globalNotFound: with two root layouts, only app/global-not-found.tsx can render a branded 404 for unknown URLs.
+  experimental: { serverActions: { bodySizeLimit: "5mb" }, globalNotFound: true },
   // CI runs typegen without Supabase env: no URL means no remote images instead of a crash.
   images: {
     remotePatterns: process.env.SUPABASE_URL ? [new URL(`${process.env.SUPABASE_URL}/storage/v1/object/public/**`)] : [],

@@ -1,38 +1,23 @@
-"use client";
-
-import { useOptimistic, useTransition } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { FR, US } from "country-flag-icons/react/3x2";
 import type { Locale } from "@/lib/i18n";
 
-const flagClass = (visible: boolean) =>
-  `h-[1rem] w-[1rem] transition-all duration-300 ${visible ? "rotate-0 scale-100" : "rotate-90 scale-0"}`;
+const names = { fr: "Version française", en: "English version" };
 
-// Shows the current language's flag; clicking switches to the other one.
-export const LanguageChanger = ({ lang, href, label }: { lang: Locale; href: string; label: string }) => {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
-  // Flips the flag immediately, then settles on the real locale once the new page has loaded.
-  const [shown, setShown] = useOptimistic(lang);
+// href: the same page in the other language.
+export const LanguageChanger = ({ lang, href }: { lang: Locale; href: string }) => {
   const target = lang === "fr" ? "en" : "fr";
   return (
     <Link
       href={href}
-      aria-label={label}
-      aria-disabled={isPending}
-      className="relative inline-flex items-center justify-center h-4 w-8"
-      onClick={(e) => {
-        e.preventDefault();
-        if (isPending) return; // ignore extra clicks while the switch is in flight
-        startTransition(() => {
-          setShown(target);
-          router.push(href, { scroll: false });
-        });
-      }}
+      hrefLang={target}
+      lang={target}
+      // Starts with the visible text, so voice control users can say what they see (WCAG 2.5.3).
+      aria-label={`FR / EN, ${names[target]}`}
+      className="flex min-h-11 min-w-11 items-center justify-center gap-1 whitespace-nowrap rounded-md px-1.5 text-sm text-muted-foreground hover:text-primary"
     >
-      <FR className={flagClass(shown === "fr")} />
-      <US className={`absolute ${flagClass(shown === "en")}`} />
+      <span className={lang === "fr" ? "font-semibold text-foreground" : undefined}>FR</span>
+      <span>/</span>
+      <span className={lang === "en" ? "font-semibold text-foreground" : undefined}>EN</span>
     </Link>
   );
 };

@@ -1,0 +1,97 @@
+import { business } from "@/lib/business";
+import type { Locale, Localized } from "@/lib/i18n";
+import { LegalPage, legalMetadata, type LegalCopy } from "./LegalPage";
+
+const { name, siret, address, phone, host } = business;
+
+const copy: Localized<LegalCopy> = {
+  fr: {
+    title: "Mentions légales",
+    description: "Éditeur, hébergeur et informations légales du site de Mayeul Deries, développeur web freelance à Grenoble.",
+    sections: ({ email }) => [
+      {
+        title: "Éditeur du site",
+        body: (
+          <>
+            <p>{name}, entrepreneur individuel sous le régime de la micro-entreprise.</p>
+            <p>SIRET : {siret}</p>
+            <p>Adresse : {address}</p>
+            <p>Téléphone : {phone}</p>
+            <p>
+              E-mail : <a href={`mailto:${email}`}>{email}</a>
+            </p>
+            <p>TVA non applicable, art. 293 B du CGI.</p>
+          </>
+        ),
+      },
+      { title: "Directeur de la publication", body: <p>{name}</p> },
+      {
+        title: "Hébergeur",
+        body: (
+          <p>
+            {host.name}, {host.address}. <a href={host.website}>{host.website}</a>
+          </p>
+        ),
+      },
+      {
+        title: "Propriété intellectuelle",
+        body: (
+          <p>
+            Les textes, visuels et le logo de ce site appartiennent à {name}, sauf mention contraire. Les marques et logos de tiers
+            restent la propriété de leurs titulaires.
+          </p>
+        ),
+      },
+    ],
+  },
+  en: {
+    title: "Legal notice",
+    description: "Publisher, hosting provider and legal information for the website of Mayeul Deries, freelance web developer in Grenoble.",
+    sections: ({ email }) => [
+      {
+        title: "Publisher",
+        body: (
+          <>
+            <p>{name}, sole trader registered as a French micro-entreprise.</p>
+            <p>SIRET: {siret}</p>
+            <p>Address: {address}</p>
+            <p>Phone: {phone}</p>
+            <p>
+              Email: <a href={`mailto:${email}`}>{email}</a>
+            </p>
+            <p>VAT not applicable, art. 293 B of the French tax code.</p>
+          </>
+        ),
+      },
+      { title: "Publication director", body: <p>{name}</p> },
+      {
+        title: "Hosting provider",
+        body: (
+          <p>
+            {host.name}, {host.address}. <a href={host.website}>{host.website}</a>
+          </p>
+        ),
+      },
+      {
+        title: "Intellectual property",
+        body: (
+          <p>
+            The texts, visuals and logo on this site belong to {name}, unless stated otherwise. Third-party trademarks and logos remain
+            the property of their owners.
+          </p>
+        ),
+      },
+    ],
+  },
+};
+
+type Props = { params: Promise<{ lang: Locale }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { lang } = await params;
+  return legalMetadata(lang, "legal", copy[lang]);
+}
+
+export default async function Page({ params }: Props) {
+  return <LegalPage lang={(await params).lang} page="legal" copy={copy} />;
+}
