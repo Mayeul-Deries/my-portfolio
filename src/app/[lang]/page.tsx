@@ -1,4 +1,6 @@
+import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
+import { business } from "@/lib/business";
 import { getDictionary, localePath, SITE_URL, type Locale } from "@/lib/i18n";
 import { Navbar } from "@/components/customs/Navbar";
 import { Footer } from "@/components/customs/Footer";
@@ -20,21 +22,44 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
   const { profile, projects, experiences, services, testimonials, faqs } = await getContent(lang);
 
   // One consistent identity for Google: same name, title and profiles everywhere.
+  // No address, phone or SIRET: they are still placeholders in lib/business.ts.
+  const url = SITE_URL + localePath(lang);
+  const image = `${SITE_URL}/mayeul-deries.jpg`;
+  const employer = experiences.find((e) => e.type === "work" && e.end === null)?.company;
+  // Day rates are left out: they are not comparable with project prices.
+  const prices = services.flatMap((s) => (s.priceUnit === "project" && s.priceFrom != null ? [s.priceFrom] : []));
+  const minPrice = prices.length
+    ? new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.min(...prices))
+    : null;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Mayeul Deries",
-    url: SITE_URL + localePath(lang),
-    image: `${SITE_URL}/mayeul-deries.jpg`,
-    jobTitle: dict.seo.jobTitle,
-    sameAs: [profile.linkedin, profile.github],
-    worksFor: { "@type": "Organization", name: experiences.find((e) => e.type === "work" && e.end === null)?.company },
-    alumniOf: experiences.filter((e) => e.type === "education").map((e) => ({ "@type": "EducationalOrganization", name: e.company })),
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#business`,
+    name: business.name,
+    description: dict.seo.description,
+    url,
+    image,
+    areaServed: [
+      { "@type": "City", name: "Grenoble" },
+      { "@type": "AdministrativeArea", name: "Isère" },
+      { "@type": "Country", name: "France" },
+    ],
+    priceRange: minPrice ? dict.seo.priceRange.replace("{price}", minPrice) : undefined,
+    founder: {
+      "@type": "Person",
+      name: "Mayeul Deries",
+      url,
+      image,
+      jobTitle: dict.seo.jobTitle,
+      sameAs: [profile.linkedin, profile.github].filter(Boolean),
+      worksFor: employer ? { "@type": "Organization", name: employer } : undefined,
+      alumniOf: experiences.filter((e) => e.type === "education").map((e) => ({ "@type": "EducationalOrganization", name: e.company })),
+    },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr")} />
       <main id="main">
         <Hero dict={dict.hero} profile={profile} />

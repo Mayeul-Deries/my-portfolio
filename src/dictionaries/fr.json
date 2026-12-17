@@ -114,9 +114,10 @@
     "privacy": "Confidentialité"
   },
   "seo": {
-    "title": "Mayeul Deries | Ingénieur logiciel full-stack",
-    "description": "Portfolio de Mayeul Deries, élève ingénieur en développement logiciel à IMT Mines Alès et développeur full-stack en alternance : projets, expériences et contact.",
-    "jobTitle": "Ingénieur logiciel full-stack"
+    "title": "Création de sites web et automatisations à Grenoble | Mayeul Deries",
+    "description": "Développeur web freelance à Grenoble : sites vitrines que vous modifiez vous-même, automatisations et applications sur mesure. Prix au forfait, appel découverte gratuit.",
+    "jobTitle": "Développeur web freelance",
+    "priceRange": "À partir de {price}"
   },
   "kinds": {
     "client": "Client",

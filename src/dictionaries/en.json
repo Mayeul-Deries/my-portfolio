@@ -114,9 +114,10 @@
     "privacy": "Privacy"
   },
   "seo": {
-    "title": "Mayeul Deries | Full-Stack Software Engineer",
-    "description": "Portfolio of Mayeul Deries, software engineering student at IMT Mines Alès and full-stack apprentice developer: projects, experience and contact.",
-    "jobTitle": "Full-Stack Software Engineer"
+    "title": "Websites and automations in Grenoble, France | Mayeul Deries",
+    "description": "Freelance web developer in Grenoble, France: websites you can edit yourself, automations and custom apps. Fixed-price quotes, free discovery call.",
+    "jobTitle": "Freelance web developer",
+    "priceRange": "From {price}"
   },
   "kinds": {
     "client": "Client",

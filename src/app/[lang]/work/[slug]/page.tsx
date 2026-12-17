@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { Footer } from "@/components/customs/Footer";
 import { Navbar } from "@/components/customs/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getContent } from "@/lib/content";
-import { getDictionary, localePath, locales, type Locale } from "@/lib/i18n";
+import { getDictionary, localePath, locales, SITE_URL, type Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ lang: Locale; slug: string }> };
 
@@ -67,8 +68,19 @@ export default async function CaseStudyPage({ params }: Props) {
   const h2 = "text-2xl font-semibold md:text-3xl";
   const crumb = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: t.home, path: home },
+      { name: t.work, path: `${home}#work` },
+      { name: project.title, path: localePath(lang, "work", slug) },
+    ].map(({ name, path }, i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE_URL + path })),
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr", "work", slug)} />
       <main id="main" className="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-6 md:pb-24">
         <nav aria-label={t.breadcrumb}>
