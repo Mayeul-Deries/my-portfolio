@@ -112,18 +112,6 @@
   }
 }
 
-@keyframes shine {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-.animate-shine {
-  animation: shine 5s linear infinite;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -133,8 +121,5 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-shine {
-    animation: none;
   }
 }

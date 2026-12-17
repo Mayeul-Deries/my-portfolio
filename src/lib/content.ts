@@ -154,7 +154,6 @@ export function localize({ projects, experiences, profile, services, testimonial
       image: p.image_path ? mediaUrl(p.image_path) : null,
       tags: p.tags,
       stack: p.stack,
-      icon: p.icon,
       github: p.github_url,
       demo: p.demo_url,
     })),

@@ -1,53 +1,125 @@
 {
   "nav": {
-    "home": "Home",
-    "experiences": "Experiences",
-    "projects": "Projects",
-    "contact": "Contact",
+    "label": "Main",
+    "skip": "Skip to content",
+    "services": "Services",
+    "work": "Work",
+    "process": "Process",
+    "about": "About",
+    "faq": "FAQ",
+    "cta": "Let's talk about your project",
     "language": "Language",
     "theme": "Toggle theme",
     "menu": "Menu",
     "close": "Close"
   },
   "hero": {
-    "skills": "Main stack & Tools",
-    "contact": "Contact Me",
-    "projects": "My Projects",
-    "scroll": "See my journey"
+    "eyebrow": "Freelance web developer · Grenoble, France · remote-friendly",
+    "available": "Available for new projects",
+    "unavailable": "Fully booked for now: write to me for what comes next",
+    "headline": "Websites and automations that save small businesses hours every week.",
+    "subtitle": "Sites you can edit yourself, and workflows that take repetitive tasks off your plate.",
+    "cta": "Let's talk about your project",
+    "booking": "Book a 20-minute call",
+    "reassurance": ["Free discovery call", "Fixed price", "You own the code"]
   },
-  "experiences": {
-    "title": "My Journey",
-    "work": "Work Experience",
-    "education": "Education",
-    "present": "Present"
+  "services": {
+    "title": "What I can do for you",
+    "intro": "Four packages, each with a starting price. The final price is fixed in the quote, after a first conversation.",
+    "from": "From {price}",
+    "perDay": "{price} / day",
+    "onQuote": "On quote",
+    "cta": "Let's discuss it",
+    "note": "1 month of support included, maintenance and hosting available afterwards. VAT not applicable, art. 293 B of the French tax code."
   },
-  "projects": {
-    "title": "My Projects",
-    "description": "Here is a selection of projects I have worked on, showcasing my skills in software development.",
-    "features": "Key Features",
-    "stack": "Tech Stack",
-    "code": "Source code",
-    "demo": "Demo",
-    "no_code": "Confidential source code",
-    "no_demo": "Demo not available"
+  "work": {
+    "title": "Work",
+    "intro": "Real projects. Each one says whether it was for a client, a personal project or a school project.",
+    "cta": "Read the case study"
+  },
+  "process": {
+    "title": "How we work together",
+    "steps": [
+      {
+        "title": "Discovery call (20 min, free).",
+        "text": "You tell me about your business and what is costing you time. I tell you frankly whether I can help."
+      },
+      {
+        "title": "Scoping and fixed-price quote.",
+        "text": "I send you a detailed quote at a fixed price: no overruns along the way."
+      },
+      {
+        "title": "Build, with a demo every week.",
+        "text": "You see the project move forward and we correct course early."
+      },
+      {
+        "title": "Delivery and handover.",
+        "text": "Launch, a walkthrough, 1 month of support included. The code and the accounts are yours."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "caseStudy": "Read the case study"
+  },
+  "about": {
+    "title": "About",
+    "career": "Background",
+    "present": "today",
+    "skills": "Skills"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "outro": "Your question isn't on the list?",
+    "ask": "Ask me."
   },
   "contact": {
-    "title": "Get in Touch",
-    "description": "I'm always open to discussing new opportunities, collaborations, or projects. Feel free to reach out through one of the channels below.",
-    "contact": "Contact Me",
-    "connect": "Or connect with Me",
+    "title": "Let's talk about your project",
+    "text": "A website to build, a task that takes too much of your time, an idea for a tool? Describe what you need in a few lines and I'll get back to you within 48 business hours.",
     "email": "Email",
-    "whatsapp": "Quick Chat",
+    "booking": "Book a 20-minute call",
+    "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "location": "Grenoble · remote anywhere in France"
+  },
+  "caseStudy": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "work": "Work",
+    "metrics": "Key figures",
+    "problem": "The problem",
+    "solution": "The solution",
+    "result": "The result",
+    "role": "My role",
+    "stack": "Stack",
+    "demo": "Visit the site",
+    "code": "Source code",
+    "ctaTitle": "Need something similar?",
+    "cta": "Let's talk about your project"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has moved.",
+    "home": "Back to home",
+    "work": "See the work"
+  },
+  "footer": {
+    "tagline": "Mayeul Deries, freelance web developer in Grenoble",
+    "services": "Services",
+    "work": "Work",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "legal": "Legal notice",
+    "privacy": "Privacy"
   },
   "seo": {
     "title": "Mayeul Deries | Full-Stack Software Engineer",
     "description": "Portfolio of Mayeul Deries, software engineering student at IMT Mines Alès and full-stack apprentice developer: projects, experience and contact.",
     "jobTitle": "Full-Stack Software Engineer"
   },
-  "footer": {
-    "rights": "Mayeul Deries. All rights reserved.",
-    "builtWith": "My portfolio | Built with Next.js, TailwindCSS & Motion."
+  "kinds": {
+    "client": "Client",
+    "personal": "Personal project",
+    "school": "School project"
   }
 }

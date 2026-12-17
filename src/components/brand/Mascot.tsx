@@ -13,7 +13,7 @@ const EYES_WIDE = "M8.5 -5H6.5M8.5 5H6.5";
 // logo, logo, 5 mascot keyframes, logo, logo
 const poses = (logo: string, mascot: string) => [logo, logo, mascot, mascot, mascot, mascot, mascot, logo, logo].join(";");
 
-export function Mascot({ className = "size-40", label = "Mayeul Deries" }: { className?: string; label?: string }) {
+export function Mascot({ className = "size-40", label }: { className?: string; label?: string }) {
   // SMIL parses "id.mouseenter": keep only characters that cannot be read as an offset or a separator.
   const id = `mascot${useId().replace(/\W/g, "")}`;
   const timing = { dur: "4.5s", begin: `0s;${id}.mouseenter`, restart: "whenNotActive" as const };
@@ -36,7 +36,7 @@ export function Mascot({ className = "size-40", label = "Mayeul Deries" }: { cla
   const colors = "stroke-highlight dark:stroke-highlight-foreground";
 
   return (
-    <svg viewBox="0 0 64 64" role="img" aria-label={label} className={className}>
+    <svg viewBox="0 0 64 64" role={label ? "img" : undefined} aria-label={label} aria-hidden={!label || undefined} className={className}>
       <rect id={id} width="64" height="64" rx="14" className="fill-highlight-foreground dark:fill-highlight" />
       {/* pointer-events-none: the strokes must not steal the hover from the tile underneath */}
       <g {...stroke} className={`pointer-events-none motion-reduce:hidden ${colors}`}>

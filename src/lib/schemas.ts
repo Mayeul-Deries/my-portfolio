@@ -51,7 +51,7 @@ const metric = z.string().transform((line, ctx) => {
 export const projectKinds = { client: "Client", personal: "Personnel", school: "École" } as const;
 export type ProjectKind = keyof typeof projectKinds;
 
-// Keys of the icon map in src/components/sections/Projects.tsx.
+// Still edited in the admin; the public case-study cards do not display it.
 export const projectIcons = ["folder", "bot", "database", "file-code", "sheet", "toy-brick"] as const;
 export type ProjectIcon = (typeof projectIcons)[number];
 

@@ -1,53 +1,125 @@
 {
   "nav": {
-    "home": "Accueil",
-    "experiences": "Expérience",
-    "projects": "Projets",
-    "contact": "Contact",
-    "language": "Langage",
+    "label": "Principale",
+    "skip": "Aller au contenu",
+    "services": "Offres",
+    "work": "Réalisations",
+    "process": "Méthode",
+    "about": "À propos",
+    "faq": "FAQ",
+    "cta": "Parler de votre projet",
+    "language": "Langue",
     "theme": "Changer de thème",
     "menu": "Menu",
     "close": "Fermer"
   },
   "hero": {
-    "skills": "Technologies & Outils",
-    "contact": "Contactez-moi",
-    "projects": "Mes projets",
-    "scroll": "Voir mon parcours"
+    "eyebrow": "Développeur web freelance · Grenoble",
+    "available": "Disponible pour de nouveaux projets",
+    "unavailable": "Complet pour le moment : écrivez-moi pour la suite",
+    "headline": "Des sites et des outils web qui font gagner du temps aux pros de la région grenobloise.",
+    "subtitle": "Je crée des sites vitrines que vous modifiez vous-même, sans repasser par un développeur, et j'automatise les tâches répétitives qui vous prennent des heures chaque semaine.",
+    "cta": "Parler de votre projet",
+    "booking": "Réserver un appel de 20 min",
+    "reassurance": ["Appel découverte gratuit", "Prix au forfait", "Le code vous appartient"]
   },
-  "experiences": {
-    "title": "Mon parcours",
-    "work": "Expérience professionnelle",
-    "education": "Formation",
-    "present": "Présent"
+  "services": {
+    "title": "Ce que je peux faire pour vous",
+    "intro": "Quatre formules, un prix de départ affiché. Le prix final est fixé au forfait dans le devis, après un premier échange.",
+    "from": "À partir de {price}",
+    "perDay": "{price} / jour",
+    "onQuote": "Sur devis",
+    "cta": "En parler",
+    "note": "1 mois de suivi inclus, maintenance et hébergement possibles ensuite. TVA non applicable, art. 293 B du CGI."
   },
-  "projects": {
-    "title": "Mes Projets",
-    "description": "Voici une sélection de projets sur lesquels j'ai travaillé, mettant en avant mes compétences en développement logiciel.",
-    "features": "Fonctionnalités clés",
-    "stack": "Stack technique",
-    "code": "Code source",
-    "demo": "Demo",
-    "no_code": "Code source confidentiel",
-    "no_demo": "Démo non disponible"
+  "work": {
+    "title": "Réalisations",
+    "intro": "Des projets réels. Chaque fiche indique s'il s'agit d'un projet client, personnel ou d'école.",
+    "cta": "Voir l'étude de cas"
+  },
+  "process": {
+    "title": "Comment on travaille ensemble",
+    "steps": [
+      {
+        "title": "Appel découverte (20 min, gratuit).",
+        "text": "Vous m'expliquez votre activité et ce qui vous fait perdre du temps. Je vous dis franchement si je peux vous aider."
+      },
+      {
+        "title": "Cadrage et devis au forfait.",
+        "text": "Je vous envoie un devis détaillé à prix fixe : pas de dépassement en cours de route."
+      },
+      {
+        "title": "Construction, avec une démo chaque semaine.",
+        "text": "Vous voyez le projet avancer et on corrige le tir tôt."
+      },
+      {
+        "title": "Livraison et passation.",
+        "text": "Mise en ligne, prise en main, 1 mois de suivi inclus. Le code et les accès sont à vous."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Témoignages",
+    "caseStudy": "Voir l'étude de cas"
+  },
+  "about": {
+    "title": "À propos",
+    "career": "Parcours",
+    "present": "aujourd'hui",
+    "skills": "Compétences"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "outro": "Votre question n'est pas dans la liste ?",
+    "ask": "Posez-la-moi."
   },
   "contact": {
-    "title": "Prenez contact",
-    "description": "Je suis toujours ouvert à discuter de nouvelles opportunités, collaborations ou projets. N'hésitez pas à me contacter via l'un des canaux ci-dessous.",
-    "contact": "Contactez Moi",
-    "connect": "Ou connectez-vous avec moi",
-    "email": "Email",
-    "whatsapp": "Chat rapide",
+    "title": "Parlons de votre projet",
+    "text": "Un site à créer, une tâche qui vous prend trop de temps, une idée d'outil ? Décrivez-moi votre besoin en quelques lignes, je vous réponds sous 48 h ouvrées.",
+    "email": "E-mail",
+    "booking": "Réserver un appel de 20 min",
+    "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "location": "Grenoble · à distance partout en France"
+  },
+  "caseStudy": {
+    "breadcrumb": "Fil d'Ariane",
+    "home": "Accueil",
+    "work": "Réalisations",
+    "metrics": "Chiffres clés",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "result": "Le résultat",
+    "role": "Mon rôle",
+    "stack": "Stack",
+    "demo": "Voir le site",
+    "code": "Code source",
+    "ctaTitle": "Un besoin similaire ?",
+    "cta": "Parler de votre projet"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "home": "Retour à l'accueil",
+    "work": "Voir les réalisations"
+  },
+  "footer": {
+    "tagline": "Mayeul Deries, développeur web freelance à Grenoble",
+    "services": "Offres",
+    "work": "Réalisations",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité"
   },
   "seo": {
     "title": "Mayeul Deries | Ingénieur logiciel full-stack",
     "description": "Portfolio de Mayeul Deries, élève ingénieur en développement logiciel à IMT Mines Alès et développeur full-stack en alternance : projets, expériences et contact.",
     "jobTitle": "Ingénieur logiciel full-stack"
   },
-  "footer": {
-    "rights": "Mayeul Deries. Tous droits réservés.",
-    "builtWith": "Mon portfolio | Créé avec Next.js, TailwindCSS & Motion."
+  "kinds": {
+    "client": "Client",
+    "personal": "Projet perso",
+    "school": "Projet d'école"
   }
 }

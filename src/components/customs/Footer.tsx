@@ -1,8 +1,8 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import type { Content } from "@/lib/content";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
-type Props = { dict: Dictionary["footer"]; profile: Content["profile"] };
+type Props = { lang: Locale; dict: Dictionary["footer"]; profile: Content["profile"] };
 
 export const Footer = ({ dict, profile }: Props) => {
   const links = [
@@ -15,13 +15,11 @@ export const Footer = ({ dict, profile }: Props) => {
     <footer className="border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8">
         <div className="flex flex-col items-center space-y-3">
-          <div className="text-xl font-bold">Mayeul Deries</div>
-          <p className="text-center text-xs sm:text-sm text-muted-foreground max-w-lg">{profile.roles.join(" | ")}</p>
-          <span className="w-full text-center sm:w-auto text-sm text-muted-foreground">{dict.builtWith}</span>
+          <p className="text-center text-sm text-muted-foreground">{dict.tagline}</p>
         </div>
         <div className="flex flex-col pt-2 justify-between items-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} {dict.rights}
+            © {new Date().getFullYear()} Mayeul Deries
           </p>
           <div className="flex gap-8 md:pt-2">
             {links.map(({ href, label, icon: Icon }) => (
