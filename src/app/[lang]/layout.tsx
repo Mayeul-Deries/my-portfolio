@@ -7,7 +7,6 @@ import "../globals.css";
 
 type Props = { params: Promise<{ lang: string }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
 

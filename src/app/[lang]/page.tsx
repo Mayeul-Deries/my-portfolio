@@ -11,6 +11,9 @@ import { About } from "@/components/sections/About";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 
+// Only the static locales exist; unknown first segments fall through to the branded 404.
+export const dynamicParams = false;
+
 export default async function Page({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const dict = getDictionary(lang);

@@ -3,6 +3,9 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getDictionary, locales, type Locale } from "@/lib/i18n";
 
+// Only the static locales exist; unknown first segments fall through to the branded 404.
+export const dynamicParams = false;
+
 export const alt = "Mayeul Deries";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

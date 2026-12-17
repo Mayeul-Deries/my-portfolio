@@ -2,6 +2,9 @@ import { business } from "@/lib/business";
 import type { Locale, Localized } from "@/lib/i18n";
 import { LegalPage, legalMetadata, type LegalCopy } from "./LegalPage";
 
+// Only the static locales exist; unknown first segments fall through to the branded 404.
+export const dynamicParams = false;
+
 const { name, siret, address, phone, host } = business;
 
 const copy: Localized<LegalCopy> = {
