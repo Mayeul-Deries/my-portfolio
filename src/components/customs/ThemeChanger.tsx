@@ -20,7 +20,7 @@ export const ThemeChanger = ({ label }: { label: string }) => (
     type="button"
     aria-label={label}
     onClick={toggleTheme}
-    className="relative flex items-center justify-center cursor-pointer select-none rounded-sm p-2"
+    className="relative flex items-center justify-center size-11 cursor-pointer select-none rounded-md"
   >
     <Sun className="theme-icon h-[1rem] w-[1rem] rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0" />
     <Moon className="theme-icon absolute h-[1rem] w-[1rem] rotate-90 scale-0 transition-all duration-300 dark:rotate-0 dark:scale-100" />
