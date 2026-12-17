@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { redirects, rewrites } from "./src/lib/routes";
 
 // French lives at "/" (best URL for ranking on the name), English at "/en".
 const nextConfig: NextConfig = {
@@ -22,12 +23,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [{ source: "/fr", destination: "/", permanent: true }];
-  },
-  async rewrites() {
-    return [{ source: "/", destination: "/fr" }];
-  },
+  redirects: async () => redirects(),
+  rewrites: async () => rewrites(),
 };
 
 export default nextConfig;
