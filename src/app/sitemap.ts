@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/i18n";
+import { getContent } from "@/lib/content";
+import { localePath, SITE_URL } from "@/lib/i18n";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = { fr: `${SITE_URL}/`, en: `${SITE_URL}/en` };
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // One entry per language, each listing both as alternates.
+  const page = (fr: string, en: string, priority: number) => {
+    const languages = { fr: SITE_URL + fr, en: SITE_URL + en };
+    return Object.values(languages).map((url) => ({ url, changeFrequency: "monthly" as const, priority, alternates: { languages } }));
+  };
+  const { projects } = await getContent("fr");
   return [
-    { url: languages.fr, changeFrequency: "monthly", priority: 1, alternates: { languages } },
-    { url: languages.en, changeFrequency: "monthly", priority: 0.8, alternates: { languages } },
+    ...page(localePath("fr"), localePath("en"), 1),
+    ...projects.flatMap(({ slug }) => (slug ? page(localePath("fr", "work", slug), localePath("en", "work", slug), 0.8) : [])),
+    ...page(localePath("fr", "legal"), localePath("en", "legal"), 0.2),
+    ...page(localePath("fr", "privacy"), localePath("en", "privacy"), 0.2),
   ];
 }
