@@ -5,7 +5,7 @@ import { LegalPage, legalMetadata, type LegalCopy } from "./LegalPage";
 // Only the static locales exist; unknown first segments fall through to the branded 404.
 export const dynamicParams = false;
 
-const { name, siret, address, phone, host } = business;
+const { name, siret, address, host } = business;
 
 const copy: Localized<LegalCopy> = {
   fr: {
@@ -19,7 +19,6 @@ const copy: Localized<LegalCopy> = {
             <p>{name}, entrepreneur individuel sous le régime de la micro-entreprise.</p>
             <p>SIRET : {siret}</p>
             <p>Adresse : {address}</p>
-            <p>Téléphone : {phone}</p>
             <p>
               E-mail : <a href={`mailto:${email}`}>{email}</a>
             </p>
@@ -58,7 +57,6 @@ const copy: Localized<LegalCopy> = {
             <p>{name}, sole trader registered as a French micro-entreprise.</p>
             <p>SIRET: {siret}</p>
             <p>Address: {address}</p>
-            <p>Phone: {phone}</p>
             <p>
               Email: <a href={`mailto:${email}`}>{email}</a>
             </p>
