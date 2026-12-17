@@ -1,69 +1,47 @@
-"use client";
-
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { Mail, Linkedin, MessageCircle, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CalendarDays, Linkedin, Mail, MapPin } from "lucide-react";
+import { WhatsAppLink } from "@/components/customs/WhatsAppLink";
+import { buttonVariants } from "@/components/ui/button";
 import type { Content } from "@/lib/content";
 import type { Dictionary } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 type Props = { dict: Dictionary["contact"]; profile: Content["profile"] };
 
-export const Contact = ({ dict, profile }: Props) => {
-  const links = [
-    { href: `mailto:${profile.email}`, label: dict.email, icon: Mail },
-    { href: "https://wa.me/", label: dict.whatsapp, icon: MessageCircle, reversedPhone: profile.whatsapp },
-    { href: profile.linkedin, label: dict.linkedin, icon: Linkedin },
-  ];
-
-  return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 md:px-10 lg:px-16 py-24 bg-muted/30"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="max-w-5xl w-full mx-auto space-y-14"
-      >
-        <div className="text-center mb-12">
-          <h2 id="contact-title" className="text-4xl md:text-5xl font-bold">{dict.title}</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mt-4">{dict.text}</p>
-        </div>
-
-        <div className="grid md:grid-cols-3 items-start">
-          <div className="flex flex-col sm:flex-row flex-wrap gap-2 justify-center items-center w-full md:col-span-2">
-            {links.map(({ href, label, icon: Icon, reversedPhone }) => (
-              <Button key={label} asChild variant="pill">
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  // Runs before the browser follows the link, so the real number is only built on click.
-                  onClick={reversedPhone ? (e) => (e.currentTarget.href = href + [...reversedPhone].reverse().join("")) : undefined}
-                >
-                  <Icon className="w-4 h-4" />
-                  {label}
-                </a>
-              </Button>
-            ))}
-          </div>
-
-          <div className="flex flex-col pt-18 md:pt-0 items-center md:items-start">
-            <div className="w-48 h-48 rounded-full overflow-hidden transition-transform hover:scale-105">
-              <Image src="/mayeul-deries.jpg" alt="Mayeul Deries" width={192} height={192} className="w-full h-full object-cover" />
-            </div>
-            <h3 className="text-xl font-semibold mt-4">Mayeul Deries</h3>
-            <div className="flex items-center justify-center gap-2 text-muted-foreground">
-              <MapPin className="w-4 h-4 text-primary" />
-              <span>{dict.location}</span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </section>
+const button = (variant: "default" | "outline") =>
+  cn(
+    buttonVariants({ variant, size: "lg" }),
+    "h-auto min-h-11 whitespace-normal text-center",
+    variant === "outline" && "border-muted-foreground dark:border-muted-foreground",
   );
-};
+
+export const Contact = ({ dict, profile }: Props) => (
+  <section id="contact" aria-labelledby="contact-title" className="bg-muted">
+    <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 md:py-24">
+      <h2 id="contact-title" className="text-3xl font-bold text-balance md:text-4xl">
+        {dict.title}
+      </h2>
+      <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">{dict.text}</p>
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+        <a href={`mailto:${profile.email}`} className={button("default")}>
+          <Mail aria-hidden="true" />
+          {dict.email}
+        </a>
+        {profile.bookingUrl && (
+          <a href={profile.bookingUrl} target="_blank" rel="noopener noreferrer" className={button("outline")}>
+            <CalendarDays aria-hidden="true" />
+            {dict.booking}
+          </a>
+        )}
+        <WhatsAppLink reversedPhone={profile.whatsapp} label={dict.whatsapp} className={button("outline")} />
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={button("outline")}>
+          <Linkedin aria-hidden="true" />
+          {dict.linkedin}
+        </a>
+      </div>
+      <p className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+        <MapPin aria-hidden="true" className="size-4 shrink-0 text-primary" />
+        {dict.location}
+      </p>
+    </div>
+  </section>
+);
