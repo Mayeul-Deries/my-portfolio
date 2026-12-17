@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   localize,
+  paragraphs,
   type ExperienceRow,
   type FaqRow,
   type ProfileRow,
@@ -164,5 +165,67 @@ describe("localize: services, testimonials and faqs", () => {
   it("returns empty sections when nothing is published", () => {
     const { services, testimonials, faqs } = localize({ ...rows, services: [], testimonials: [], faqs: [] }, "fr");
     expect([services, testimonials, faqs]).toEqual([[], [], []]);
+  });
+});
+
+describe("paragraphs", () => {
+  it.each([
+    ["a\n\nb", ["a", "b"]],
+    ["a\r\n\r\nb", ["a", "b"]],
+    ["  a\nsame\n \n\n b \n", ["a\nsame", "b"]],
+    ["", []],
+    [null, []],
+  ])("splits %j on blank lines", (text, expected) => {
+    expect(paragraphs(text)).toEqual(expected);
+  });
+});
+
+describe("localize: case-study and availability fields", () => {
+  it("exposes the case-study fields in the requested language", () => {
+    const row: ProjectRow = {
+      ...project("A", 1),
+      slug: "a",
+      kind: "client",
+      client: "ACME",
+      year: 2026,
+      role: l("solo"),
+      context: l("p1\n\np2", "e1\n\ne2"),
+      solution: l("sol"),
+      result: l("res", ""),
+      metrics: [{ value: "3 h", label: l("gagnées", "saved") }],
+      featured: true,
+      image_path: "projects/a.png",
+    };
+    expect(localize({ ...rows, projects: [row] }, "en").projects[0]).toMatchObject({
+      id: "A",
+      slug: "a",
+      kind: "client",
+      client: "ACME",
+      year: 2026,
+      role: "solo-en",
+      problem: ["e1", "e2"],
+      solution: ["sol-en"],
+      result: [],
+      metrics: [{ value: "3 h", label: "saved" }],
+      featured: true,
+      image: "https://cdn.test/projects/a.png",
+    });
+  });
+
+  it("returns empty values for a project without case-study content", () => {
+    expect(localize(rows, "fr").projects[0]).toMatchObject({ slug: null, role: null, problem: [], solution: [], result: [], image: null });
+  });
+
+  it("nulls a headline that is missing or empty in that language", () => {
+    const headline = (value: ProfileRow["headline"]) => localize({ ...rows, profile: { ...profile, headline: value } }, "en").profile.headline;
+    expect(headline(null)).toBeNull();
+    expect(headline(l("Titre", ""))).toBeNull();
+    expect(headline(l("Titre"))).toBe("Titre-en");
+  });
+
+  it("turns the availability status into a boolean and exposes the booking URL", () => {
+    expect(localize(rows, "fr").profile).toMatchObject({ available: true, bookingUrl: null });
+    const busy = { ...profile, availability_status: "unavailable" as const, booking_url: "https://cal.test/me" };
+    expect(localize({ ...rows, profile: busy }, "fr").profile).toMatchObject({ available: false, bookingUrl: "https://cal.test/me" });
   });
 });

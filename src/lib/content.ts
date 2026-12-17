@@ -110,6 +110,13 @@ type Rows = {
   faqs: FaqRow[];
 };
 
+// Admin textareas: a blank line starts a new paragraph.
+export const paragraphs = (text: string | null | undefined) =>
+  (text ?? "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
 const bySortOrder = <T extends { sort_order: number }>(rows: T[]) => [...rows].sort((a, b) => a.sort_order - b.sort_order);
 
 // Rows hold both languages; components only ever see the strings of the current one.
@@ -118,6 +125,9 @@ export function localize({ projects, experiences, profile, services, testimonial
     profile: {
       bio: profile.bio[lang],
       roles: profile.roles[lang],
+      headline: profile.headline?.[lang] || null,
+      available: profile.availability_status === "available",
+      bookingUrl: profile.booking_url,
       skills: profile.skills,
       location: profile.location[lang],
       email: profile.email,
@@ -127,9 +137,21 @@ export function localize({ projects, experiences, profile, services, testimonial
       github: profile.github_url,
     },
     projects: bySortOrder(projects).map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      kind: p.kind,
+      client: p.client,
+      year: p.year,
       title: p.title[lang],
       description: p.description[lang],
+      role: p.role?.[lang] || null,
+      problem: paragraphs(p.context?.[lang]),
+      solution: paragraphs(p.solution?.[lang]),
+      result: paragraphs(p.result?.[lang]),
       features: p.features[lang],
+      metrics: p.metrics.map((m) => ({ value: m.value, label: m.label[lang] })),
+      featured: p.featured,
+      image: p.image_path ? mediaUrl(p.image_path) : null,
       tags: p.tags,
       stack: p.stack,
       icon: p.icon,
