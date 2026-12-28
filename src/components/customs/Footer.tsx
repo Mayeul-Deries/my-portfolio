@@ -1,68 +1,62 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
-import type { Content } from "@/lib/content";
-import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
+import { getContent, type Content } from "@/lib/content";
+import { getDictionary, localePath, type Dictionary, type Locale } from "@/lib/i18n";
+import { navItems } from "./navItems";
 
-type Props = { lang: Locale; dict: Dictionary["footer"]; profile: Content["profile"] };
+// `profile` is still passed by other pages; the footer reads the content itself to know which sections exist.
+type Props = { lang: Locale; dict: Dictionary["footer"]; profile?: Content["profile"] };
 
-const linkClass = "flex min-h-11 items-center rounded-md text-sm text-muted-foreground hover:text-primary";
+const link =
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:text-foreground hover:underline underline-offset-4";
+// business.ts placeholders must not be published.
+const real = (value: string) => (value === "TODO" ? null : value);
 
-export const Footer = ({ lang, dict, profile }: Props) => {
-  const home = localePath(lang);
+export const Footer = async ({ lang, dict }: Props) => {
+  const content = await getContent(lang);
+  const { legal, profile } = content;
+  const line = [
+    legal.name,
+    legal.status,
+    real(legal.address),
+    real(legal.siret) && `SIRET ${legal.siret}`,
+    legal.vatNote ?? dict.vat,
+  ].filter(Boolean);
   const socials = [
-    { href: `mailto:${profile.email}`, label: dict.email, icon: Mail },
-    { href: profile.linkedin, label: "LinkedIn", icon: Linkedin, external: true },
-    { href: profile.github, label: "GitHub", icon: Github, external: true },
-  ];
+    { href: profile.linkedin, label: "LinkedIn" },
+    { href: profile.github, label: "GitHub" },
+  ].filter((s) => s.href);
 
   return (
-    <footer className="border-t">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <Image src="/brand/logo-mark.svg" alt="" width={36} height={36} unoptimized className="dark:hidden" />
-            <Image src="/brand/logo-mark-dark.svg" alt="" width={36} height={36} unoptimized className="hidden dark:block" />
-            <p className="text-sm text-muted-foreground">{dict.tagline}</p>
-          </div>
-          <nav aria-label={dict.label} className="flex flex-col md:items-end">
-            <ul className="flex flex-wrap gap-x-6">
-              {(["services", "work", "faq", "contact"] as const).map((id) => (
-                <li key={id}>
-                  <a href={`${home}#${id}`} className={linkClass}>
-                    {dict[id]}
+    <footer className="pb-12 pt-10 text-sm text-muted-foreground">
+      <div className="mx-auto max-w-[75rem] px-[clamp(14px,3vw,32px)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <p>{dict.tagline}</p>
+          <nav aria-label={dict.label}>
+            <ul role="list" className="flex flex-wrap gap-x-5">
+              {navItems(lang, getDictionary(lang).nav, content).map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} className={link}>
+                    {label}
                   </a>
                 </li>
               ))}
-            </ul>
-            <ul className="flex flex-wrap gap-x-6">
-              {(["legal", "privacy"] as const).map((page) => (
-                <li key={page}>
-                  <Link href={localePath(lang, page)} className={linkClass}>
-                    {dict[page]}
-                  </Link>
+              {socials.map(({ href, label }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+                    {label}
+                  </a>
                 </li>
               ))}
             </ul>
           </nav>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4">
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Mayeul Deries</p>
-          <ul className="-mx-3 flex">
-            {socials.map(({ href, label, icon: Icon, external }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  aria-label={label}
-                  className="flex size-11 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
-                >
-                  <Icon aria-hidden className="size-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 border-t pt-4">
+          <p>{line.join(" · ")}</p>
+          {(["legal", "privacy"] as const).map((page) => (
+            <Link key={page} href={localePath(lang, page)} className={link}>
+              {dict[page]}
+            </Link>
+          ))}
         </div>
       </div>
     </footer>

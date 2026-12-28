@@ -7,7 +7,7 @@
     "process": "Méthode",
     "about": "À propos",
     "faq": "FAQ",
-    "cta": "Parler de votre projet",
+    "cta": "Demander un devis",
     "theme": "Changer de thème",
     "menu": "Menu",
     "close": "Fermer"
@@ -103,15 +103,11 @@
     "work": "Voir les réalisations"
   },
   "footer": {
-    "tagline": "Mayeul Deries, développeur web freelance à Grenoble",
+    "tagline": "Mayeul Deries, développeur web à Grenoble",
     "label": "Pied de page",
-    "email": "E-mail",
-    "services": "Offres",
-    "work": "Réalisations",
-    "faq": "FAQ",
-    "contact": "Contact",
     "legal": "Mentions légales",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "vat": "TVA non applicable, art. 293 B du CGI"
   },
   "seo": {
     "title": "Création de sites web et automatisations à Grenoble | Mayeul Deries",

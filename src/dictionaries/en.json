@@ -2,12 +2,12 @@
   "nav": {
     "label": "Main",
     "skip": "Skip to content",
-    "services": "Services",
+    "services": "Offers",
     "work": "Work",
     "process": "Process",
     "about": "About",
     "faq": "FAQ",
-    "cta": "Let's talk about your project",
+    "cta": "Request a quote",
     "theme": "Toggle theme",
     "menu": "Menu",
     "close": "Close"
@@ -103,15 +103,11 @@
     "work": "See the work"
   },
   "footer": {
-    "tagline": "Mayeul Deries, freelance web developer in Grenoble",
+    "tagline": "Mayeul Deries, web developer in Grenoble, France",
     "label": "Footer",
-    "email": "Email",
-    "services": "Services",
-    "work": "Work",
-    "faq": "FAQ",
-    "contact": "Contact",
     "legal": "Legal notice",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "vat": "VAT not applicable, art. 293 B of the French tax code"
   },
   "seo": {
     "title": "Websites and automations in Grenoble, France | Mayeul Deries",

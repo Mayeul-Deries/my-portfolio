@@ -1,52 +1,49 @@
 "use client";
 
-import { useRef } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 type Props = {
   items: { href: string; label: string }[];
   label: string;
   menu: string;
-  close: string;
   children: React.ReactNode;
 };
 
-// A native modal <dialog> provides the inert background, Escape to close and focus return.
-export const MobileMenu = ({ items, label, menu, close, children }: Props) => {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const button = "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-accent";
-
-  return (
-    <>
-      {/* Only the button is hidden on desktop: a modal inside a display:none parent would leave the page inert. */}
-      <button type="button" aria-label={menu} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className={`${button} md:hidden`}>
-        <Menu aria-hidden />
-      </button>
-      <dialog
-        ref={dialog}
-        aria-label={menu}
-        // Same-page anchors do not navigate away, so a followed link must close the menu.
-        onClick={(e) => (e.target as Element).closest("a") && dialog.current?.close()}
-        className="m-0 ml-auto h-dvh max-h-none w-4/5 max-w-xs bg-background p-4 text-foreground backdrop:bg-black/50"
-      >
-        <form method="dialog" className="flex justify-end">
-          <button aria-label={close} className={button}>
-            <X aria-hidden />
-          </button>
-        </form>
-        <nav aria-label={label}>
-          <ul className="flex flex-col gap-1 py-4">
-            {items.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="flex min-h-11 items-center rounded-md px-3 hover:text-primary">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center justify-between border-t pt-4">{children}</div>
-      </dialog>
-    </>
-  );
-};
+// A native popover: opens without JavaScript, closes on Escape and outside click, returns focus.
+export const MobileMenu = ({ items, label, menu, children }: Props) => (
+  <div className="group lg:hidden">
+    <button
+      type="button"
+      popoverTarget="mobile-menu"
+      aria-label={menu}
+      className="flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-secondary"
+    >
+      <Menu aria-hidden className="size-5 group-has-[:popover-open]:hidden" />
+      <X aria-hidden className="hidden size-5 group-has-[:popover-open]:block" />
+    </button>
+    <div
+      id="mobile-menu"
+      popover="auto"
+      // Same-page anchors do not navigate away, so a followed link must close the menu.
+      onClick={(e) => (e.target as Element).closest("a") && e.currentTarget.hidePopover()}
+      className="inset-x-0 top-[72px] m-0 max-h-[calc(100dvh-72px)] w-full max-w-none overflow-y-auto border-y bg-background px-[clamp(14px,3vw,32px)] pb-5 pt-2 text-foreground lg:!hidden"
+    >
+      <nav aria-label={label}>
+        <ul role="list">
+          {items.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="flex min-h-13 items-center justify-between border-b font-display text-xl font-semibold tracking-[-0.02em]"
+              >
+                {item.label}
+                <ArrowRight aria-hidden className="size-5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {children}
+    </div>
+  </div>
+);
