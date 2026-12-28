@@ -1,5 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { deleteRow, markLead, moveRow, saveRow, saveRowWithImage, setFeaturedService, togglePublishedRow } from "./admin-crud";
+import {
+  deleteRow,
+  filterRows,
+  joinRows,
+  markLead,
+  metricLines,
+  moveRow,
+  saved,
+  saveRow,
+  saveRowWithImage,
+  setFeaturedProject,
+  setFeaturedService,
+  togglePublishedRow,
+} from "./admin-crud";
+import { parseLegal, parseProfile, parseProject } from "./schemas";
 
 type Row = Record<string, unknown> & { id: string; sort_order: number };
 
@@ -10,7 +24,8 @@ const { fake, redirect, requireAdmin } = vi.hoisted(() => {
 });
 
 vi.mock("server-only", () => ({}));
-vi.mock("next/navigation", () => ({ redirect }));
+vi.mock("next/navigation", () => ({ redirect, RedirectType: { replace: "replace" } }));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("./admin", () => ({ requireAdmin, revalidateSite: vi.fn() }));
 vi.mock("./db", () => ({
   db: {
@@ -73,7 +88,8 @@ describe("admin-crud", () => {
   it("swaps a row with its neighbour", async () => {
     await moveRow("projects", "c", -1);
     expect(order()).toEqual(["a", "c", "b"]);
-    expect(redirect).toHaveBeenCalledWith("/admin/projects?saved=1");
+    // Stays on the current list, so its search and filters survive.
+    expect(redirect).not.toHaveBeenCalled();
   });
 
   it("does nothing past either end", async () => {
@@ -82,10 +98,14 @@ describe("admin-crud", () => {
     expect(order()).toEqual(["a", "b", "c"]);
   });
 
-  it("flips published and returns to the table's admin page", async () => {
+  it("flips published", async () => {
     await togglePublishedRow("faqs", "a", false);
     expect(fake.rows[0].published).toBe(true);
-    expect(redirect).toHaveBeenCalledWith("/admin/faq?saved=1");
+  });
+
+  it("returns to the edit screen after a save", () => {
+    saved("faqs", "a");
+    expect(redirect).toHaveBeenCalledWith(expect.stringMatching(/^\/admin\/faq\/a\?saved=\d+$/), "replace");
   });
 
   it("deletes the row and its file", async () => {
@@ -103,6 +123,14 @@ describe("admin-crud", () => {
     fake.rows[0].featured = true;
     await setFeaturedService("b");
     expect(fake.rows.filter((r) => r.featured).map((r) => r.id)).toEqual(["b"]);
+  });
+
+  it("features and unfeatures a project without touching the others", async () => {
+    fake.rows[1].featured = true;
+    await setFeaturedProject("a", true);
+    expect(fake.rows.map((r) => !!r.featured)).toEqual([true, true, false]);
+    await setFeaturedProject("a", false);
+    expect(fake.rows[0].featured).toBe(false);
   });
 
   it("marks a lead read, then unread", async () => {
@@ -157,4 +185,86 @@ describe("saveRowWithImage", () => {
     expect(await saveRowWithImage("projects", "image_path", "a", {}, upload("image/svg+xml"))).toHaveProperty("imageError");
     expect(fake.uploaded).toEqual([]);
   });
+});
+
+const form = (entries: [string, string][]) => {
+  const fd = new FormData();
+  entries.forEach(([name, value]) => fd.append(name, value));
+  return fd;
+};
+
+describe("form rows", () => {
+  it("joins one field per row into one line per value", () => {
+    const fd = form([
+      ["deliverables_fr", "Une page"],
+      ["deliverables_fr", "Référencement\nlocal"],
+    ]);
+    joinRows(fd, "deliverables_fr");
+    expect(fd.get("deliverables_fr")).toBe("Une page\nRéférencement local");
+  });
+
+  it("builds key figures the project schema accepts, dropping empty rows", () => {
+    const fd = form([
+      ["metric_value", "3"],
+      ["metric_fr", "pages"],
+      ["metric_en", "pages"],
+      ["metric_value", ""],
+      ["metric_fr", ""],
+      ["metric_en", ""],
+    ]);
+    expect(metricLines(fd)).toEqual({});
+    expect(fd.get("metrics")).toBe("3 | pages | pages");
+    const parsed = parseProject(fd);
+    expect(parsed.success ? [] : parsed.error.issues.filter((i) => i.path[0] === "metrics")).toEqual([]);
+  });
+
+  it("refuses a half-filled or pipe-containing key figure", () => {
+    const row = (value: string, fr: string) =>
+      metricLines(
+        form([
+          ["metric_value", value],
+          ["metric_fr", fr],
+          ["metric_en", "x"],
+        ]),
+      ).error;
+    expect(row("3", "")).toContain("Chiffre 1");
+    expect(row("3", "a | b")).toContain("|");
+  });
+});
+
+describe("filterRows", () => {
+  const rows = [
+    { search: "Équipe n8n", published: true, featured: true },
+    { search: "Stocks", published: false },
+  ];
+
+  it("searches without accents or case and filters by status", () => {
+    expect(filterRows(rows, "equipe")).toEqual([rows[0]]);
+    expect(filterRows(rows, "", "masques")).toEqual([rows[1]]);
+    expect(filterRows(rows, "", "avant")).toEqual([rows[0]]);
+    expect(filterRows(rows, "stocks", "publies")).toEqual([]);
+  });
+});
+
+it("keeps the profile form and the legal notice form on separate columns", () => {
+  const profileKeys = ["bio", "roles", "skills", "location", "headline", "availability_status", "booking_url", "email", "whatsapp"];
+  const legal = parseLegal(new FormData());
+  expect(legal.success && Object.keys(legal.data).filter((key) => profileKeys.includes(key))).toEqual([]);
+  const profile = parseProfile(
+    form([
+      ["bio_fr", "a"],
+      ["bio_en", "a"],
+      ["roles_fr", "a"],
+      ["roles_en", "a"],
+      ["location_fr", "a"],
+      ["location_en", "a"],
+      ["availability_status", "available"],
+      ["email", "a@b.fr"],
+      ["whatsapp", "33600000000"],
+      ["linkedin_url", "https://a.fr"],
+      ["github_url", "https://a.fr"],
+      ["siret", "12345678901234"],
+    ]),
+  );
+  expect(profile.success && "siret" in profile.data).toBe(false);
 });

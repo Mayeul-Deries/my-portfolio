@@ -1,7 +1,7 @@
 "use server";
 
 import { requireAdmin } from "@/lib/admin";
-import { deleteRow, done, moveRow, saveRowWithImage, togglePublishedRow } from "@/lib/admin-crud";
+import { deleteRow, moveRow, saved, saveRowWithImage, togglePublishedRow } from "@/lib/admin-crud";
 import { fieldErrors, parseTestimonial } from "@/lib/schemas";
 import type { FormState } from "../projects/actions";
 
@@ -9,10 +9,11 @@ export async function saveTestimonial(id: string | null, _prev: FormState, fd: F
   await requireAdmin();
   const parsed = parseTestimonial(fd);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
-  const { imageError, error } = await saveRowWithImage("testimonials", "avatar_path", id, parsed.data, fd);
+  const values = { ...parsed.data, published: fd.get("published") === "on" };
+  const { imageError, error, id: rowId } = await saveRowWithImage("testimonials", "avatar_path", id, values, fd);
   if (imageError) return { errors: { image: [imageError] } };
   if (error) return { message: `Enregistrement impossible : ${error.message}` };
-  done("testimonials");
+  saved("testimonials", rowId!);
 }
 
 export async function toggleTestimonial(id: string, published: boolean) {

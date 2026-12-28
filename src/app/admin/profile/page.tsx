@@ -11,13 +11,5 @@ export default async function ProfileAdmin({ searchParams }: { searchParams: Pro
   if (error) throw new Error(`Failed to load profile: ${error.message}`);
   const profile = data as ProfileRow;
 
-  return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Profil</h1>
-      <p role="status" className="text-sm text-primary">
-        {saved && "Enregistré, en ligne immédiatement."}
-      </p>
-      <ProfileForm action={saveProfile} profile={profile} />
-    </div>
-  );
+  return <ProfileForm key={saved ?? "initial"} saved={!!saved} action={saveProfile} profile={profile} />;
 }
