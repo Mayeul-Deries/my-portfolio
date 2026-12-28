@@ -5,12 +5,12 @@ import { getDictionary, localePath, SITE_URL, type Locale } from "@/lib/i18n";
 import { Navbar } from "@/components/customs/Navbar";
 import { Footer } from "@/components/customs/Footer";
 import { Hero } from "@/components/sections/Hero";
+import { Outcomes } from "@/components/sections/Outcomes";
 import { Services } from "@/components/sections/Services";
-import { Work } from "@/components/sections/Work";
+import { Work, workCards } from "@/components/sections/Work";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { About } from "@/components/sections/About";
-import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 
 // Only the static locales exist; unknown first segments fall through to the branded 404.
@@ -19,7 +19,7 @@ export const dynamicParams = false;
 export default async function Page({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const dict = getDictionary(lang);
-  const { profile, projects, experiences, services, testimonials, faqs } = await getContent(lang);
+  const { profile, projects, experiences, services, testimonials, faqs, legal } = await getContent(lang);
 
   // One consistent identity for Google: same name, title and profiles everywhere.
   // No address, phone or SIRET: they are still placeholders in lib/business.ts.
@@ -39,11 +39,8 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
     description: dict.seo.description,
     url,
     image,
-    areaServed: [
-      { "@type": "City", name: "Grenoble" },
-      { "@type": "AdministrativeArea", name: "Isère" },
-      { "@type": "Country", name: "France" },
-    ],
+    // Where he is based, not where he works: clients may come from anywhere.
+    address: { "@type": "PostalAddress", addressLocality: "Grenoble", addressCountry: "FR" },
     priceRange: minPrice ? dict.seo.priceRange.replace("{price}", minPrice) : undefined,
     founder: {
       "@type": "Person",
@@ -61,17 +58,17 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
     <>
       <JsonLd data={jsonLd} />
       <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr")} />
-      <main id="main">
-        <Hero dict={dict.hero} profile={profile} />
-        <Services lang={lang} dict={dict.services} services={services} />
+      <main id="main" className="text-[1.0625rem] leading-[1.6]">
+        <Hero dict={dict.hero} profile={profile} hasWork={workCards(projects).length > 0} />
+        <Outcomes dict={dict.outcomes} />
         <Work lang={lang} dict={dict.work} kinds={dict.kinds} projects={projects} />
+        <Services lang={lang} dict={dict.services} vat={legal.vatNote ?? dict.footer.vat} services={services} />
         <Process dict={dict.process} />
         <Testimonials lang={lang} dict={dict.testimonials} testimonials={testimonials} projects={projects} />
-        <About dict={dict.about} profile={profile} experiences={experiences} />
-        <Faq dict={dict.faq} faqs={faqs} />
+        <About dict={dict.about} faq={dict.faq} profile={profile} faqs={faqs} />
         <Contact dict={dict.contact} profile={profile} />
       </main>
-      <Footer lang={lang} dict={dict.footer} profile={profile} />
+      <Footer lang={lang} dict={dict.footer} />
     </>
   );
 }

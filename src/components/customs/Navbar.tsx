@@ -1,43 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { getContent } from "@/lib/content";
 import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LanguageChanger } from "./LanguageChanger";
 import { MobileMenu } from "./MobileMenu";
+import { navItems } from "./navItems";
 import { ThemeChanger } from "./ThemeChanger";
 
 // alternateHref: the same page in the other language.
 type Props = { lang: Locale; dict: Dictionary["nav"]; alternateHref: string };
 
-export const Navbar = ({ lang, dict, alternateHref }: Props) => {
+export const Navbar = async ({ lang, dict, alternateHref }: Props) => {
   const home = localePath(lang);
-  const items = (["services", "work", "process", "about", "faq"] as const).map((id) => ({
-    href: `${home}#${id}`,
-    label: dict[id],
-  }));
-  const controls = (
-    <>
-      <LanguageChanger lang={lang} href={alternateHref} />
-      <ThemeChanger label={dict.theme} />
-    </>
+  const items = navItems(lang, dict, await getContent(lang));
+  const cta = (
+    <a href={`${home}#contact`} className={cn(buttonVariants({ size: "sm" }), "px-4 text-[0.9375rem]")}>
+      {dict.cta}
+    </a>
   );
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-        <Link href={home} className="flex min-h-11 min-w-11 items-center gap-2 rounded-md">
-          <Image src="/brand/logo-mark.svg" alt="" width={36} height={36} unoptimized className="dark:hidden" />
-          <Image src="/brand/logo-mark-dark.svg" alt="" width={36} height={36} unoptimized className="hidden dark:block" />
-          <span className="sr-only whitespace-nowrap font-display font-semibold lg:not-sr-only">Mayeul Deries</span>
+      <div className="mx-auto flex h-[72px] max-w-[75rem] items-center gap-5 px-[clamp(14px,3vw,32px)]">
+        <Link
+          href={home}
+          className="flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-md font-display text-[1.0625rem] font-bold"
+        >
+          <Image src="/brand/logo-mark.svg" alt="" width={28} height={28} unoptimized />
+          Mayeul Deries
         </Link>
-        <nav aria-label={dict.label} className="hidden md:block">
-          <ul className="flex items-center text-sm">
+        <nav aria-label={dict.label} className="ml-auto hidden lg:block">
+          <ul role="list" className="flex gap-0.5">
             {items.map(({ href, label }) => (
               <li key={href}>
                 <a
                   href={href}
-                  className="flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-md px-1.5 text-muted-foreground hover:text-primary lg:px-2"
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-[0.9375rem] text-muted-foreground hover:bg-secondary hover:text-foreground"
                 >
                   {label}
                 </a>
@@ -45,18 +45,21 @@ export const Navbar = ({ lang, dict, alternateHref }: Props) => {
             ))}
           </ul>
         </nav>
-        <div className="flex min-w-0 items-center gap-1">
-          <div className="hidden items-center md:flex">{controls}</div>
-          <a
-            href={`${home}#contact`}
-            className={cn(buttonVariants(), "h-auto min-h-11 shrink whitespace-normal px-3 text-center leading-tight")}
-          >
-            {dict.cta}
-          </a>
-          <MobileMenu items={items} label={dict.label} menu={dict.menu} close={dict.close}>
-            {controls}
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <div className="hidden lg:block">
+            <LanguageChanger lang={lang} href={alternateHref} />
+          </div>
+          <ThemeChanger label={dict.theme} />
+          <MobileMenu items={items} label={dict.label} menu={dict.menu}>
+            <div className="mt-5 flex flex-col gap-3">
+              {cta}
+              <div className="self-start">
+                <LanguageChanger lang={lang} href={alternateHref} />
+              </div>
+            </div>
           </MobileMenu>
         </div>
+        <div className="hidden lg:block">{cta}</div>
       </div>
     </header>
   );
