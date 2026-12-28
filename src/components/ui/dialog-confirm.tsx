@@ -31,7 +31,7 @@ function DialogConfirm({ name, action, confirmLabel = "Supprimer", children = "C
         className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border bg-popover p-6 text-left text-popover-foreground backdrop:bg-black/60 md:rounded-[1.25rem]"
       >
         <h2 id={titleId} className="text-xl font-bold break-words">
-          {confirmLabel} « {name} » ?
+          {`${confirmLabel} «\u00a0${name}\u00a0»\u00a0?`}
         </h2>
         <div className="mt-2 text-sm text-muted-foreground">{children}</div>
         <div className="mt-6 flex flex-wrap justify-end gap-2">

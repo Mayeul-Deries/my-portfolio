@@ -144,7 +144,8 @@ export function AdminForm({ action, title, back, viewHref, saved, remove, previe
       <header className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 lg:sticky lg:top-0 lg:z-20 lg:border-b lg:bg-background lg:py-3">
         <div className="min-w-0">
           {back && (
-            <Link href={back.href} className="-ml-1 inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium text-muted-foreground hover:text-foreground">
+            // Desktop only: on mobile the shell's top bar already has the back link.
+            <Link href={back.href} className="-ml-1 hidden min-h-11 items-center gap-2 px-1 text-sm font-medium text-muted-foreground hover:text-foreground lg:inline-flex">
               <ArrowLeft aria-hidden="true" className="size-4" />
               {back.label}
             </Link>
