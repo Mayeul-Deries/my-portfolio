@@ -13,73 +13,106 @@
     "close": "Fermer"
   },
   "hero": {
-    "eyebrow": "Développeur web freelance · Grenoble",
+    "headline": "Des sites et des outils web qui vous font gagner du temps.",
+    "highlight": "gagner du temps",
+    "subtitle": "Un site qui vous amène des contacts, des tâches répétitives qui se font sans vous. Je construis les deux, et vous n'avez qu'un seul interlocuteur.",
+    "cta": "Demander un devis",
+    "work": "Voir les réalisations",
+    "photoAlt": "Mayeul Deries, souriant, devant une haie en extérieur",
+    "photoName": "Mayeul Deries, ingénieur logiciel",
+    "based": "Basé à Grenoble, je travaille aussi à distance",
     "available": "Disponible pour de nouveaux projets",
     "unavailable": "Complet pour le moment : écrivez-moi pour la suite",
-    "headline": "Des sites et des outils web qui font gagner du temps aux pros de la région grenobloise.",
-    "subtitle": "Je crée des sites vitrines que vous modifiez vous-même, sans repasser par un développeur, et j'automatise les tâches répétitives qui vous prennent des heures chaque semaine.",
-    "cta": "Parler de votre projet",
-    "booking": "Réserver un appel de 20 min",
-    "reassurance": ["Appel découverte gratuit", "Prix au forfait", "Le code vous appartient"]
+    "call": "Un appel de 20 minutes, gratuit, pour parler de votre besoin.",
+    "callCta": "Réserver un appel"
+  },
+  "outcomes": {
+    "label": "Ce que ça change pour vous",
+    "contacts": {
+      "title": "Un site qui vous ramène des contacts",
+      "text": "Pensé pour le téléphone, trouvable près de chez vous, avec un formulaire qui arrive directement dans votre boîte mail.",
+      "exampleLabel": "Exemple de message reçu depuis un site",
+      "exampleTitle": "Demande de rendez-vous",
+      "example": "Bonjour, j'ai trouvé votre boutique en cherchant près de chez moi. Êtes-vous ouverts samedi ?"
+    },
+    "time": {
+      "title": "Du temps gagné chaque semaine",
+      "text": "Les gestes que vous refaites à la main peuvent souvent se faire tout seuls. Par exemple :",
+      "items": ["Recopier les demandes dans un tableur", "Envoyer les mêmes relances par e-mail", "Ranger les pièces jointes reçues"]
+    }
   },
   "services": {
-    "title": "Ce que je peux faire pour vous",
-    "intro": "Quatre formules, un prix de départ affiché. Le prix final est fixé au forfait dans le devis, après un premier échange.",
-    "from": "À partir de {price}",
-    "perDay": "{price} / jour",
+    "title": "Mes formules",
+    "titles": [
+      "Une formule, un prix de départ affiché",
+      "Deux formules, un prix de départ affiché",
+      "Trois formules, un prix de départ affiché",
+      "Quatre formules, un prix de départ affiché"
+    ],
+    "intro": "Le prix final est fixé au forfait dans le devis, après un premier échange. Il ne bouge plus ensuite.",
+    "from": "À partir de",
+    "perDay": "{price} / jour",
     "onQuote": "Sur devis",
-    "cta": "En parler",
-    "note": "1 mois de suivi inclus, maintenance et hébergement possibles ensuite. TVA non applicable, art. 293 B du CGI."
+    "cta": "Demander un devis",
+    "support": "1 mois de suivi inclus.",
+    "note": "Maintenance et hébergement possibles ensuite, discutés dans le devis."
   },
   "work": {
     "title": "Réalisations",
-    "intro": "Des projets réels. Chaque fiche indique s'il s'agit d'un projet client, personnel ou d'école.",
-    "cta": "Voir l'étude de cas"
+    "intro": "Des outils qui servent pour de vrai, expliqués sans jargon.",
+    "cta": "Voir le projet",
+    "problem": "Problème",
+    "result": "Résultat",
+    "features": "Fonctionnalités"
   },
   "process": {
     "title": "Comment on travaille ensemble",
     "steps": [
       {
-        "title": "Appel découverte (20 min, gratuit).",
-        "text": "Vous m'expliquez votre activité et ce qui vous fait perdre du temps. Je vous dis franchement si je peux vous aider."
+        "title": "Appel découverte",
+        "text": "Vous m'expliquez votre activité et ce qui vous fait perdre du temps. Je vous dis franchement si je peux vous aider.",
+        "tag": "20 min, gratuit"
       },
       {
-        "title": "Cadrage et devis au forfait.",
-        "text": "Je vous envoie un devis détaillé à prix fixe : pas de dépassement en cours de route."
+        "title": "Devis au forfait",
+        "text": "Un devis détaillé à prix fixe, sans dépassement en cours de route.",
+        "tag": "Prix écrit, fixe"
       },
       {
-        "title": "Construction, avec une démo chaque semaine.",
-        "text": "Vous voyez le projet avancer et on corrige le tir tôt."
+        "title": "Construction",
+        "text": "Vous voyez le projet avancer et on corrige le tir tôt.",
+        "tag": "Une démo par semaine"
       },
       {
-        "title": "Livraison et passation.",
-        "text": "Mise en ligne, prise en main, 1 mois de suivi inclus. Le code et les accès sont à vous."
+        "title": "Livraison",
+        "text": "Mise en ligne et prise en main. Le code et les accès sont à vous.",
+        "tag": "1 mois de suivi inclus"
       }
     ]
   },
   "testimonials": {
     "title": "Témoignages",
-    "caseStudy": "Voir l'étude de cas"
+    "caseStudy": "Voir le projet"
   },
   "about": {
-    "title": "À propos",
-    "career": "Parcours",
-    "present": "aujourd'hui",
-    "skills": "Compétences"
+    "title": "Une seule personne, du premier appel à la mise en ligne",
+    "basedLabel": "Basé à",
+    "remote": "et à distance",
+    "replyLabel": "Réponse",
+    "reply": "Sous 48 h ouvrées",
+    "toolsLabel": "Outils"
   },
   "faq": {
-    "title": "Questions fréquentes",
-    "outro": "Votre question n'est pas dans la liste ?",
-    "ask": "Posez-la-moi."
+    "title": "Questions fréquentes"
   },
   "contact": {
-    "title": "Parlons de votre projet",
-    "text": "Un site à créer, une tâche qui vous prend trop de temps, une idée d'outil ? Décrivez-moi votre besoin en quelques lignes, je vous réponds sous 48 h ouvrées.",
-    "email": "E-mail",
-    "booking": "Réserver un appel de 20 min",
+    "title": "Parlons de votre projet.",
+    "text": "Un site à créer, une tâche qui vous prend trop de temps, une idée d'outil ? Je vous réponds sous 48 h ouvrées.",
+    "booking": "Réserver un appel",
+    "bookingNote": "20 minutes, gratuit",
+    "email": "Écrire un e-mail",
     "whatsapp": "WhatsApp",
-    "linkedin": "LinkedIn",
-    "location": "Grenoble · à distance partout en France"
+    "linkedin": "LinkedIn"
   },
   "caseStudy": {
     "breadcrumb": "Fil d'Ariane",
@@ -110,14 +143,14 @@
     "vat": "TVA non applicable, art. 293 B du CGI"
   },
   "seo": {
-    "title": "Création de sites web et automatisations à Grenoble | Mayeul Deries",
-    "description": "Développeur web freelance à Grenoble : sites vitrines que vous modifiez vous-même, automatisations et applications sur mesure. Prix au forfait, appel découverte gratuit.",
+    "title": "Sites web et automatisations | Mayeul Deries, développeur à Grenoble",
+    "description": "Développeur web freelance basé à Grenoble, aussi à distance : sites vitrines, automatisations et applications sur mesure. Prix au forfait, appel découverte gratuit.",
     "jobTitle": "Développeur web freelance",
     "priceRange": "À partir de {price}"
   },
   "kinds": {
     "client": "Client",
-    "personal": "Projet perso",
+    "personal": "Projet personnel",
     "school": "Projet d'école"
   }
 }

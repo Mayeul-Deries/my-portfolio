@@ -13,73 +13,106 @@
     "close": "Close"
   },
   "hero": {
-    "eyebrow": "Freelance web developer · Grenoble, France · remote-friendly",
+    "headline": "Websites and web tools that help you save time.",
+    "highlight": "save time",
+    "subtitle": "A website that brings you enquiries, repetitive tasks that get done without you. I build both, and you only deal with one person.",
+    "cta": "Request a quote",
+    "work": "See the work",
+    "photoAlt": "Mayeul Deries, smiling, outdoors in front of a hedge",
+    "photoName": "Mayeul Deries, software engineer",
+    "based": "Based in Grenoble, France, I also work remotely",
     "available": "Available for new projects",
     "unavailable": "Fully booked for now: write to me for what comes next",
-    "headline": "Websites and automations that save small businesses hours every week.",
-    "subtitle": "Sites you can edit yourself, and workflows that take repetitive tasks off your plate.",
-    "cta": "Let's talk about your project",
-    "booking": "Book a 20-minute call",
-    "reassurance": ["Free discovery call", "Fixed price", "You own the code"]
+    "call": "A free 20 minute call to talk about what you need.",
+    "callCta": "Book a call"
+  },
+  "outcomes": {
+    "label": "What it changes for you",
+    "contacts": {
+      "title": "A website that brings you enquiries",
+      "text": "Designed for phones, easy to find near you, with a form that lands straight in your inbox.",
+      "exampleLabel": "Example of a message received from a website",
+      "exampleTitle": "Appointment request",
+      "example": "Hello, I found your shop while searching near home. Are you open on Saturday?"
+    },
+    "time": {
+      "title": "Time saved every week",
+      "text": "The things you redo by hand can often happen on their own. For example:",
+      "items": ["Copying requests into a spreadsheet", "Sending the same follow-up emails", "Filing the attachments you receive"]
+    }
   },
   "services": {
-    "title": "What I can do for you",
-    "intro": "Four packages, each with a starting price. The final price is fixed in the quote, after a first conversation.",
-    "from": "From {price}",
-    "perDay": "{price} / day",
+    "title": "My packages",
+    "titles": [
+      "One package, with a starting price",
+      "Two packages, each with a starting price",
+      "Three packages, each with a starting price",
+      "Four packages, each with a starting price"
+    ],
+    "intro": "The final price is fixed in the quote, after a first conversation. It does not change after that.",
+    "from": "From",
+    "perDay": "{price} / day",
     "onQuote": "On quote",
-    "cta": "Let's discuss it",
-    "note": "1 month of support included, maintenance and hosting available afterwards. VAT not applicable, art. 293 B of the French tax code."
+    "cta": "Request a quote",
+    "support": "1 month of support included.",
+    "note": "Maintenance and hosting available afterwards, discussed in the quote."
   },
   "work": {
     "title": "Work",
-    "intro": "Real projects. Each one says whether it was for a client, a personal project or a school project.",
-    "cta": "Read the case study"
+    "intro": "Tools that are really used, explained without jargon.",
+    "cta": "View the project",
+    "problem": "Problem",
+    "result": "Result",
+    "features": "Features"
   },
   "process": {
     "title": "How we work together",
     "steps": [
       {
-        "title": "Discovery call (20 min, free).",
-        "text": "You tell me about your business and what is costing you time. I tell you frankly whether I can help."
+        "title": "Discovery call",
+        "text": "You tell me about your business and what is costing you time. I tell you frankly whether I can help.",
+        "tag": "20 min, free"
       },
       {
-        "title": "Scoping and fixed-price quote.",
-        "text": "I send you a detailed quote at a fixed price: no overruns along the way."
+        "title": "Fixed-price quote",
+        "text": "A detailed quote at a fixed price, with no overruns along the way.",
+        "tag": "A written, fixed price"
       },
       {
-        "title": "Build, with a demo every week.",
-        "text": "You see the project move forward and we correct course early."
+        "title": "Build",
+        "text": "You see the project move forward and we correct course early.",
+        "tag": "A demo every week"
       },
       {
-        "title": "Delivery and handover.",
-        "text": "Launch, a walkthrough, 1 month of support included. The code and the accounts are yours."
+        "title": "Delivery",
+        "text": "Launch and a walkthrough. The code and the accounts are yours.",
+        "tag": "1 month of support included"
       }
     ]
   },
   "testimonials": {
     "title": "Testimonials",
-    "caseStudy": "Read the case study"
+    "caseStudy": "View the project"
   },
   "about": {
-    "title": "About",
-    "career": "Background",
-    "present": "today",
-    "skills": "Skills"
+    "title": "One person, from the first call to launch",
+    "basedLabel": "Based in",
+    "remote": "and remote",
+    "replyLabel": "Reply",
+    "reply": "Within 2 business days",
+    "toolsLabel": "Tools"
   },
   "faq": {
-    "title": "Frequently asked questions",
-    "outro": "Your question isn't on the list?",
-    "ask": "Ask me."
+    "title": "Frequently asked questions"
   },
   "contact": {
-    "title": "Let's talk about your project",
-    "text": "A website to build, a task that takes too much of your time, an idea for a tool? Describe what you need in a few lines and I'll get back to you within two business days.",
-    "email": "Email",
-    "booking": "Book a 20-minute call",
+    "title": "Let's talk about your project.",
+    "text": "A website to build, a task that takes too much of your time, an idea for a tool? I reply within 2 business days.",
+    "booking": "Book a call",
+    "bookingNote": "20 minutes, free",
+    "email": "Send an email",
     "whatsapp": "WhatsApp",
-    "linkedin": "LinkedIn",
-    "location": "Grenoble · remote anywhere in France"
+    "linkedin": "LinkedIn"
   },
   "caseStudy": {
     "breadcrumb": "Breadcrumb",
@@ -110,8 +143,8 @@
     "vat": "VAT not applicable, art. 293 B of the French tax code"
   },
   "seo": {
-    "title": "Websites and automations in Grenoble, France | Mayeul Deries",
-    "description": "Freelance web developer in Grenoble, France: websites you can edit yourself, automations and custom apps. Fixed-price quotes, free discovery call.",
+    "title": "Websites and automations | Mayeul Deries, developer in Grenoble, France",
+    "description": "Freelance web developer based in Grenoble, France, also working remotely: websites, automations and custom apps. Fixed-price quotes, free discovery call.",
     "jobTitle": "Freelance web developer",
     "priceRange": "From {price}"
   },

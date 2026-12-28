@@ -1,68 +1,87 @@
-import { AppWindow, Check, Globe, LayoutDashboard, Workflow } from "lucide-react";
+import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import type { Content } from "@/lib/content";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { offerSpans, spanClass } from "./home";
+import { block, cardTitle, grid, h2, intro, padded, wrap } from "./layout";
 
-type Props = { lang: Locale; dict: Dictionary["services"]; services: Content["services"] };
+type Props = { lang: Locale; dict: Dictionary["services"]; vat: string; services: Content["services"] };
 
-const serviceIcons = { globe: Globe, "layout-dashboard": LayoutDashboard, workflow: Workflow, "app-window": AppWindow };
-
-export const Services = ({ lang, dict, services }: Props) => {
+export const Services = ({ lang, dict, vat, services }: Props) => {
+  if (!services.length) return null;
   const euros = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const spans = offerSpans(services.map((s) => s.featured));
+  // Only promise a starting price when there is one to show.
+  const title = services.some((s) => s.priceFrom !== null) ? (dict.titles[services.length - 1] ?? dict.title) : dict.title;
 
   return (
-    <section id="services" aria-labelledby="services-title">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        <h2 id="services-title" className="text-3xl font-bold text-balance md:text-4xl">
-          {dict.title}
+    <section id="services" aria-labelledby="services-title" className={cn(block, "scroll-mt-12")}>
+      <div className={wrap}>
+        <h2 id="services-title" className={h2}>
+          {title}
         </h2>
-        <p className="mt-4 max-w-2xl text-pretty text-muted-foreground">{dict.intro}</p>
-        <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {services.map((service) => {
-            const Icon = serviceIcons[service.icon];
-            const featured = service.slug === "site-vitrine-admin";
+        <p className={intro}>{dict.intro}</p>
+        <ul role="list" className={cn(grid, "mt-[clamp(24px,3vw,36px)]")}>
+          {services.map((service, i) => {
             const price = service.priceFrom === null ? null : euros.format(service.priceFrom);
             const titleId = `service-${service.slug}-title`;
             return (
-              <li key={service.slug} className="grid">
-                <Card variant={featured ? "featured" : "default"} className={cn(featured && "border-primary")}>
-                  <CardContent className="flex flex-1 flex-col gap-4">
-                    <Icon aria-hidden="true" className="size-8 text-primary" />
-                    <h3 id={titleId} className="text-xl font-semibold break-words hyphens-auto">
+              <li key={service.slug} className={cn(spanClass[spans[i]], "flex min-w-0")}>
+                <article
+                  className={cn(padded, "flex w-full flex-col gap-[18px]", service.featured && "border-2 border-accent-ink bg-accent")}
+                >
+                  <div>
+                    <h3 id={titleId} className={cn("text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]", cardTitle)}>
                       {service.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground">{service.summary}</p>
-                    <ul className="space-y-2 text-sm">
-                      {service.deliverables.map((item) => (
-                        <li key={item} className="flex gap-2">
-                          <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-auto pt-2 text-lg font-semibold">
-                      {price === null ? dict.onQuote : dict.from.replace("{price}", service.priceUnit === "day" ? dict.perDay.replace("{price}", price) : price)}
+                    <p className="mt-2 max-w-[34em] text-[0.9375rem] text-muted-foreground">{service.summary}</p>
+                  </div>
+                  <ul
+                    role="list"
+                    className={cn("grid content-start gap-x-6 gap-y-[9px] text-[0.9375rem]", spans[i] >= 7 && "min-[720px]:grid-cols-2")}
+                  >
+                    {service.deliverables.map((item) => (
+                      <li key={item} className="flex min-w-0 items-start gap-2.5">
+                        <Check aria-hidden className="mt-[3px] size-[18px] shrink-0 text-accent-ink" />
+                        <span className="min-w-0 break-words">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div
+                    className={cn(
+                      "mt-auto flex flex-wrap items-end justify-between gap-x-5 gap-y-3 border-t pt-[18px]",
+                      service.featured && "border-accent-ink",
+                    )}
+                  >
+                    <p>
+                      {price !== null && <span className="block text-sm text-muted-foreground">{dict.from}</span>}
+                      <span className="block whitespace-nowrap font-display text-[clamp(2.25rem,1.8rem+1.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.04em] tabular-nums">
+                        {price === null ? dict.onQuote : service.priceUnit === "day" ? dict.perDay.replace("{price}", price) : price}
+                      </span>
                     </p>
                     <a
                       href="#contact"
                       aria-describedby={titleId}
                       className={cn(
-                        buttonVariants({ variant: featured ? "default" : "outline", size: "lg" }),
-                        "h-auto min-h-11 whitespace-normal text-center",
-                        !featured && "border-muted-foreground dark:border-muted-foreground",
+                        buttonVariants({ variant: service.featured ? "default" : "outline", size: "sm" }),
+                        "h-auto min-h-11 whitespace-normal py-2 text-center",
                       )}
                     >
                       {dict.cta}
                     </a>
-                  </CardContent>
-                </Card>
+                  </div>
+                </article>
               </li>
             );
           })}
         </ul>
-        <p className="mt-8 text-sm text-muted-foreground">{dict.note}</p>
+        <div className="mt-[18px] flex flex-wrap justify-between gap-x-8 gap-y-1.5 text-[0.9375rem] text-muted-foreground">
+          <p>
+            <strong className="font-semibold text-foreground">{dict.support}</strong> {dict.note}
+          </p>
+          <p>{vat}</p>
+        </div>
       </div>
     </section>
   );
