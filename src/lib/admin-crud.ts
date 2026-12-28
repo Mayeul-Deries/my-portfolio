@@ -1,5 +1,6 @@
 import "server-only";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { redirect, RedirectType } from "next/navigation";
 import { requireAdmin, revalidateSite } from "./admin";
 import { db } from "./db";
 
@@ -11,17 +12,31 @@ const fail = (what: string, error: { message: string } | null) => {
   if (error) throw new Error(`${what}: ${error.message}`);
 };
 
+const adminPath = (table: Table) => `/admin/${table === "faqs" ? "faq" : table}`;
+
 export function done(table: Table): never {
   revalidateSite();
-  redirect(`/admin/${table === "faqs" ? "faq" : table}?saved=1`);
+  redirect(`${adminPath(table)}?saved=1`);
 }
 
-// id null = create: appended last and hidden until published.
+// Row actions stay on the current list (with its search and filters) and only refresh it.
+function refresh() {
+  revalidateSite();
+  revalidatePath("/admin", "layout");
+}
+
+// After a form save: back on the edit screen. The new "saved" value remounts the form with the stored values.
+export function saved(table: SortedTable | "experiences", id: string): never {
+  revalidateSite();
+  redirect(`${adminPath(table)}/${id}?saved=${Date.now()}`, RedirectType.replace);
+}
+
+// id null = create: appended last, hidden unless the values say otherwise.
 export async function saveRow(table: SortedTable, id: string | null, input: object) {
   const values = { ...input, updated_at: new Date().toISOString() }; // needs 0003_admin_v2.sql
   if (id) return (await db.from(table).update(values).eq("id", id)).error;
   const { data: last } = await db.from(table).select("sort_order").order("sort_order", { ascending: false }).limit(1).maybeSingle();
-  return (await db.from(table).insert({ ...values, sort_order: (last?.sort_order ?? 0) + 1, published: false })).error;
+  return (await db.from(table).insert({ published: false, ...values, sort_order: (last?.sort_order ?? 0) + 1 })).error;
 }
 
 const IMAGE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
@@ -60,14 +75,14 @@ export async function saveRowWithImage(
   // Drop whichever file the row does not point to: the replaced one on success, the new upload on failure.
   const orphan = path === oldPath ? null : error ? path : oldPath;
   if (orphan) await db.storage.from("media").remove([orphan]);
-  return { error };
+  return { error, id: rowId };
 }
 
 export async function togglePublishedRow(table: Exclude<Table, "leads">, id: string, published: boolean) {
   await requireAdmin();
   const { error } = await db.from(table).update({ published: !published }).eq("id", id);
   fail(`toggle ${table}`, error);
-  done(table);
+  refresh();
 }
 
 // Swaps sort_order with the neighbour in the given direction.
@@ -83,17 +98,27 @@ export async function moveRow(table: SortedTable, id: string, dir: -1 | 1) {
     const b = await db.from(table).update({ sort_order: data![i].sort_order }).eq("id", other.id);
     fail(`move ${table}`, b.error);
   }
-  done(table);
+  refresh();
 }
 
 // One featured offer at most (unique index): unset the old one first.
-export async function setFeaturedService(id: string) {
+export async function setFeaturedService(id: string, featured = true) {
   await requireAdmin();
-  const off = await db.from("services").update({ featured: false }).eq("featured", true);
-  fail("unfeature services", off.error);
-  const on = await db.from("services").update({ featured: true }).eq("id", id);
+  if (featured) {
+    const off = await db.from("services").update({ featured: false }).eq("featured", true);
+    fail("unfeature services", off.error);
+  }
+  const on = await db.from("services").update({ featured }).eq("id", id);
   fail("feature services", on.error);
-  done("services");
+  refresh();
+}
+
+// Any number of case studies can be featured.
+export async function setFeaturedProject(id: string, featured: boolean) {
+  await requireAdmin();
+  const { error } = await db.from("projects").update({ featured }).eq("id", id);
+  fail("feature project", error);
+  refresh();
 }
 
 // No redirect: opening a lead marks it read, so the caller decides what to refresh.
@@ -114,4 +139,42 @@ export async function deleteRow(table: Table, id: string, fileColumn?: "image_pa
   const file = fileColumn && data?.[fileColumn];
   if (file) await db.storage.from("media").remove([file]);
   done(table);
+}
+
+// Repeatable form rows post one value per row; the schemas read one line per value.
+export function joinRows(fd: FormData, name: string) {
+  const rows = fd.getAll(name).map((v) => String(v).replace(/\s*\n\s*/g, " "));
+  fd.set(name, rows.join("\n"));
+}
+
+// Key-figure rows → the "value | label FR | label EN" lines of parseProject. Empty rows are dropped.
+export function metricLines(fd: FormData): { error?: string } {
+  const [values, fr, en] = ["metric_value", "metric_fr", "metric_en"].map((name) => fd.getAll(name).map((v) => String(v).trim()));
+  const lines: string[] = [];
+  for (const [i, value] of values.entries()) {
+    const row = [value, fr[i] ?? "", en[i] ?? ""];
+    if (row.every((cell) => !cell)) continue;
+    if (row.some((cell) => !cell)) return { error: `Chiffre ${i + 1} : valeur, libellé FR et libellé EN sont requis.` };
+    if (row.some((cell) => cell.includes("|") || cell.includes("\n"))) return { error: `Chiffre ${i + 1} : le caractère « | » n’est pas autorisé.` };
+    lines.push(row.join(" | "));
+  }
+  fd.set("metrics", lines.join("\n"));
+  return {};
+}
+
+// "Équipe" matches "equipe".
+const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+export type ListFilter = "publies" | "masques" | "avant";
+
+// Admin lists are a few dozen rows: filtered here rather than in SQL.
+export function filterRows<T extends { search: string; published: boolean; featured?: boolean }>(rows: T[], q: string, status?: string) {
+  const needle = fold(q.trim());
+  return rows.filter(
+    (row) =>
+      (status !== "publies" || row.published) &&
+      (status !== "masques" || !row.published) &&
+      (status !== "avant" || !!row.featured) &&
+      fold(row.search).includes(needle),
+  );
 }
