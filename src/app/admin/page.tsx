@@ -30,7 +30,7 @@ export default async function Dashboard() {
         <Panel
           title={unread ? `Demandes · ${unread} non lue${unread > 1 ? "s" : ""}` : "Demandes"}
           link={{ href: "/admin/leads", label: "Tout voir" }}
-          className="lg:col-span-8 lg:row-span-2"
+          className="lg:col-span-8 lg:row-span-2 lg:self-start"
         >
           {leads.length ? (
             <LeadList leads={leads.slice(0, 3)} />
