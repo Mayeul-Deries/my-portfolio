@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import type { ExperienceRow } from "@/lib/content";
 import { db } from "@/lib/db";
-import { saveExperience } from "../actions";
+import { deleteExperience, saveExperience } from "../actions";
 import { ExperienceForm } from "./ExperienceForm";
 
-export default async function ExperienceEdit({ params }: { params: Promise<{ id: string }> }) {
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> };
+
+export default async function ExperienceEdit({ params, searchParams }: Props) {
   await requireAdmin();
-  const { id } = await params;
+  const [{ id }, { saved }] = await Promise.all([params, searchParams]);
   let experience: ExperienceRow | null = null;
   if (id !== "new") {
     const { data } = await db.from("experiences").select("*").eq("id", id).maybeSingle();
@@ -16,9 +18,12 @@ export default async function ExperienceEdit({ params }: { params: Promise<{ id:
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{experience ? `Éditer « ${experience.organization} »` : "Nouvelle expérience"}</h1>
-      <ExperienceForm action={saveExperience.bind(null, experience?.id ?? null)} experience={experience} />
-    </div>
+    <ExperienceForm
+      key={saved ?? "initial"}
+      saved={!!saved}
+      action={saveExperience.bind(null, experience?.id ?? null)}
+      remove={experience ? deleteExperience.bind(null, experience.id) : undefined}
+      experience={experience}
+    />
   );
 }

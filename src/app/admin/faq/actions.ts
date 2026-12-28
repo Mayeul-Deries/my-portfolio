@@ -1,7 +1,7 @@
 "use server";
 
 import { requireAdmin } from "@/lib/admin";
-import { deleteRow, done, moveRow, saveRow, togglePublishedRow } from "@/lib/admin-crud";
+import { deleteRow, moveRow, saved, saveRow, togglePublishedRow } from "@/lib/admin-crud";
 import { fieldErrors, parseFaq } from "@/lib/schemas";
 import type { FormState } from "../projects/actions";
 
@@ -9,9 +9,10 @@ export async function saveFaq(id: string | null, _prev: FormState, fd: FormData)
   await requireAdmin();
   const parsed = parseFaq(fd);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
-  const error = await saveRow("faqs", id, parsed.data);
+  const rowId = id ?? crypto.randomUUID();
+  const error = await saveRow("faqs", id, { ...parsed.data, ...(!id && { id: rowId }), published: fd.get("published") === "on" });
   if (error) return { message: `Enregistrement impossible : ${error.message}` };
-  done("faqs");
+  saved("faqs", rowId);
 }
 
 export async function toggleFaq(id: string, published: boolean) {

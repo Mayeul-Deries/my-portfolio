@@ -4,91 +4,110 @@ import Image from "next/image";
 import type { ProjectRow } from "@/lib/content";
 import { projectIcons, projectKinds } from "@/lib/schemas";
 import { AdminForm } from "../../AdminForm";
-import { Field, LocalizedField, SelectField } from "../../fields";
+import { Field, LocalizedField, Rows, Section, SelectField, SwitchField } from "../../fields";
 import type { FormState } from "../actions";
 
 type Props = {
   action: (prev: FormState, fd: FormData) => Promise<FormState>;
+  remove?: () => Promise<void>;
+  saved?: boolean;
   project: ProjectRow | null;
   imageUrl: string | null;
 };
 
 const joinLines = (v: { fr: string[]; en: string[] } | undefined) => v && { fr: v.fr.join("\n"), en: v.en.join("\n") };
 
-export function ProjectForm({ action, project: p, imageUrl }: Props) {
+export function ProjectForm({ action, remove, saved, project: p, imageUrl }: Props) {
+  const title = p?.title.fr ?? "Nouvelle réalisation";
+
   return (
-    <AdminForm action={action} cancelHref="/admin/projects">
+    <AdminForm
+      action={action}
+      title={title}
+      back={{ href: "/admin/projects", label: "Réalisations" }}
+      viewHref={p?.published && p.slug ? `/work/${p.slug}` : undefined}
+      saved={saved}
+      remove={remove && { name: title, action: remove }}
+    >
       {(e) => (
         <>
-          <LocalizedField label="Titre" name="title" defaultValue={p?.title} errors={e.title} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Slug"
-              name="slug"
-              defaultValue={p?.slug ?? ""}
-              errors={e.slug}
-              hint="URL de l’étude de cas. Vide : généré depuis le titre FR. Le changer casse les liens existants."
-            />
-            <SelectField label="Type" name="kind" defaultValue={p?.kind ?? ""} errors={e.kind}>
-              <option value="" disabled>
-                Choisir…
-              </option>
-              {Object.entries(projectKinds).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
+          <Section title="Identité" collapsible>
+            <LocalizedField label="Titre" name="title" defaultValue={p?.title} errors={e.title} required />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field
+                label="Slug"
+                name="slug"
+                defaultValue={p?.slug ?? ""}
+                errors={e.slug}
+                hint="URL de l’étude de cas. Vide : généré depuis le titre FR. Le changer casse les liens existants."
+              />
+              <SelectField label="Type" name="kind" defaultValue={p?.kind ?? ""} errors={e.kind}>
+                <option value="" disabled>
+                  Choisir…
                 </option>
+                {Object.entries(projectKinds).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </SelectField>
+              <Field label="Client (optionnel)" name="client" defaultValue={p?.client ?? ""} errors={e.client} />
+              <Field label="Année (optionnel)" name="year" inputMode="numeric" defaultValue={p?.year?.toString()} errors={e.year} />
+            </div>
+          </Section>
+
+          <Section title="Récit" collapsible>
+            <LocalizedField label="Description" name="description" defaultValue={p?.description} errors={e.description} multiline required />
+            <LocalizedField label="Rôle (optionnel)" name="role" defaultValue={p?.role ?? undefined} errors={e.role} />
+            <LocalizedField
+              label="Problème (optionnel)"
+              name="context"
+              defaultValue={p?.context ?? undefined}
+              errors={e.context}
+              hint="Sépare les paragraphes par une ligne vide (idem pour la solution et le résultat)."
+              multiline
+            />
+            <LocalizedField label="Solution (optionnel)" name="solution" defaultValue={p?.solution ?? undefined} errors={e.solution} multiline />
+            <LocalizedField label="Résultat (optionnel)" name="result" defaultValue={p?.result ?? undefined} errors={e.result} multiline />
+            <LocalizedField label="Fonctionnalités" name="features" defaultValue={joinLines(p?.features)} errors={e.features} hint="Une par ligne." multiline />
+          </Section>
+
+          <Section title="Chiffres clés" collapsible>
+            <Rows
+              legend="Chiffres clés (optionnel)"
+              item="Chiffre"
+              name="metrics"
+              addLabel="Ajouter un chiffre"
+              errors={e.metrics}
+              hint="Uniquement des chiffres réels."
+              columns={[
+                { name: "metric_value", label: "Valeur" },
+                { name: "metric_fr", label: "Libellé FR", lang: "fr" },
+                { name: "metric_en", label: "Libellé EN", lang: "en" },
+              ]}
+              initial={p?.metrics.map((m) => [m.value, m.label.fr, m.label.en]) ?? []}
+              className="grid-cols-[5rem_minmax(0,1fr)_2.75rem] lg:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)_2.75rem]"
+            />
+          </Section>
+
+          <Section title="Technique" collapsible>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Stack" name="stack" defaultValue={p?.stack.join("\n")} errors={e.stack} hint="Une techno par ligne." multiline />
+              <Field label="Tags" name="tags" defaultValue={p?.tags.join("\n")} errors={e.tags} hint="Un par ligne." multiline />
+              <Field label="Lien GitHub" name="github_url" type="url" defaultValue={p?.github_url ?? ""} errors={e.github_url} />
+              <Field label="Lien démo" name="demo_url" type="url" defaultValue={p?.demo_url ?? ""} errors={e.demo_url} />
+            </div>
+            <SelectField label="Icône" name="icon" defaultValue={p?.icon ?? "folder"} errors={e.icon}>
+              {projectIcons.map((icon) => (
+                <option key={icon}>{icon}</option>
               ))}
             </SelectField>
-            <Field label="Client (optionnel)" name="client" defaultValue={p?.client ?? ""} errors={e.client} />
-            <Field label="Année (optionnel)" name="year" inputMode="numeric" defaultValue={p?.year?.toString()} errors={e.year} />
-          </div>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="featured" defaultChecked={p?.featured} />
-            Mis en avant sur l’accueil
-          </label>
-          <LocalizedField label="Description" name="description" defaultValue={p?.description} errors={e.description} multiline />
-          <LocalizedField label="Rôle (optionnel)" name="role" defaultValue={p?.role ?? undefined} errors={e.role} />
-          <LocalizedField
-            label="Problème (optionnel)"
-            name="context"
-            defaultValue={p?.context ?? undefined}
-            errors={e.context}
-            hint="Sépare les paragraphes par une ligne vide (idem pour la solution et le résultat)."
-            multiline
-          />
-          <LocalizedField label="Solution (optionnel)" name="solution" defaultValue={p?.solution ?? undefined} errors={e.solution} multiline />
-          <LocalizedField label="Résultat (optionnel)" name="result" defaultValue={p?.result ?? undefined} errors={e.result} multiline />
-          <Field
-            label="Chiffres clés (optionnel)"
-            name="metrics"
-            defaultValue={p?.metrics.map((m) => `${m.value} | ${m.label.fr} | ${m.label.en}`).join("\n")}
-            errors={e.metrics}
-            hint="Un par ligne : valeur | libellé FR | libellé EN. Uniquement des chiffres réels."
-            multiline
-          />
-          <LocalizedField
-            label="Fonctionnalités"
-            name="features"
-            defaultValue={joinLines(p?.features)}
-            errors={e.features}
-            hint="Une par ligne."
-            multiline
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Tags" name="tags" defaultValue={p?.tags.join("\n")} errors={e.tags} hint="Un par ligne." multiline />
-            <Field label="Stack" name="stack" defaultValue={p?.stack.join("\n")} errors={e.stack} hint="Une techno par ligne." multiline />
-          </div>
-          <SelectField label="Icône" name="icon" defaultValue={p?.icon ?? "folder"} errors={e.icon}>
-            {projectIcons.map((icon) => (
-              <option key={icon}>{icon}</option>
-            ))}
-          </SelectField>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Lien GitHub" name="github_url" type="url" defaultValue={p?.github_url ?? ""} errors={e.github_url} />
-            <Field label="Lien démo" name="demo_url" type="url" defaultValue={p?.demo_url ?? ""} errors={e.demo_url} />
-          </div>
-          <div className="space-y-2">
-            {imageUrl && <Image src={imageUrl} alt="Image actuelle du projet" width={320} height={180} className="rounded-md border object-cover" />}
+          </Section>
+
+          <Section title="Image" collapsible>
+            {imageUrl && (
+              <Image src={imageUrl} alt="Image actuelle de la réalisation" width={320} height={180} className="h-auto max-w-full rounded-lg border object-cover" />
+            )}
             <Field
               label={imageUrl ? "Remplacer l’image" : "Image"}
               name="image"
@@ -97,7 +116,12 @@ export function ProjectForm({ action, project: p, imageUrl }: Props) {
               errors={e.image}
               hint="PNG, JPEG ou WebP, 4 Mo maximum."
             />
-          </div>
+          </Section>
+
+          <Section title="Affichage">
+            <SwitchField label="Publiée sur le site" name="published" defaultChecked={p?.published} />
+            <SwitchField label="Mise en avant sur l’accueil" name="featured" defaultChecked={p?.featured} />
+          </Section>
         </>
       )}
     </AdminForm>
