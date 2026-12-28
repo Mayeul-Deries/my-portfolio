@@ -9,6 +9,7 @@ import {
   type ServiceRow,
   type TestimonialRow,
 } from "./content";
+import { business } from "./business";
 
 // localize is pure; keep the Supabase client (and its server-only guard) out of the test.
 vi.mock("./db", () => ({ db: {}, mediaUrl: (path: string) => `https://cdn.test/${path}` }));
@@ -227,5 +228,46 @@ describe("localize: case-study and availability fields", () => {
     expect(localize(rows, "fr").profile).toMatchObject({ available: true, bookingUrl: null });
     const busy = { ...profile, availability_status: "unavailable" as const, booking_url: "https://cal.test/me" };
     expect(localize({ ...rows, profile: busy }, "fr").profile).toMatchObject({ available: false, bookingUrl: "https://cal.test/me" });
+  });
+});
+
+describe("localize: columns added by 0003_admin_v2", () => {
+  const featured = (services: ServiceRow[]) =>
+    localize({ ...rows, services }, "fr")
+      .services.filter((s) => s.featured)
+      .map((s) => s.slug);
+
+  it("highlights site-vitrine-admin while no offer is flagged (column missing or all false)", () => {
+    const offers = [service("site", 1), service("site-vitrine-admin", 2)];
+    expect(featured(offers)).toEqual(["site-vitrine-admin"]);
+    expect(featured(offers.map((s) => ({ ...s, featured: false })))).toEqual(["site-vitrine-admin"]);
+  });
+
+  it("follows the flag as soon as one offer has it", () => {
+    expect(featured([{ ...service("site", 1), featured: true }, service("site-vitrine-admin", 2)])).toEqual(["site"]);
+  });
+
+  it("falls back to business.ts while the legal columns are missing or empty", () => {
+    for (const row of [profile, { ...profile, siret: null, legal_name: "" }]) {
+      expect(localize({ ...rows, profile: row }, "fr").legal).toEqual({
+        name: business.name,
+        status: null,
+        siret: business.siret,
+        address: business.address,
+        publicationDirector: business.name,
+        vatNote: null,
+        host: business.host,
+      });
+    }
+  });
+
+  it("prefers the values from the database", () => {
+    const row = { ...profile, legal_status: "EI", siret: "12345678900012", vat_note: l("franchise"), host_url: "https://host.test" };
+    expect(localize({ ...rows, profile: row }, "en").legal).toMatchObject({
+      status: "EI",
+      siret: "12345678900012",
+      vatNote: "franchise-en",
+      host: { name: business.host.name, website: "https://host.test" },
+    });
   });
 });

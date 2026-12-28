@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { deleteRow, moveRow, saveRow, saveRowWithImage, togglePublishedRow } from "./admin-crud";
+import { deleteRow, markLead, moveRow, saveRow, saveRowWithImage, setFeaturedService, togglePublishedRow } from "./admin-crud";
 
 type Row = Record<string, unknown> & { id: string; sort_order: number };
 
@@ -24,6 +24,7 @@ vi.mock("./db", () => ({
       let op = "select";
       let values = {} as Record<string, unknown>;
       let id: string | undefined;
+      let featuredOnly = false;
       let ascending = true;
       let single = false;
       const run = () => {
@@ -31,6 +32,7 @@ vi.mock("./db", () => ({
         const sorted = [...fake.rows].sort((a, b) => (a.sort_order - b.sort_order) * (ascending ? 1 : -1));
         const match = fake.rows.find((r) => r.id === id);
         if (op === "update" && match) Object.assign(match, values);
+        if (op === "update" && featuredOnly) fake.rows.filter((r) => r.featured).forEach((r) => Object.assign(r, values));
         if (op === "insert") fake.rows.push(values as Row);
         if (op === "delete") fake.rows = fake.rows.filter((r) => r.id !== id);
         const data = op === "delete" || id ? match : sorted.map((r) => ({ ...r }));
@@ -40,7 +42,7 @@ vi.mock("./db", () => ({
         select: () => query,
         limit: () => query,
         order: (_column: string, options?: { ascending: boolean }) => ((ascending = options?.ascending ?? true), query),
-        eq: (_column: string, value: string) => ((id = value), query),
+        eq: (column: string, value: string) => (column === "featured" ? (featuredOnly = true) : (id = value), query),
         update: (v: Record<string, unknown>) => ((op = "update"), (values = v), query),
         insert: (v: Record<string, unknown>) => ((op = "insert"), (values = v), query),
         delete: () => ((op = "delete"), query),
@@ -94,7 +96,27 @@ describe("admin-crud", () => {
 
   it("appends new rows last and hidden", async () => {
     await saveRow("faqs", null, { id: "d" });
-    expect(fake.rows.at(-1)).toEqual({ id: "d", sort_order: 6, published: false });
+    expect(fake.rows.at(-1)).toEqual({ id: "d", sort_order: 6, published: false, updated_at: expect.any(String) });
+  });
+
+  it("moves the featured flag from the old offer to the new one", async () => {
+    fake.rows[0].featured = true;
+    await setFeaturedService("b");
+    expect(fake.rows.filter((r) => r.featured).map((r) => r.id)).toEqual(["b"]);
+  });
+
+  it("marks a lead read, then unread", async () => {
+    await markLead("a", true);
+    expect(fake.rows[0].read_at).toEqual(expect.any(String));
+    await markLead("a", false);
+    expect(fake.rows[0].read_at).toBeNull();
+  });
+
+  it("does not feature or mark anything without the admin check", async () => {
+    requireAdmin.mockRejectedValueOnce(new Error("redirect")).mockRejectedValueOnce(new Error("redirect"));
+    await expect(setFeaturedService("b")).rejects.toThrow("redirect");
+    await expect(markLead("a", true)).rejects.toThrow("redirect");
+    expect(fake.rows.some((r) => r.featured || r.read_at)).toBe(false);
   });
 
   it("writes nothing when the admin check fails", async () => {

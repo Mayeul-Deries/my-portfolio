@@ -1,4 +1,5 @@
 import type { Locale, Localized } from "@/lib/i18n";
+import { business } from "./business";
 import { db, mediaUrl } from "./db";
 import type { AvailabilityStatus, ProjectKind, ServiceIcon } from "./schemas";
 
@@ -25,6 +26,7 @@ export type ProjectRow = {
   solution: Localized<string> | null;
   metrics: { value: string; label: Localized<string> }[];
   featured: boolean;
+  updated_at?: string | null;
 };
 
 export type ExperienceRow = {
@@ -37,6 +39,7 @@ export type ExperienceRow = {
   start_date: string; // YYYY-MM-DD
   end_date: string | null; // null = ongoing
   published: boolean;
+  updated_at?: string | null;
 };
 
 export type ProfileRow = {
@@ -53,6 +56,17 @@ export type ProfileRow = {
   headline: Localized<string> | null;
   availability_status: AvailabilityStatus;
   booking_url: string | null;
+  // Added by 0003_admin_v2.sql: absent until the migration is applied.
+  legal_name?: string | null;
+  legal_status?: string | null;
+  siret?: string | null;
+  address?: string | null;
+  publication_director?: string | null;
+  vat_note?: Localized<string> | null;
+  host_name?: string | null;
+  host_address?: string | null;
+  host_url?: string | null;
+  updated_at?: string | null;
 };
 
 export type ServiceRow = {
@@ -66,6 +80,8 @@ export type ServiceRow = {
   icon: ServiceIcon;
   sort_order: number;
   published: boolean;
+  featured?: boolean; // 0003
+  updated_at?: string | null; // 0003
 };
 
 export type TestimonialRow = {
@@ -78,6 +94,7 @@ export type TestimonialRow = {
   project_id: string | null;
   sort_order: number;
   published: boolean;
+  updated_at?: string | null;
 };
 
 export type FaqRow = {
@@ -86,6 +103,7 @@ export type FaqRow = {
   answer: Localized<string>;
   sort_order: number;
   published: boolean;
+  updated_at?: string | null;
 };
 
 export type LeadRow = {
@@ -99,6 +117,7 @@ export type LeadRow = {
   message: string;
   locale: Locale;
   source: string | null;
+  read_at?: string | null; // 0003; null = unread
 };
 
 type Rows = {
@@ -121,7 +140,24 @@ const bySortOrder = <T extends { sort_order: number }>(rows: T[]) => [...rows].s
 
 // Rows hold both languages; components only ever see the strings of the current one.
 export function localize({ projects, experiences, profile, services, testimonials, faqs }: Rows, lang: Locale) {
+  // Until an offer is flagged in the admin, keep highlighting the one that was hard-coded before.
+  const hasFeatured = services.some((s) => s.featured);
+  const vatNote = profile.vat_note?.[lang] || null;
   return {
+    // Empty or missing columns fall back to business.ts.
+    legal: {
+      name: profile.legal_name || business.name,
+      status: profile.legal_status || null,
+      siret: profile.siret || business.siret,
+      address: profile.address || business.address,
+      publicationDirector: profile.publication_director || profile.legal_name || business.name,
+      vatNote, // null = dictionary default
+      host: {
+        name: profile.host_name || business.host.name,
+        address: profile.host_address || business.host.address,
+        website: profile.host_url || business.host.website,
+      },
+    },
     profile: {
       bio: profile.bio[lang],
       roles: profile.roles[lang],
@@ -176,6 +212,7 @@ export function localize({ projects, experiences, profile, services, testimonial
       priceFrom: s.price_from,
       priceUnit: s.price_unit,
       icon: s.icon,
+      featured: hasFeatured ? !!s.featured : s.slug === "site-vitrine-admin",
     })),
     testimonials: bySortOrder(testimonials).map((t) => ({
       author: t.author,

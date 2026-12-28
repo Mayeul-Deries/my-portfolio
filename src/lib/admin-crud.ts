@@ -17,7 +17,8 @@ export function done(table: Table): never {
 }
 
 // id null = create: appended last and hidden until published.
-export async function saveRow(table: SortedTable, id: string | null, values: object) {
+export async function saveRow(table: SortedTable, id: string | null, input: object) {
+  const values = { ...input, updated_at: new Date().toISOString() }; // needs 0003_admin_v2.sql
   if (id) return (await db.from(table).update(values).eq("id", id)).error;
   const { data: last } = await db.from(table).select("sort_order").order("sort_order", { ascending: false }).limit(1).maybeSingle();
   return (await db.from(table).insert({ ...values, sort_order: (last?.sort_order ?? 0) + 1, published: false })).error;
@@ -83,6 +84,26 @@ export async function moveRow(table: SortedTable, id: string, dir: -1 | 1) {
     fail(`move ${table}`, b.error);
   }
   done(table);
+}
+
+// One featured offer at most (unique index): unset the old one first.
+export async function setFeaturedService(id: string) {
+  await requireAdmin();
+  const off = await db.from("services").update({ featured: false }).eq("featured", true);
+  fail("unfeature services", off.error);
+  const on = await db.from("services").update({ featured: true }).eq("id", id);
+  fail("feature services", on.error);
+  done("services");
+}
+
+// No redirect: opening a lead marks it read, so the caller decides what to refresh.
+export async function markLead(id: string, read: boolean) {
+  await requireAdmin();
+  const { error } = await db
+    .from("leads")
+    .update({ read_at: read ? new Date().toISOString() : null })
+    .eq("id", id);
+  fail("mark lead", error);
 }
 
 // fileColumn: the row's file in the "media" bucket, removed with it.

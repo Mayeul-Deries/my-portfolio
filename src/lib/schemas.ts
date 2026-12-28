@@ -167,6 +167,36 @@ export const parseProfile = (fd: FormData) =>
     github_url: text(fd, "github_url"),
   });
 
+export const legalSchema = z.object({
+  legal_name: z.string().nullable(),
+  legal_status: z.string().nullable(),
+  siret: z
+    .string()
+    .regex(/^\d{14}$/, "14 chiffres")
+    .nullable(),
+  address: z.string().nullable(),
+  publication_director: z.string().nullable(),
+  vat_note: optionalLocalized,
+  host_name: z.string().nullable(),
+  host_address: z.string().nullable(),
+  host_url: optionalUrl,
+});
+
+// Its own form, not part of parseProfile: saving the profile must not blank the legal notice.
+export const parseLegal = (fd: FormData) =>
+  legalSchema.safeParse({
+    legal_name: optionalText(fd, "legal_name"),
+    legal_status: optionalText(fd, "legal_status"),
+    // A SIRET is usually typed in groups.
+    siret: optionalText(fd, "siret")?.replace(/\s/g, "") ?? null,
+    address: optionalText(fd, "address"),
+    publication_director: optionalText(fd, "publication_director"),
+    vat_note: localized(fd, "vat_note"),
+    host_name: optionalText(fd, "host_name"),
+    host_address: optionalText(fd, "host_address"),
+    host_url: optionalText(fd, "host_url"),
+  });
+
 // One per kind of offer; the public icon map comes with the redesign.
 export const serviceIcons = ["globe", "layout-dashboard", "workflow", "app-window"] as const;
 export type ServiceIcon = (typeof serviceIcons)[number];

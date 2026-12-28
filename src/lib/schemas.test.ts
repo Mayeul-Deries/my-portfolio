@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldErrors, lines, parseExperience, parseFaq, parseProfile, parseProject, parseService, parseTestimonial, slugify } from "./schemas";
+import { fieldErrors, lines, parseExperience, parseFaq, parseLegal, parseProfile, parseProject, parseService, parseTestimonial, slugify } from "./schemas";
 
 const form = (values: Record<string, string>) => {
   const fd = new FormData();
@@ -236,5 +236,22 @@ describe("parseFaq", () => {
     const errors = fieldErrors(parseFaq(form({ ...valid, question_en: "", answer_fr: " " })).error!);
     expect(errors.question).toBeDefined();
     expect(errors.answer).toBeDefined();
+  });
+});
+
+describe("parseLegal", () => {
+  it("accepts an empty form: every field is null", () => {
+    expect(parseLegal(form({})).data).toMatchObject({ siret: null, vat_note: null, host_url: null, legal_name: null });
+  });
+
+  it("accepts a 14-digit SIRET typed in groups", () => {
+    expect(parseLegal(form({ siret: "123 456 789 00012" })).data?.siret).toBe("12345678900012");
+  });
+
+  it("rejects an invalid SIRET and a non-http host link", () => {
+    for (const siret of ["1234567890001", "123456789000123", "1234567890001A", "TODO"]) {
+      expect(fieldErrors(parseLegal(form({ siret })).error!).siret).toBeDefined();
+    }
+    expect(fieldErrors(parseLegal(form({ host_url: "javascript:alert(1)" })).error!).host_url).toBeDefined();
   });
 });
