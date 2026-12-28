@@ -87,14 +87,18 @@
     "work": "Réalisations",
     "metrics": "Chiffres clés",
     "problem": "Le problème",
-    "solution": "La solution",
+    "solution": "Ce qui a été construit",
     "result": "Le résultat",
     "role": "Mon rôle",
-    "stack": "Stack",
+    "stack": "Outils",
     "demo": "Voir le site",
     "code": "Code source",
-    "ctaTitle": "Un besoin similaire ?",
-    "cta": "Parler de votre projet"
+    "ctaTitle": "Une situation qui ressemble à la vôtre ?",
+    "cta": "Demander un devis",
+    "client": "Client",
+    "type": "Type",
+    "year": "Année",
+    "next": "Projet suivant :"
   },
   "notFound": {
     "title": "Page introuvable",

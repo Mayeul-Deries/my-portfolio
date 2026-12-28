@@ -87,14 +87,18 @@
     "work": "Work",
     "metrics": "Key figures",
     "problem": "The problem",
-    "solution": "The solution",
+    "solution": "What was built",
     "result": "The result",
     "role": "My role",
-    "stack": "Stack",
+    "stack": "Tools",
     "demo": "Visit the site",
     "code": "Source code",
-    "ctaTitle": "Need something similar?",
-    "cta": "Let's talk about your project"
+    "ctaTitle": "Sound like your situation?",
+    "cta": "Ask for a quote",
+    "client": "Client",
+    "type": "Type",
+    "year": "Year",
+    "next": "Next project:"
   },
   "notFound": {
     "title": "Page not found",
