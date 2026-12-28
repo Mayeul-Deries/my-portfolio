@@ -89,10 +89,28 @@ export function ServiceForm({ action, remove, saved, service: s }: Props) {
               <input type="checkbox" checked={onQuote} onChange={(ev) => setOnQuote(ev.target.checked)} className="size-5 accent-accent-ink" />
               Sur devis (aucun prix affiché)
             </label>
-            <SelectField label="Unité" name="price_unit" defaultValue={s?.price_unit ?? "project"}>
-              <option value="project">Au projet</option>
-              <option value="day">Par jour</option>
-            </SelectField>
+            <fieldset>
+              <legend className="mb-1.5 text-sm font-medium">Unité</legend>
+              <div className="flex w-max gap-1 rounded-lg bg-secondary p-1">
+                {[
+                  ["project", "Au projet"],
+                  ["day", "Par jour"],
+                ].map(([value, label]) => (
+                  <label key={value} className="relative">
+                    <input
+                      type="radio"
+                      name="price_unit"
+                      value={value}
+                      defaultChecked={(s?.price_unit ?? "project") === value}
+                      className="peer absolute inset-0 cursor-pointer appearance-none rounded-md"
+                    />
+                    <span className="flex min-h-10 items-center rounded-md border border-transparent px-3.5 font-medium text-muted-foreground peer-checked:border-input peer-checked:bg-card peer-checked:font-semibold peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
+                      {label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </Section>
 
           <Section title="Affichage">

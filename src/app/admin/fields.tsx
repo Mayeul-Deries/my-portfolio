@@ -79,8 +79,19 @@ export function LocalizedField({
   defaultValue,
   required,
 }: Common & { defaultValue?: Localized<string>; required?: boolean }) {
+  const root = useRef<HTMLDivElement>(null);
+  // The schema reports one error for the pair: blame the empty language, or both when neither is empty.
+  const [culprits, setCulprits] = useState<readonly string[]>(LANGS);
+  const failed = errors?.join(" ");
+  useEffect(() => {
+    if (!failed) return;
+    const empty = LANGS.filter((lang) => !root.current?.querySelector<HTMLInputElement>(`[data-lang="${lang}"]`)?.value.trim());
+    setCulprits(empty.length ? empty : LANGS);
+  }, [failed, errors]);
+  const message = errors?.length && culprits.length === 1 ? [`${errors.join(" ")} (${culprits[0].toUpperCase()})`] : errors;
+
   return (
-    <div className="space-y-1.5">
+    <div ref={root} className="space-y-1.5">
       <div className="grid items-start gap-3 lg:grid-cols-2">
         {LANGS.map((lang) => {
           const id = `${name}_${lang}`;
@@ -92,7 +103,7 @@ export function LocalizedField({
             "data-pair": name,
             "data-lang": lang,
             "data-required": required || undefined,
-            "aria-invalid": !!errors?.length || undefined,
+            "aria-invalid": (!!errors?.length && culprits.includes(lang)) || undefined,
             "aria-describedby": describedBy(name, hint, errors),
           };
           return (
@@ -106,7 +117,7 @@ export function LocalizedField({
           );
         })}
       </div>
-      <Messages name={name} hint={hint} errors={errors} />
+      <Messages name={name} hint={hint} errors={message} />
     </div>
   );
 }

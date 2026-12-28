@@ -118,7 +118,7 @@ export function AdminForm({ action, title, back, viewHref, saved, remove, previe
       ? "Modifications non enregistrées"
       : saved
         ? "Enregistré, en ligne immédiatement"
-        : "";
+        : "À jour";
   const save = (className?: string) => (
     <Button type="submit" form={formId} disabled={pending} className={className}>
       Enregistrer
@@ -194,7 +194,7 @@ export function AdminForm({ action, title, back, viewHref, saved, remove, previe
                     onChange={() => setLang(l)}
                     className="peer absolute inset-0 cursor-pointer appearance-none rounded-md"
                   />
-                  <span className="flex min-h-10 min-w-16 items-center justify-center gap-2 rounded-md px-3 font-semibold uppercase text-muted-foreground peer-checked:bg-card peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
+                  <span className="flex min-h-10 min-w-16 items-center justify-center gap-2 rounded-md border border-transparent px-3 font-semibold uppercase text-muted-foreground peer-checked:border-input peer-checked:bg-card peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
                     {l}
                     {marks[l] && (
                       <>
