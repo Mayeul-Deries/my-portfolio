@@ -1,32 +1,30 @@
-import { business } from "@/lib/business";
 import type { Locale, Localized } from "@/lib/i18n";
 import { LegalPage, legalMetadata, type LegalCopy } from "./LegalPage";
 
 // Only the static locales exist; unknown first segments fall through to the branded 404.
 export const dynamicParams = false;
 
-const { name, siret, address, host } = business;
-
 const copy: Localized<LegalCopy> = {
   fr: {
     title: "Mentions légales",
     description: "Éditeur, hébergeur et informations légales du site de Mayeul Deries, développeur web freelance à Grenoble.",
-    sections: ({ email }) => [
+    sections: ({ profile: { email }, legal: { name, status, siret, address, publicationDirector, vatNote, host } }) => [
       {
         title: "Éditeur du site",
         body: (
           <>
             <p>{name}, entrepreneur individuel sous le régime de la micro-entreprise.</p>
+            {status && <p>Statut : {status}</p>}
             <p>SIRET : {siret}</p>
             <p>Adresse : {address}</p>
             <p>
               E-mail : <a href={`mailto:${email}`}>{email}</a>
             </p>
-            <p>TVA non applicable, art. 293 B du CGI.</p>
+            <p>{vatNote ?? "TVA non applicable, art. 293 B du CGI."}</p>
           </>
         ),
       },
-      { title: "Directeur de la publication", body: <p>{name}</p> },
+      { title: "Directeur de la publication", body: <p>{publicationDirector}</p> },
       {
         title: "Hébergeur",
         body: (
@@ -39,8 +37,8 @@ const copy: Localized<LegalCopy> = {
         title: "Propriété intellectuelle",
         body: (
           <p>
-            Les textes, visuels et le logo de ce site appartiennent à {name}, sauf mention contraire. Les marques et logos de tiers
-            restent la propriété de leurs titulaires.
+            Les textes, visuels et le logo de ce site appartiennent à {name}, sauf mention contraire. Les marques et logos de tiers restent
+            la propriété de leurs titulaires.
           </p>
         ),
       },
@@ -49,22 +47,23 @@ const copy: Localized<LegalCopy> = {
   en: {
     title: "Legal notice",
     description: "Publisher, hosting provider and legal information for the website of Mayeul Deries, freelance web developer in Grenoble.",
-    sections: ({ email }) => [
+    sections: ({ profile: { email }, legal: { name, status, siret, address, publicationDirector, vatNote, host } }) => [
       {
         title: "Publisher",
         body: (
           <>
             <p>{name}, sole trader registered as a French micro-entreprise.</p>
+            {status && <p>Status: {status}</p>}
             <p>SIRET: {siret}</p>
             <p>Address: {address}</p>
             <p>
               Email: <a href={`mailto:${email}`}>{email}</a>
             </p>
-            <p>VAT not applicable, art. 293 B of the French tax code.</p>
+            <p>{vatNote ?? "VAT not applicable, art. 293 B of the French tax code."}</p>
           </>
         ),
       },
-      { title: "Publication director", body: <p>{name}</p> },
+      { title: "Publication director", body: <p>{publicationDirector}</p> },
       {
         title: "Hosting provider",
         body: (
@@ -77,8 +76,8 @@ const copy: Localized<LegalCopy> = {
         title: "Intellectual property",
         body: (
           <p>
-            The texts, visuals and logo on this site belong to {name}, unless stated otherwise. Third-party trademarks and logos remain
-            the property of their owners.
+            The texts, visuals and logo on this site belong to {name}, unless stated otherwise. Third-party trademarks and logos remain the
+            property of their owners.
           </p>
         ),
       },

@@ -1,4 +1,3 @@
-import { business } from "@/lib/business";
 import type { Locale, Localized } from "@/lib/i18n";
 import { LegalPage, legalMetadata, type LegalCopy } from "../legal/LegalPage";
 
@@ -10,8 +9,8 @@ const copy: Localized<LegalCopy> = {
   fr: {
     title: "Politique de confidentialité",
     description: "Quelles données ce site traite, pourquoi, combien de temps, et comment exercer vos droits.",
-    sections: ({ email }) => [
-      { title: "Responsable du traitement", body: <p>{business.name}, éditeur de ce site.</p> },
+    sections: ({ profile: { email }, legal }) => [
+      { title: "Responsable du traitement", body: <p>{legal.name}, éditeur de ce site.</p> },
       {
         title: "Quand vous me contactez",
         body: (
@@ -37,8 +36,8 @@ const copy: Localized<LegalCopy> = {
               est enregistré dans votre navigateur et ne m’est pas transmis.
             </p>
             <p>
-              L’hébergeur, {business.host.name}, traite les données techniques de connexion (adresse IP, date, page demandée) pour servir
-              le site et le sécuriser. Il est établi aux États-Unis : ces données peuvent être transférées hors de l’Union européenne.
+              L’hébergeur, {legal.host.name}, traite les données techniques de connexion (adresse IP, date, page demandée) pour servir le
+              site et le sécuriser. Il est établi aux États-Unis : ces données peuvent être transférées hors de l’Union européenne.
             </p>
           </>
         ),
@@ -58,8 +57,8 @@ const copy: Localized<LegalCopy> = {
   en: {
     title: "Privacy policy",
     description: "What data this website processes, why, for how long, and how to exercise your rights.",
-    sections: ({ email }) => [
-      { title: "Data controller", body: <p>{business.name}, publisher of this website.</p> },
+    sections: ({ profile: { email }, legal }) => [
+      { title: "Data controller", body: <p>{legal.name}, publisher of this website.</p> },
       {
         title: "When you contact me",
         body: (
@@ -84,8 +83,8 @@ const copy: Localized<LegalCopy> = {
               and is not sent to me.
             </p>
             <p>
-              The hosting provider, {business.host.name}, processes technical connection data (IP address, date, requested page) to serve
-              and secure the site. It is based in the United States: this data may be transferred outside the European Union.
+              The hosting provider, {legal.host.name}, processes technical connection data (IP address, date, requested page) to serve and
+              secure the site. It is based in the United States: this data may be transferred outside the European Union.
             </p>
           </>
         ),
