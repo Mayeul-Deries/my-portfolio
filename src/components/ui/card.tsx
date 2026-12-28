@@ -3,12 +3,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const cardVariants = cva("text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm", {
+const cardVariants = cva("text-card-foreground flex min-w-0 flex-col gap-6 rounded-2xl border py-6 md:rounded-[1.25rem]", {
   variants: {
     variant: {
       default: "bg-card",
-      // Highlighted block: cream in light mode; in dark mode a mandarine border keeps muted text readable.
-      featured: "bg-accent border-highlight dark:bg-card",
+      // The highlighted offer.
+      featured: "bg-accent border-2 border-accent-ink",
+      // Flat accent field with ink text in both themes, so its tokens are re-pointed for the children.
+      accent:
+        "bg-highlight border-highlight text-highlight-foreground [--foreground:var(--highlight-foreground)] [--muted-foreground:var(--highlight-foreground)] [--ring:var(--highlight-foreground)]",
     },
   },
   defaultVariants: { variant: "default" },

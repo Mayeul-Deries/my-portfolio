@@ -3,60 +3,71 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Mandarine palette. Never white text on --highlight (#ff7f11). Text pairs are checked in src/lib/contrast.test.ts. */
+/* Light green on neutral paper. --highlight is a flat fill that always takes ink text, never text on a light page;
+   small marks and focus use --accent-ink. Text and UI pairs are checked in src/lib/contrast.test.ts. */
 :root {
+  color-scheme: light;
   --radius: 0.625rem;
-  --background: #fcf9f6;
-  --foreground: #16110e;
+  --background: #f2f3f5;
+  --foreground: #121417;
   --card: #ffffff;
-  --card-foreground: #16110e;
+  --card-foreground: #121417;
   --popover: #ffffff;
-  --popover-foreground: #16110e;
-  --primary: #c2410c;
+  --popover-foreground: #121417;
+  --primary: #121417;
   --primary-foreground: #ffffff;
-  --primary-hover: #9a3412;
-  --secondary: #f1ece7;
-  --secondary-foreground: #2a231f;
-  --muted: #f1ece7;
-  --muted-foreground: #6f665f;
-  --accent: #fff1e6;
-  --accent-foreground: #9a3412;
-  --highlight: #ff7f11;
-  --highlight-foreground: #16110e;
-  --info: #5b6b85;
-  --success: #15803d;
-  --warning: #a16207;
-  --destructive: #be123c;
-  --border: #e8e3de;
-  --input: #6f665f;
-  --ring: #c2410c;
+  --primary-hover: #2c3138;
+  --secondary: #e9ebee; /* second surface: hovers, visual trays */
+  --secondary-foreground: #121417;
+  --muted: #e9ebee;
+  --muted-foreground: #555b64;
+  --accent: #e0f9e9; /* soft accent: tinted blocks */
+  --accent-foreground: #125c35;
+  --accent-ink: #125c35;
+  --highlight: #94edb6;
+  --highlight-foreground: #121417;
+  --marker: #94edb6;
+  --marker-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath fill='%2394edb6' d='M5 17C22 12 38 16 60 13S101 15 128 10s52 3 80-3 49 1 68-4c9-2 17-1 21 1l-6 6 4 3-3 5 5 2c-3 4-8 5-19 6-26 1-43 4-68 4s-41 5-70 4-46 5-70 3-34 4-52 2c-9 0-14-1-16-4l7-4-6-3 5-4-6-3c0-2 1-3 3-4z'/%3E%3C/svg%3E");
+  --selection: #c2f3d3;
+  --info: #4a5a73;
+  --success: #166534;
+  --warning: #8a5300;
+  --destructive: #b42318;
+  --border: #dde0e4;
+  --input: #7c8490;
+  --ring: #125c35;
 }
 
 .dark {
-  --background: #16110e;
-  --foreground: #fcf9f6;
-  --card: #2a231f;
-  --card-foreground: #fcf9f6;
-  --popover: #2a231f;
-  --popover-foreground: #fcf9f6;
-  --primary: #ff7f11;
-  --primary-foreground: #16110e;
-  --primary-hover: #ff7f11;
-  --secondary: #2a231f;
-  --secondary-foreground: #fcf9f6;
-  --muted: #2a231f;
-  --muted-foreground: #9c928a;
-  --accent: #4a423c;
-  --accent-foreground: #fcf9f6;
-  --highlight: #ff7f11;
-  --highlight-foreground: #16110e;
+  color-scheme: dark;
+  --background: #0c0e10;
+  --foreground: #eceef1;
+  --card: #16191d;
+  --card-foreground: #eceef1;
+  --popover: #16191d;
+  --popover-foreground: #eceef1;
+  --primary: #94edb6;
+  --primary-foreground: #121417;
+  --primary-hover: #b4f2cc;
+  --secondary: #1f2329;
+  --secondary-foreground: #eceef1;
+  --muted: #1f2329;
+  --muted-foreground: #a3aab4;
+  --accent: #112a1c;
+  --accent-foreground: #94edb6;
+  --accent-ink: #94edb6;
+  --highlight: #94edb6;
+  --highlight-foreground: #121417;
+  --marker: #1a6941;
+  --marker-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath fill='%231a6941' d='M5 17C22 12 38 16 60 13S101 15 128 10s52 3 80-3 49 1 68-4c9-2 17-1 21 1l-6 6 4 3-3 5 5 2c-3 4-8 5-19 6-26 1-43 4-68 4s-41 5-70 4-46 5-70 3-34 4-52 2c-9 0-14-1-16-4l7-4-6-3 5-4-6-3c0-2 1-3 3-4z'/%3E%3C/svg%3E");
+  --selection: #1b5033;
   --info: #a3b1c8;
   --success: #4ade80;
   --warning: #facc15;
-  --destructive: #fb7185;
-  --border: #4a423c;
-  --input: #6f665f;
-  --ring: #ff7f11;
+  --destructive: #ff8a7a;
+  --border: #272c33;
+  --input: #69727f;
+  --ring: #94edb6;
 }
 
 @theme inline {
@@ -83,6 +94,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-marker: var(--marker);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-info: var(--info);
@@ -104,11 +117,49 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    caret-color: var(--accent-ink);
+  }
+  ::selection {
+    background: var(--selection);
+    color: var(--foreground);
   }
   h1,
   h2,
   h3 {
     @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* ui/highlight: one hand-drawn stroke per line fragment, under the lower part of the glyphs. */
+  .marker-stroke {
+    background: var(--marker-stroke) no-repeat 0 96% / 100% 0.46em;
+    margin: 0 -0.04em;
+    padding: 0 0.14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marker-stroke {
+      animation: marker-draw 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  /* ui/menu: centred where CSS anchor positioning is missing, under its button otherwise. */
+  .menu-popover {
+    margin: auto;
+  }
+  @supports (position-area: bottom) {
+    .menu-popover {
+      inset: auto;
+      margin: 0.25rem 0;
+      position-area: bottom span-left;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}
+@keyframes marker-draw {
+  from {
+    background-size: 0% 0.46em;
   }
 }
 

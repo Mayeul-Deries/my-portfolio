@@ -5,24 +5,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border font-semibold transition-[color,background-color,border-color,transform] active:translate-y-px motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover dark:hover:bg-primary/90",
-        destructive: "bg-destructive text-background shadow-xs hover:bg-destructive/90",
-        outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
-        secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80 dark:bg-accent dark:hover:bg-accent/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:text-primary-hover hover:underline",
-        pill: "w-full sm:w-auto sm:min-w-[145px] border border-border rounded-2xl px-6 py-2 bg-background dark:bg-input/30 shadow-md transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95 hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent cursor-pointer motion-reduce:hover:scale-100",
+        // Ink on light (accent arrow), accent on dark.
+        default: "border-transparent bg-primary text-primary-foreground hover:bg-primary-hover [&_svg]:text-highlight dark:[&_svg]:text-primary-foreground",
+        destructive: "border-transparent bg-destructive text-background hover:bg-destructive/90",
+        outline: "border-input bg-card text-foreground hover:bg-secondary",
+        secondary: "border-transparent bg-secondary text-secondary-foreground hover:border-input",
+        ghost: "border-transparent hover:bg-secondary",
+        link: "border-transparent text-accent-ink underline underline-offset-4 hover:decoration-2",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
+        default: "h-11 px-4 text-[0.9375rem]",
+        sm: "h-11 gap-1.5 px-3 text-sm",
+        lg: "h-13 px-[1.375rem] text-base",
+        icon: "size-11",
       },
     },
     defaultVariants: {

@@ -43,13 +43,23 @@ const pairs = [
   ["destructive", "background"],
   ["destructive", "card"],
   ["background", "destructive"],
+  ["foreground", "card"],
+  ["foreground", "secondary"],
+  ["foreground", "accent"], // featured card
+  ["foreground", "marker"], // hero title over the hand-drawn stroke
+  ["foreground", "selection"],
+  ["muted-foreground", "secondary"],
+  ["muted-foreground", "accent"],
+  ["muted-foreground", "popover"],
+  ["accent-ink", "background"],
+  ["accent-ink", "card"],
+  ["accent-ink", "secondary"],
+  ["accent-ink", "accent"],
+  ["info", "card"],
+  ["success", "card"],
+  ["warning", "card"],
+  ["destructive", "popover"],
 ];
-
-// The "featured" card puts muted text on --accent in light mode only (see card.tsx).
-it("muted-foreground on accent is at least 4.5:1 in light mode", () => {
-  const theme = tokens(":root");
-  expect(ratio(theme["muted-foreground"], theme.accent)).toBeGreaterThanOrEqual(4.5);
-});
 
 describe.each([":root", ".dark"] as const)("%s text contrast", (selector) => {
   const theme = tokens(selector);
@@ -59,10 +69,28 @@ describe.each([":root", ".dark"] as const)("%s text contrast", (selector) => {
   });
 });
 
-// WCAG 1.4.11: the border that outlines a form field must be at least 3:1 against the page.
-describe.each([":root", ".dark"] as const)("%s field border contrast", (selector) => {
-  it("input on background is at least 3:1", () => {
-    const theme = tokens(selector);
-    expect(ratio(theme.input, theme.background)).toBeGreaterThanOrEqual(3);
+// WCAG 1.4.11: field borders, focus ring, button shapes and switch parts must be at least 3:1. [part, against]
+const uiPairs = [
+  ["input", "background"],
+  ["input", "card"], // also the unchecked switch track, and its thumb
+  ["ring", "background"],
+  ["ring", "card"],
+  ["ring", "secondary"],
+  ["ring", "accent"],
+  ["primary", "background"],
+  ["accent-ink", "card"], // checked switch track and its thumb, featured card border
+  ["highlight-foreground", "highlight"], // focus ring inside the accent card
+];
+
+describe.each([":root", ".dark"] as const)("%s UI contrast", (selector) => {
+  const theme = tokens(selector);
+
+  it.each(uiPairs)("%s against %s is at least 3:1", (part, against) => {
+    expect(ratio(theme[part], theme[against])).toBeGreaterThanOrEqual(3);
+  });
+
+  // The stroke is a data URL, which cannot read a CSS variable.
+  it("draws the marker with the --marker colour", () => {
+    expect(css.split(`\n${selector} {`)[1].split("}")[0]).toContain(`fill='%23${theme.marker.slice(1)}'`);
   });
 });
