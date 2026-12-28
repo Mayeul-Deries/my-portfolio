@@ -1,53 +1,55 @@
-import { Card } from "@/components/ui/card";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
-import type { LeadRow } from "@/lib/content";
-import { db } from "@/lib/db";
-import { ConfirmButton } from "../fields";
-import { deleteLead } from "./actions";
+import { isUnread } from "@/lib/admin-dashboard";
+import { cn } from "@/lib/utils";
+import { loadLeads } from "../_components/data";
+import { LeadList, Panel } from "../_components/Panel";
 
-// The server runs in UTC.
-const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Paris" });
-
-export default async function LeadsAdmin({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+export default async function LeadsAdmin({ searchParams }: { searchParams: Promise<{ saved?: string; status?: string }> }) {
   await requireAdmin();
-  const { saved } = await searchParams;
-  const { data, error } = await db
-    .from("leads")
-    .select("id, created_at, name, email, company, project_type, budget, message, locale, source")
-    .order("created_at", { ascending: false });
-  if (error) throw new Error(`Failed to load leads: ${error.message}`);
-  const leads = data as LeadRow[];
+  const { saved, status } = await searchParams;
+  const leads = await loadLeads();
+  const unread = leads.filter(isUnread);
+  const onlyUnread = status === "unread";
+  const shown = onlyUnread ? unread : leads;
+  const filters = [
+    { href: "/admin/leads", label: "Toutes", count: leads.length, current: !onlyUnread },
+    { href: "/admin/leads?status=unread", label: "Non lues", count: unread.length, current: onlyUnread },
+  ];
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Demandes</h1>
-      <p role="status" className="text-sm text-primary">
+    <div className="max-w-3xl space-y-4">
+      <h1 className="text-[1.75rem] font-bold lg:text-4xl">Demandes</h1>
+      <p role="status" className="text-sm text-accent-ink empty:hidden">
         {saved && "Demande supprimée."}
       </p>
-      {!leads.length && <p className="text-sm text-muted-foreground">Aucune demande pour le moment.</p>}
-      <ul className="space-y-2">
-        {leads.map((l) => (
-          <li key={l.id}>
-            <Card className="gap-2 p-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-medium">{l.name}</span>
-                <a href={`mailto:${l.email}`} className="text-sm text-primary underline">
-                  {l.email}
-                </a>
-                <form action={deleteLead.bind(null, l.id)} className="ml-auto">
-                  <ConfirmButton message={`Supprimer définitivement la demande de « ${l.name} » ?`}>Supprimer</ConfirmButton>
-                </form>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {[date.format(new Date(l.created_at)), l.company, l.project_type, l.budget, l.locale.toUpperCase(), l.source]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-              <p className="whitespace-pre-wrap break-words text-sm">{l.message}</p>
-            </Card>
-          </li>
+      <nav aria-label="Filtrer les demandes" className="inline-flex gap-1 rounded-lg bg-secondary p-1">
+        {filters.map((f) => (
+          <Link
+            key={f.href}
+            href={f.href}
+            aria-current={f.current ? "page" : undefined}
+            className={cn(
+              "flex min-h-11 items-center gap-2 rounded-md px-4 text-sm",
+              f.current ? "bg-card font-semibold" : "text-muted-foreground",
+            )}
+          >
+            {f.label}
+            <span className="tabular-nums">{f.count}</span>
+          </Link>
         ))}
-      </ul>
+      </nav>
+      <Panel>
+        {shown.length ? (
+          <LeadList leads={shown} />
+        ) : (
+          <p className="p-4 text-muted-foreground">
+            {onlyUnread && leads.length
+              ? "Tout est lu."
+              : "Aucune demande pour l’instant. Les messages du formulaire de contact arriveront ici."}
+          </p>
+        )}
+      </Panel>
     </div>
   );
 }
