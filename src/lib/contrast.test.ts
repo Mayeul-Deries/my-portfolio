@@ -94,3 +94,23 @@ describe.each([":root", ".dark"] as const)("%s UI contrast", (selector) => {
     expect(css.split(`\n${selector} {`)[1].split("}")[0]).toContain(`fill='%23${theme.marker.slice(1)}'`);
   });
 });
+
+// The scrolled header is see-through: check its text over the worst things that can pass behind, black and white.
+describe.each([":root", ".dark"] as const)("%s scrolled header contrast", (selector) => {
+  const theme = tokens(selector);
+  const percent = (rule: RegExp) => Number(css.match(rule)?.[1]) / 100;
+  const fill = percent(/var\(--background\) (\d+)%, transparent/);
+  const strong = percent(/var\(--foreground\) (\d+)%, var\(--background\)/);
+  const mix = (a: string, b: string, p: number) =>
+    "#" +
+    [1, 3, 5]
+      .map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)))
+      .map((c) => c.toString(16).padStart(2, "0"))
+      .join("");
+
+  it.each(["#000000", "#ffffff"])("keeps link and title text at 4.5:1 over %s", (behind) => {
+    const bar = mix(theme.background, behind, fill);
+    expect(ratio(mix(theme.foreground, theme.background, strong), bar)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(theme.foreground, bar)).toBeGreaterThanOrEqual(4.5);
+  });
+});

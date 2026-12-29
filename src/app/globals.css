@@ -157,6 +157,44 @@
     }
   }
 }
+/* Public header: melts into the page at the top, then a slightly see-through, blurred bar once scrolled.
+   The fill sits on ::before so backdrop-filter never turns the header into a containing block. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background);
+  border-bottom: 1px solid transparent;
+}
+.site-header[data-scrolled] {
+  /* Stronger muted text, readable over anything passing behind (src/lib/contrast.test.ts). */
+  --muted-foreground: color-mix(in srgb, var(--foreground) 78%, var(--background));
+}
+.site-header[data-scrolled]::before {
+  border-bottom-color: var(--border);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .site-header[data-scrolled]::before {
+    background: color-mix(in srgb, var(--background) 78%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header[data-scrolled]::before {
+    background: var(--background);
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::before {
+    transition:
+      background-color 0.25s ease-out,
+      border-color 0.25s ease-out,
+      backdrop-filter 0.25s ease-out;
+  }
+}
+
 /* Theme switch cross-fade (ThemeChanger). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
