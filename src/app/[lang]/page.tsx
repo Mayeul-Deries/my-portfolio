@@ -66,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
         <Process dict={dict.process} />
         <Testimonials lang={lang} dict={dict.testimonials} testimonials={testimonials} projects={projects} />
         <About dict={dict.about} faq={dict.faq} profile={profile} faqs={faqs} />
-        <Contact dict={dict.contact} profile={profile} />
+        <Contact lang={lang} dict={dict.contact} profile={profile} services={services} />
       </main>
       <Footer lang={lang} dict={dict.footer} />
     </>

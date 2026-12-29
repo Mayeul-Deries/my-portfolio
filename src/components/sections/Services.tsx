@@ -62,6 +62,8 @@ export const Services = ({ lang, dict, vat, services }: Props) => {
                     </p>
                     <a
                       href="#contact"
+                      // ContactForm reads it to preselect this offer; without JS the link still scrolls to the form.
+                      data-need={service.slug}
                       aria-describedby={titleId}
                       className={cn(
                         buttonVariants({ variant: service.featured ? "default" : "outline", size: "sm" }),
