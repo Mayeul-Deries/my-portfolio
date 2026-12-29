@@ -3,7 +3,7 @@
 import { ArrowRight, Menu, X } from "lucide-react";
 
 type Props = {
-  items: { href: string; label: string }[];
+  items: { href: string; label: string; current?: true }[];
   label: string;
   menu: string;
   children: React.ReactNode;
@@ -34,7 +34,8 @@ export const MobileMenu = ({ items, label, menu, children }: Props) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="flex min-h-13 items-center justify-between border-b font-display text-xl font-semibold tracking-[-0.02em]"
+                aria-current={item.current}
+                className="flex min-h-13 items-center justify-between border-b font-display text-xl font-medium tracking-[-0.02em] text-muted-foreground hover:text-foreground aria-[current]:font-bold aria-[current]:text-foreground motion-safe:transition-colors"
               >
                 {item.label}
                 <ArrowRight aria-hidden className="size-5" />

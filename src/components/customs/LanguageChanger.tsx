@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { navLink } from "./navLink";
 
 const names = { fr: "Version française", en: "English version" };
 
@@ -13,7 +15,7 @@ export const LanguageChanger = ({ lang, href }: { lang: Locale; href: string }) 
       lang={target}
       // Starts with the visible text, so voice control users can say what they see (WCAG 2.5.3).
       aria-label={`FR / EN, ${names[target]}`}
-      className="flex min-h-11 min-w-11 items-center justify-center gap-1 whitespace-nowrap rounded-md px-1.5 text-sm text-muted-foreground hover:text-primary"
+      className={cn(navLink, "min-w-11 gap-1 whitespace-nowrap px-1.5 text-sm")}
     >
       <span className={lang === "fr" ? "font-semibold text-foreground" : undefined}>FR</span>
       <span>/</span>

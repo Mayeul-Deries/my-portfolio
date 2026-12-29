@@ -99,7 +99,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr", "work", slug)} />
+      <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr", "work", slug)} current="work" />
       <main
         id="main"
         className="mx-auto max-w-[75rem] break-words px-[clamp(0.875rem,3vw,2rem)] pt-2 pb-16 text-[1.0625rem] leading-[1.6] md:pb-24"
