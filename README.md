@@ -22,6 +22,8 @@ Put them in `.env.local` for development and in the Vercel project settings (Pro
 | `SUPABASE_SECRET_KEY` | `sb_secret_…`, data and storage, server-side only |
 | `ADMIN_EMAIL` | the only email allowed into `/admin` |
 | `CRON_SECRET` | random string (32+ chars) protecting `/api/keepalive` |
+| `RESEND_API_KEY` | optional: emails each contact request to `ADMIN_EMAIL` through Resend. Without it the form still stores requests and sends nothing. Redeploy after setting it, the privacy page mentions Resend at build time |
+| `CONTACT_FROM` | optional sender, e.g. `Mayeul Deries <contact@your-domain>`, on a domain verified in Resend. Default: `onboarding@resend.dev`, which Resend only delivers to your own account address |
 
 None of them is exposed to the browser.
 
