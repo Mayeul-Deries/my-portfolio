@@ -157,6 +157,12 @@
     }
   }
 }
+/* Theme switch cross-fade (ThemeChanger). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
 @keyframes marker-draw {
   from {
     background-size: 0% 0.46em;
