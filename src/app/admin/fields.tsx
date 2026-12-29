@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { inputClass } from "@/components/ui/input-class";
 import { Switch } from "@/components/ui/switch";
 import type { Localized } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // Native inputs styled with Tailwind; errors are wired to inputs through aria-invalid / aria-describedby.
-// 16px text: smaller inputs make iOS zoom in on focus.
-export const inputClass =
-  "w-full min-h-11 rounded-lg border border-input bg-card px-3 py-2 text-base aria-invalid:border-destructive aria-invalid:border-2 disabled:opacity-50";
+export { inputClass };
 const textareaClass = cn(inputClass, "min-h-24 field-sizing-content");
 
 const LANGS = ["fr", "en"] as const;

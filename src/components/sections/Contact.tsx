@@ -1,23 +1,25 @@
 import { ArrowRight, CalendarDays, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { WhatsAppLink } from "@/components/customs/WhatsAppLink";
 import type { Content } from "@/lib/content";
-import type { Dictionary } from "@/lib/i18n";
+import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { accentCard, block, card, grid, wrap } from "./layout";
+import { ContactForm } from "./ContactForm";
+import { spanClass } from "./home";
+import { accentCard, block, card, grid, padded, wrap } from "./layout";
 
-type Props = { dict: Dictionary["contact"]; profile: Content["profile"] };
+type Props = { lang: Locale; dict: Dictionary["contact"]; profile: Content["profile"]; services: Content["services"] };
 
 const row =
   "grid min-h-[60px] grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-3.5 border-t border-highlight-foreground/40 py-2 font-semibold hover:underline";
 const icon = "size-5";
 
-export const Contact = ({ dict, profile }: Props) => {
+export const Contact = ({ lang, dict, profile, services }: Props) => {
   const arrow = <ArrowRight aria-hidden className={icon} />;
   return (
     <section id="contact" aria-labelledby="contact-title" className={cn(block, "scroll-mt-12")}>
       <div className={cn(wrap, grid)}>
-        {/* Container query: the card stays readable if a form card later takes 7 of the 12 columns. */}
-        <div className={cn(card, accentCard, "@container col-span-12")}>
+        {/* Container query: two columns when stacked and wide, one next to the form. */}
+        <div className={cn(card, accentCard, spanClass[5], "@container")}>
           <div className="flex h-full flex-col gap-8 p-[clamp(20px,3vw,32px)] @3xl:grid @3xl:grid-cols-2 @3xl:gap-12">
             <div>
               <h2
@@ -64,6 +66,17 @@ export const Contact = ({ dict, profile }: Props) => {
               </li>
             </ul>
           </div>
+        </div>
+        <div className={cn(padded, spanClass[7], "@container")}>
+          <ContactForm
+            lang={lang}
+            dict={dict.form}
+            email={profile.email}
+            needs={services.map(({ slug, title }) => ({ slug, title }))}
+            privacyHref={localePath(lang, "privacy")}
+            // No fragment on purpose: after a submit without JS, browsers ignore autofocus when the URL has one.
+            permalink={localePath(lang)}
+          />
         </div>
       </div>
     </section>

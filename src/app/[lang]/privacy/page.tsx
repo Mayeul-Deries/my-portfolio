@@ -4,7 +4,9 @@ import { LegalPage, legalMetadata, type LegalCopy } from "../legal/LegalPage";
 // Only the static locales exist; unknown first segments fall through to the branded 404.
 export const dynamicParams = false;
 
-// Describes the site as it is: no contact form, no analytics, no visitor cookies. Update it when one of those is added.
+// Describes the site as it is: a contact form, no analytics, no visitor cookies. Update it when one of those changes.
+// Resend only receives anything when its key is set, read at build time like the rest of the page.
+const emailCopy = !!process.env.RESEND_API_KEY;
 const copy: Localized<LegalCopy> = {
   fr: {
     title: "Politique de confidentialité",
@@ -15,6 +17,13 @@ const copy: Localized<LegalCopy> = {
         title: "Quand vous me contactez",
         body: (
           <>
+            <p>
+              Le formulaire de contact recueille votre nom, votre e-mail, votre entreprise (facultatif), votre besoin, votre message,
+              la langue du site et la date d’envoi. Pour limiter les envois abusifs, il enregistre aussi une empreinte chiffrée de votre
+              adresse IP, jamais l’adresse elle-même. Ces informations sont conservées dans la base de données du site, hébergée par
+              Supabase.
+              {emailCopy && " Une copie de votre demande (sans l’empreinte) m’est envoyée par e-mail via Resend, prestataire établi aux États-Unis."}
+            </p>
             <p>
               Si vous m’écrivez (e-mail, WhatsApp, LinkedIn) ou réservez un appel, je reçois les informations que vous me donnez : nom,
               coordonnées, contenu de votre message. Je m’en sers uniquement pour vous répondre et préparer un devis. Elles ne sont ni
@@ -63,6 +72,12 @@ const copy: Localized<LegalCopy> = {
         title: "When you contact me",
         body: (
           <>
+            <p>
+              The contact form collects your name, email, company (optional), what you need, your message, the language of the site and
+              the date. To limit abuse, it also records a keyed fingerprint of your IP address, never the address itself. This is stored
+              in the website’s database, hosted by Supabase.
+              {emailCopy && " A copy of your request (without the fingerprint) is emailed to me through Resend, a provider based in the United States."}
+            </p>
             <p>
               If you write to me (email, WhatsApp, LinkedIn) or book a call, I receive what you give me: name, contact details, the content
               of your message. I only use it to answer you and prepare a quote. It is neither sold nor used for third-party marketing.

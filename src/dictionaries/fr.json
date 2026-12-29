@@ -112,7 +112,49 @@
     "bookingNote": "20 minutes, gratuit",
     "email": "Écrire un e-mail",
     "whatsapp": "WhatsApp",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "form": {
+      "name": "Nom",
+      "email": "E-mail",
+      "company": "Entreprise",
+      "optional": "(facultatif)",
+      "need": "Votre besoin",
+      "choose": "Choisissez une option",
+      "other": "Autre / je ne sais pas encore",
+      "message": "Votre message",
+      "required": "Tous les champs sont requis, sauf mention contraire.",
+      "submit": "Envoyer ma demande",
+      "sending": "Envoi en cours…",
+      "privacy": "Vos informations servent uniquement à vous répondre.",
+      "privacyLink": "Politique de confidentialité",
+      "errors": {
+        "name": {
+          "required": "Indiquez votre nom.",
+          "tooLong": "Ce nom est trop long (100 caractères maximum)."
+        },
+        "email": {
+          "required": "Indiquez votre adresse e-mail.",
+          "email": "Cette adresse e-mail n’est pas valide. Exemple : nom@domaine.fr",
+          "tooLong": "Cette adresse e-mail est trop longue."
+        },
+        "company": {
+          "tooLong": "Ce nom est trop long (150 caractères maximum)."
+        },
+        "need": {
+          "required": "Choisissez votre besoin.",
+          "tooLong": "Choisissez votre besoin."
+        },
+        "message": {
+          "required": "Écrivez votre message.",
+          "tooLong": "Votre message dépasse 5 000 caractères."
+        }
+      },
+      "sentTitle": "Message envoyé, merci !",
+      "sentText": "Je vous réponds sous 48 h ouvrées.",
+      "limited": "Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure, ou écrivez-moi directement par e-mail.",
+      "failed": "Votre message n’a pas pu être envoyé. Réessayez, ou écrivez-moi directement par e-mail.",
+      "fallback": "Écrire à {email}"
+    }
   },
   "caseStudy": {
     "breadcrumb": "Fil d'Ariane",

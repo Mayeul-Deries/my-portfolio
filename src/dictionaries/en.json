@@ -112,7 +112,49 @@
     "bookingNote": "20 minutes, free",
     "email": "Send an email",
     "whatsapp": "WhatsApp",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "optional": "(optional)",
+      "need": "What you need",
+      "choose": "Choose an option",
+      "other": "Other / not sure yet",
+      "message": "Your message",
+      "required": "All fields are required unless marked otherwise.",
+      "submit": "Send my request",
+      "sending": "Sending…",
+      "privacy": "Your details are only used to answer you.",
+      "privacyLink": "Privacy policy",
+      "errors": {
+        "name": {
+          "required": "Enter your name.",
+          "tooLong": "This name is too long (100 characters maximum)."
+        },
+        "email": {
+          "required": "Enter your email address.",
+          "email": "This email address is not valid. Example: name@domain.com",
+          "tooLong": "This email address is too long."
+        },
+        "company": {
+          "tooLong": "This name is too long (150 characters maximum)."
+        },
+        "need": {
+          "required": "Choose what you need.",
+          "tooLong": "Choose what you need."
+        },
+        "message": {
+          "required": "Write your message.",
+          "tooLong": "Your message is over 5,000 characters."
+        }
+      },
+      "sentTitle": "Message sent, thank you!",
+      "sentText": "I will reply within 2 business days.",
+      "limited": "You have already sent several messages. Try again in an hour, or email me directly.",
+      "failed": "Your message could not be sent. Try again, or email me directly.",
+      "fallback": "Write to {email}"
+    }
   },
   "caseStudy": {
     "breadcrumb": "Breadcrumb",
