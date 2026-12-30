@@ -22,7 +22,7 @@ export const Hero = ({ dict, profile, hasWork }: Props) => {
           {/* No fade: the H1 is the LCP. */}
           <h1
             id="top-title"
-            className="text-[clamp(2.125rem,1rem+4.2vw,4.125rem)] font-bold leading-[1.06] tracking-[-0.038em] text-balance break-words"
+            className="text-[clamp(2.125rem,1rem+4.2vw,4.125rem)] font-bold leading-[1.06] tracking-[-0.038em] text-pretty break-words"
           >
             {parts ? (
               <>
@@ -82,7 +82,7 @@ export const Hero = ({ dict, profile, hasWork }: Props) => {
           {...(profile.bookingUrl && { target: "_blank", rel: "noopener noreferrer" })}
           className={cn(card, accentCard, half, "group flex flex-col justify-between gap-4 p-6 focus-visible:-outline-offset-8")}
         >
-          <span className="font-display text-2xl font-bold leading-[1.15] tracking-[-0.025em] text-balance">{dict.call}</span>
+          <span className="font-display text-2xl font-bold leading-[1.15] tracking-[-0.025em] text-pretty">{dict.call}</span>
           <span className="flex items-center justify-between gap-3 text-[0.9375rem] font-medium">
             {dict.callCta}
             <ArrowRight aria-hidden className="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />

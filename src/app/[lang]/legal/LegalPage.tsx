@@ -48,7 +48,7 @@ export async function LegalPage({ lang, page, copy }: { lang: Locale; page: Page
         className="mx-auto grid max-w-[75rem] grid-cols-[minmax(0,1fr)] items-start gap-3 px-[clamp(0.875rem,3vw,2rem)] pt-5 pb-16 text-[1.0625rem] leading-[1.6] md:gap-4 md:pb-24 lg:grid-cols-12"
       >
         <Card className="p-[clamp(1.25rem,3vw,2rem)] lg:col-span-4">
-          <h1 className="text-[clamp(2rem,1.2rem+2.4vw,2.75rem)] font-bold leading-[1.08] text-balance">{title}</h1>
+          <h1 className="text-[clamp(2rem,1.2rem+2.4vw,2.75rem)] font-bold leading-[1.08] text-pretty">{title}</h1>
         </Card>
         <Card className="gap-0 p-[clamp(1.25rem,3vw,2rem)] lg:col-span-8">
           {sections(content).map((s, i) => (

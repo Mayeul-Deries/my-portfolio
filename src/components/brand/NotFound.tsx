@@ -20,7 +20,7 @@ export function NotFound() {
       </Card>
       <Card className="items-start justify-center gap-5 p-[clamp(1.25rem,4vw,3.25rem)] lg:col-span-7">
         <div lang="fr">
-          <h1 className="text-[clamp(2.25rem,1rem+4.4vw,4.25rem)] font-bold leading-[1.05] tracking-[-0.038em] text-balance">{fr.title}</h1>
+          <h1 className="text-[clamp(2.25rem,1rem+4.4vw,4.25rem)] font-bold leading-[1.05] tracking-[-0.038em] text-pretty">{fr.title}</h1>
           <p className="mt-4 text-lg text-muted-foreground">{fr.text}</p>
         </div>
         <p lang="en" className="text-muted-foreground">

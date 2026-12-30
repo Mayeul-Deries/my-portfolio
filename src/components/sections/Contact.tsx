@@ -24,7 +24,7 @@ export const Contact = ({ lang, dict, profile, services }: Props) => {
             <div>
               <h2
                 id="contact-title"
-                className="text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] font-bold leading-none tracking-[-0.04em] text-balance"
+                className="text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] font-bold leading-none tracking-[-0.04em] text-pretty"
               >
                 {dict.title}
               </h2>

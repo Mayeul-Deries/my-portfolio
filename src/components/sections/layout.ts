@@ -10,7 +10,7 @@ export const accentCard = cn(
   "border-highlight bg-highlight text-highlight-foreground",
   "[--foreground:var(--highlight-foreground)] [--muted-foreground:var(--highlight-foreground)] [--ring:var(--highlight-foreground)]",
 );
-export const h2 = "max-w-[20ch] text-[clamp(1.875rem,1.3rem+2vw,3rem)] font-bold leading-[1.08] tracking-[-0.035em] text-balance";
+export const h2 = "text-[clamp(1.875rem,1.3rem+2vw,3rem)] font-bold leading-[1.08] tracking-[-0.035em] text-pretty";
 // Put the font size BEFORE this one in cn(): tailwind-merge drops a leading-* that precedes a size.
-export const cardTitle = "font-bold leading-[1.1] tracking-[-0.03em] text-balance break-words";
+export const cardTitle = "font-bold leading-[1.1] tracking-[-0.03em] text-pretty break-words";
 export const intro = "mt-3 max-w-[38em] text-pretty text-muted-foreground";
