@@ -3,13 +3,14 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/components/JsonLd";
+import { ArrowLink } from "@/components/ArrowLink";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/customs/Footer";
 import { Navbar } from "@/components/customs/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getContent } from "@/lib/content";
-import { getDictionary, localePath, locales, SITE_URL, type Locale } from "@/lib/i18n";
+import { getDictionary, localePath, locales, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ lang: Locale; slug: string }> };
@@ -55,7 +56,7 @@ const Paragraphs = ({ items }: { items: string[] }) =>
   ));
 
 const card = "gap-0 p-[clamp(1.25rem,3vw,2rem)]";
-const h2 = "text-[clamp(1.5rem,1.2rem+1vw,2.125rem)] font-bold leading-tight text-balance";
+const h2 = "text-[clamp(1.5rem,1.2rem+1vw,2.125rem)] font-bold leading-tight text-pretty";
 
 export default async function CaseStudyPage({ params }: Props) {
   const { lang, slug } = await params;
@@ -69,7 +70,6 @@ export default async function CaseStudyPage({ params }: Props) {
   const t = dict.caseStudy;
   const home = localePath(lang);
   const testimonial = testimonials.find((x) => x.projectId === project.id);
-  const crumb = "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline";
 
   // Only the fields that are filled in; a school project never says so here.
   const facts = [
@@ -86,48 +86,26 @@ export default async function CaseStudyPage({ params }: Props) {
   const linked = projects.filter((p) => p.slug);
   const next = linked.length > 1 ? linked[(linked.indexOf(project) + 1) % linked.length] : null;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { name: t.home, path: home },
-      { name: t.work, path: `${home}#work` },
-      { name: project.title, path: localePath(lang, "work", slug) },
-    ].map(({ name, path }, i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE_URL + path })),
-  };
-
   return (
     <>
-      <JsonLd data={jsonLd} />
       <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr", "work", slug)} current="work" />
       <main
         id="main"
         className="mx-auto max-w-[75rem] break-words px-[clamp(0.875rem,3vw,2rem)] pt-2 pb-16 text-[1.0625rem] leading-[1.6] md:pb-24"
       >
-        <nav aria-label={t.breadcrumb} className="mb-2">
-          <ol className="flex flex-wrap items-center gap-x-2.5 text-[0.9375rem] text-muted-foreground">
-            <li>
-              <Link href={home} className={crumb}>
-                {t.home}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href={`${home}#work`} className={crumb}>
-                {t.work}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="min-w-0 font-semibold text-foreground">
-              {project.title}
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumb
+          label={t.breadcrumb}
+          items={[
+            { name: t.home, path: home },
+            { name: t.work, path: localePath(lang, "work") },
+            { name: project.title, path: localePath(lang, "work", slug) },
+          ]}
+        />
 
         {/* Each card spans the row when its neighbour has no content. */}
         <article className="grid grid-cols-[minmax(0,1fr)] gap-3 md:gap-4 lg:grid-cols-12">
           <Card className={cn(card, "justify-center md:p-[clamp(2rem,4vw,3.25rem)]", hasFacts ? "lg:col-span-7" : "lg:col-span-12")}>
-            <h1 className="text-[clamp(2.25rem,1rem+4.4vw,4.25rem)] font-bold leading-[1.05] tracking-[-0.038em] text-balance">
+            <h1 className="text-[clamp(2.25rem,1.4rem+2.4vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.038em] text-pretty">
               {project.title}
             </h1>
             <p className="mt-4 max-w-[32em] text-[clamp(1.0625rem,1rem+0.35vw,1.25rem)] text-muted-foreground">{project.description}</p>
@@ -231,7 +209,7 @@ export default async function CaseStudyPage({ params }: Props) {
           )}
 
           <Card variant="accent" className={cn(card, "relative justify-between gap-6", hasResult ? "lg:col-span-4" : "lg:col-span-12")}>
-            <h2 className="max-w-[18em] text-2xl font-bold leading-tight text-balance">{t.ctaTitle}</h2>
+            <h2 className="max-w-[18em] text-2xl font-bold leading-tight text-pretty">{t.ctaTitle}</h2>
             {/* The ::after makes the whole card the link. */}
             <Link
               href={`${home}#contact`}
@@ -247,15 +225,9 @@ export default async function CaseStudyPage({ params }: Props) {
         </article>
 
         {next && (
-          <Link href={localePath(lang, "work", next.slug!)} className="group mt-5 inline-flex min-h-13 items-center gap-2.5 font-semibold">
-            <span className="underline underline-offset-[0.22em] group-hover:decoration-2">
-              {t.next} {next.title}
-            </span>
-            <ArrowRight
-              aria-hidden="true"
-              className="size-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-            />
-          </Link>
+          <ArrowLink href={localePath(lang, "work", next.slug!)} className="mt-5">
+            {t.next} {next.title}
+          </ArrowLink>
         )}
       </main>
       <Footer lang={lang} dict={dict.footer} profile={profile} />

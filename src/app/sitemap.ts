@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { projects } = await getContent("fr");
   return [
     ...page(localePath("fr"), localePath("en"), 1),
+    ...page(localePath("fr", "work"), localePath("en", "work"), 0.8),
     ...projects.flatMap(({ slug }) => (slug ? page(localePath("fr", "work", slug), localePath("en", "work", slug), 0.8) : [])),
     ...page(localePath("fr", "legal"), localePath("en", "legal"), 0.2),
     ...page(localePath("fr", "privacy"), localePath("en", "privacy"), 0.2),

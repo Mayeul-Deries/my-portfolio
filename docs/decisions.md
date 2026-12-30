@@ -50,3 +50,6 @@ Every response gets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-
 
 ### 2026-12-03 — Admin auth by email and password (supersedes the magic link)
 `signInWithPassword` on the single Supabase account whose email is `ADMIN_EMAIL`. The form rejects any other email before calling Supabase, and `requireAdmin()` still checks the email on every page and Server Action. Chosen over the magic link for convenience: no email round trip and no same-browser constraint. Trade-off: a password that can leak or be guessed (Supabase rate-limits attempts); someone with access to the mailbox can reset it either way. The `/admin/auth/callback` route is removed. Public sign-ups should be disabled in the Supabase dashboard.
+
+### 2026-12-30 — 4 projects on the home, the rest on an index page
+The home shows at most 4 case studies, featured first, and links to `/realisations` (`/en/work`), which lists them all, so the home stays short when projects are added from the admin. Supersedes the 6-card limit and the temporary redirects of the index URLs to the home anchor. Offers are grouped as websites / automation and tools, so prices ascend inside each group.

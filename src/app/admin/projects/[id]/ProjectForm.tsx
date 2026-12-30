@@ -120,7 +120,12 @@ export function ProjectForm({ action, remove, saved, project: p, imageUrl }: Pro
 
           <Section title="Affichage">
             <SwitchField label="Publiée sur le site" name="published" defaultChecked={p?.published} />
-            <SwitchField label="Mise en avant sur l’accueil" name="featured" defaultChecked={p?.featured} />
+            <SwitchField
+              label="Mise en avant sur l’accueil"
+              name="featured"
+              defaultChecked={p?.featured}
+              hint="L’accueil montre 4 projets, ceux mis en avant en premier. Les autres restent sur la page « Toutes les réalisations »."
+            />
           </Section>
         </>
       )}
