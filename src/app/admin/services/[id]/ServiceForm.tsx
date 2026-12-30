@@ -129,7 +129,7 @@ export function ServiceForm({ action, remove, saved, service: s }: Props) {
                   </option>
                 ))}
               </SelectField>
-              <Field label="Slug" name="slug" defaultValue={s?.slug} errors={e.slug} hint="Vide : généré depuis le titre FR." />
+              <Field label="Slug" name="slug" defaultValue={s?.slug} errors={e.slug} hint="Vide : généré depuis le titre FR. Un slug commençant par « site- » range l’offre sous « Sites web », les autres sous « Automatisation et outils »." />
             </div>
           </Section>
         </>

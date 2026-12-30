@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offerSpans, splitHighlight, workSpans } from "./home";
+import { groupOffers, offerSpans, splitHighlight, workSpans } from "./home";
 
 describe("splitHighlight", () => {
   it("isolates the phrase, or gives up when the title lacks it", () => {
@@ -21,5 +21,17 @@ describe("bento spans", () => {
     expect(offerSpans([false, true, false, false])).toEqual([5, 7, 6, 6]);
     expect(offerSpans([true, false, false])).toEqual([7, 5, 12]);
     expect(offerSpans([false])).toEqual([12]);
+  });
+});
+
+describe("groupOffers", () => {
+  const groups = (...slugs: string[]) => groupOffers(slugs.map((slug) => ({ slug }))).map((g) => [g.key, g.offers.map((o) => o.slug)]);
+
+  it("puts sites first, keeps the order inside a group and drops an empty one", () => {
+    expect(groups("automatisation", "site-b", "application", "site-a")).toEqual([
+      ["sites", ["site-b", "site-a"]],
+      ["tools", ["automatisation", "application"]],
+    ]);
+    expect(groups("sitemap-audit")).toEqual([["tools", ["sitemap-audit"]]]);
   });
 });

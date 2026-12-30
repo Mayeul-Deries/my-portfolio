@@ -13,32 +13,49 @@
     "close": "Close"
   },
   "hero": {
-    "headline": "Websites and web tools that help you save time.",
+    "headline": "Websites and tools that help you save time.",
     "highlight": "save time",
-    "subtitle": "A website that brings you enquiries, repetitive tasks that get done without you. I build both, and you only deal with one person.",
+    "subtitle": "I build websites designed to bring you customers, and I automate the repetitive tasks that eat into your days. You deal directly with me.",
     "cta": "Request a quote",
     "work": "See the work",
     "photoAlt": "Mayeul Deries, smiling, outdoors in front of a hedge",
     "photoName": "Mayeul Deries, software engineer",
-    "based": "Based in Grenoble, France, I also work remotely",
+    "based": "Based in Grenoble, France, also available remotely",
     "available": "Available for new projects",
     "unavailable": "Fully booked for now: write to me for what comes next",
-    "call": "A free 20 minute call to talk about what you need.",
+    "call": "A free 20 minute call to see what I can do for you.",
     "callCta": "Book a call"
   },
   "outcomes": {
     "label": "What it changes for you",
     "contacts": {
-      "title": "A website that brings you enquiries",
-      "text": "Designed for phones, easy to find near you, with a form that lands straight in your inbox.",
-      "exampleLabel": "Example of a message received from a website",
-      "exampleTitle": "Appointment request",
-      "example": "Hello, I found your shop while searching near home. Are you open on Saturday?"
+      "title": "A website that makes people want to get in touch",
+      "text": "Your customers often look for you on their phone. Your website is designed to be visible on Google, answer their questions and lead them to you. Their request lands straight in your inbox.",
+      "listLabel": "What your website can bring you:",
+      "items": [
+        "A phone call",
+        "A quote request",
+        "A booking",
+        "A visit to your shop"
+      ]
     },
     "time": {
-      "title": "Time saved every week",
-      "text": "The things you redo by hand can often happen on their own. For example:",
-      "items": ["Copying requests into a spreadsheet", "Sending the same follow-up emails", "Filing the attachments you receive"]
+      "title": "Repetitive tasks get done without you",
+      "text": "What you redo by hand every week can often be automated. Three examples:",
+      "items": [
+        {
+          "title": "Restaurant",
+          "text": "Booking requests are read, checked against free tables, then confirmed. You only handle the special cases."
+        },
+        {
+          "title": "Tradesperson",
+          "text": "A request comes in: the quote is prepared with your rates, you approve it, and follow-ups go out on their own."
+        },
+        {
+          "title": "Office",
+          "text": "Invoices and delivery notes are read, compared and entered in your spreadsheet. Any mismatch is flagged to you."
+        }
+      ]
     }
   },
   "services": {
@@ -49,13 +66,17 @@
       "Three packages, each with a starting price",
       "Four packages, each with a starting price"
     ],
-    "intro": "The final price is fixed in the quote, after a first conversation. It does not change after that.",
+    "intro": "After a first conversation, you receive a quote with a firm price. You know exactly what you are paying before you commit.",
     "from": "From",
     "perDay": "{price} / day",
     "onQuote": "On quote",
     "cta": "Request a quote",
-    "support": "1 month of support included.",
-    "note": "Maintenance and hosting available afterwards, discussed in the quote."
+    "support": "30 days of fixes and help included.",
+    "note": "After that, you run your website yourself, or I take care of it for a monthly amount set in the quote.",
+    "groups": {
+      "sites": "Websites",
+      "tools": "Automation and tools"
+    }
   },
   "work": {
     "title": "Work",
@@ -63,30 +84,36 @@
     "cta": "View the project",
     "problem": "Problem",
     "result": "Result",
-    "features": "Features"
+    "features": "Features",
+    "all": "See all projects",
+    "index": {
+      "title": "All projects",
+      "intro": "Open a project to see the starting problem, what was built and the result.",
+      "description": "Every project by Mayeul Deries, web developer in Grenoble, France: business tools, automations and web applications, explained without jargon."
+    }
   },
   "process": {
     "title": "How we work together",
     "steps": [
       {
         "title": "Discovery call",
-        "text": "You tell me about your business and what is costing you time. I tell you frankly whether I can help.",
+        "text": "You tell me about your business and what is holding you back. I tell you frankly whether I can help, and how.",
         "tag": "20 min, free"
       },
       {
         "title": "Fixed-price quote",
-        "text": "A detailed quote at a fixed price, with no overruns along the way.",
-        "tag": "A written, fixed price"
+        "text": "What I will build, at what price, by what date: everything is in writing. The amount does not change.",
+        "tag": "Within 2 business days"
       },
       {
         "title": "Build",
-        "text": "You see the project move forward and we correct course early.",
-        "tag": "A demo every week"
+        "text": "Every week, I show you the progress. You give your opinion while changes are still easy to make.",
+        "tag": "Showcase website: 4 weeks max"
       },
       {
         "title": "Delivery",
-        "text": "Launch and a walkthrough. The code and the accounts are yours.",
-        "tag": "1 month of support included"
+        "text": "I put your project online and train you to use it. It is entirely yours, code included.",
+        "tag": "30 days of help included"
       }
     ]
   },
@@ -107,16 +134,16 @@
   },
   "contact": {
     "title": "Let's talk about your project.",
-    "text": "A website to build, a task that takes too much of your time, an idea for a tool? I reply within 2 business days.",
+    "text": "A website to build, a task that takes too much of your time, an idea for a tool? Tell me what you need in a few lines and I will reply within 2 business days.",
     "booking": "Book a call",
     "bookingNote": "20 minutes, free",
     "email": "Send an email",
     "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
     "form": {
-      "name": "Name",
-      "email": "Email",
-      "company": "Company",
+      "name": "Your name",
+      "email": "Your email",
+      "company": "Your company",
       "optional": "(optional)",
       "need": "What you need",
       "choose": "Choose an option",

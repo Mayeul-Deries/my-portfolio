@@ -24,6 +24,13 @@ export const offerSpans = (featured: boolean[]) =>
     return featured[other] ? 5 : 6;
   });
 
+/** Offers split into the two titled groups, DB order kept; empty groups dropped. */
+// ponytail: slug prefix until a category column is needed.
+export const groupOffers = <T extends { slug: string }>(offers: T[]) =>
+  (["sites", "tools"] as const)
+    .map((key) => ({ key, offers: offers.filter((o) => o.slug.startsWith("site-") === (key === "sites")) }))
+    .filter((group) => group.offers.length > 0);
+
 // Full class names: Tailwind cannot see computed ones.
 export const spanClass: Record<number, string> = {
   5: "col-span-12 lg:col-span-5",

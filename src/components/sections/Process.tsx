@@ -10,7 +10,7 @@ export const Process = ({ dict }: { dict: Dictionary["process"] }) => (
       </h2>
       <div className={cn(padded, "mt-[clamp(24px,3vw,36px)]")}>
         {/* role="list": Safari drops list semantics once the markers are removed. */}
-        <ol role="list" className="grid gap-7 min-[720px]:grid-cols-2 lg:grid-cols-4">
+        <ol role="list" className="grid gap-7 min-[720px]:grid-cols-2 xl:grid-cols-4">
           {dict.steps.map((step, i) => (
             <li key={step.title} className="relative pt-[52px]">
               <span
@@ -19,12 +19,12 @@ export const Process = ({ dict }: { dict: Dictionary["process"] }) => (
               >
                 {i + 1}
               </span>
-              {i < dict.steps.length - 1 && (
-                <span aria-hidden="true" className="absolute -right-5 left-[42px] top-[17px] hidden h-px bg-input/50 lg:block" />
-              )}
               <h3 className="text-[1.1875rem] font-bold leading-tight tracking-[-0.02em]">{step.title}</h3>
               <p className="mt-2 text-[0.9375rem] text-pretty text-muted-foreground">{step.text}</p>
-              <p className="mt-3 text-sm font-semibold">{step.tag}</p>
+              {/* After the text for screen readers, drawn beside the number. */}
+              <p className="absolute left-[42px] top-[5px] whitespace-nowrap rounded-full bg-accent px-2.5 py-1 text-xs font-semibold leading-4 text-accent-foreground">
+                {step.tag}
+              </p>
             </li>
           ))}
         </ol>
