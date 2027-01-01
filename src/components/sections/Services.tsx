@@ -3,14 +3,13 @@ import { buttonVariants } from "@/components/ui/button";
 import type { Content } from "@/lib/content";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { groupOffers, offerSpans, spanClass } from "./home";
+import { groupOffers, offerSpans, priceLabel, spanClass } from "./home";
 import { block, cardTitle, grid, h2, intro, padded, wrap } from "./layout";
 
 type Props = { lang: Locale; dict: Dictionary["services"]; vat: string; services: Content["services"] };
 
 export const Services = ({ lang, dict, vat, services }: Props) => {
   if (!services.length) return null;
-  const euros = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   const groups = groupOffers(services);
   // Group titles only tell something apart when there are two groups; offer titles sit one level under them.
   const grouped = groups.length > 1;
@@ -32,7 +31,6 @@ export const Services = ({ lang, dict, vat, services }: Props) => {
               {grouped && <h3 className="mb-3 text-xl font-bold min-[720px]:mb-4">{dict.groups[key]}</h3>}
               <ul role="list" className={grid}>
                 {offers.map((service, i) => {
-                  const price = service.priceFrom === null ? null : euros.format(service.priceFrom);
                   const titleId = `service-${service.slug}-title`;
                   return (
                     <li key={service.slug} className={cn(spanClass[spans[i]], "flex min-w-0")}>
@@ -63,9 +61,9 @@ export const Services = ({ lang, dict, vat, services }: Props) => {
                           )}
                         >
                           <p>
-                            {price !== null && <span className="block text-sm text-muted-foreground">{dict.from}</span>}
+                            {service.priceFrom !== null && <span className="block text-sm text-muted-foreground">{dict.from}</span>}
                             <span className="block whitespace-nowrap font-display text-[clamp(2.25rem,1.8rem+1.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.04em] tabular-nums">
-                              {price === null ? dict.onQuote : service.priceUnit === "day" ? dict.perDay.replace("{price}", price) : price}
+                              {priceLabel(lang, service, dict)}
                             </span>
                           </p>
                           <a

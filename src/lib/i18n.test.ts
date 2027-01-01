@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { localePath, redirects, rewrites } from "./routes";
+import { trades } from "./trades";
 
 it("builds localized paths", () => {
   expect(localePath("fr")).toBe("/");
@@ -12,6 +13,8 @@ it("builds localized paths", () => {
   expect(localePath("en", "legal")).toBe("/en/legal");
   expect(localePath("fr", "privacy")).toBe("/confidentialite");
   expect(localePath("en", "privacy")).toBe("/en/privacy");
+  expect(localePath("fr", "mayeul-deries")).toBe("/mayeul-deries");
+  expect(localePath("en", "mayeul-deries")).toBe("/en/mayeul-deries");
 });
 
 it("rewrites the French URLs to the file-system routes", () => {
@@ -21,6 +24,8 @@ it("rewrites the French URLs to the file-system routes", () => {
     { source: "/realisations/:slug", destination: "/fr/work/:slug" },
     { source: "/mentions-legales", destination: "/fr/legal" },
     { source: "/confidentialite", destination: "/fr/privacy" },
+    { source: "/mayeul-deries", destination: "/fr/mayeul-deries" },
+    ...trades.map(({ slug }) => ({ source: `/${slug}`, destination: `/fr/trades/${slug}` })),
   ]);
 });
 
@@ -31,5 +36,7 @@ it("redirects the /fr duplicates", () => {
     { source: "/fr/work/:slug", destination: "/realisations/:slug", permanent: true },
     { source: "/fr/legal", destination: "/mentions-legales", permanent: true },
     { source: "/fr/privacy", destination: "/confidentialite", permanent: true },
+    { source: "/fr/mayeul-deries", destination: "/mayeul-deries", permanent: true },
+    ...trades.map(({ slug }) => ({ source: `/fr/trades/${slug}`, destination: `/${slug}`, permanent: true })),
   ]);
 });

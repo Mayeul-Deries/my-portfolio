@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { business } from "@/lib/business";
+import { personJsonLd } from "@/lib/person";
 import { getDictionary, localePath, SITE_URL, type Locale } from "@/lib/i18n";
 import { Navbar } from "@/components/customs/Navbar";
 import { Footer } from "@/components/customs/Footer";
@@ -25,7 +26,6 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
   // No address, phone or SIRET: they are still placeholders in lib/business.ts.
   const url = SITE_URL + localePath(lang);
   const image = `${SITE_URL}/mayeul-deries.jpg`;
-  const employer = experiences.find((e) => e.type === "work" && e.end === null)?.company;
   // Day rates are left out: they are not comparable with project prices.
   const prices = services.flatMap((s) => (s.priceUnit === "project" && s.priceFrom != null ? [s.priceFrom] : []));
   const minPrice = prices.length
@@ -42,16 +42,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
     // Where he is based, not where he works: clients may come from anywhere.
     address: { "@type": "PostalAddress", addressLocality: "Grenoble", addressCountry: "FR" },
     priceRange: minPrice ? dict.seo.priceRange.replace("{price}", minPrice) : undefined,
-    founder: {
-      "@type": "Person",
-      name: "Mayeul Deries",
-      url,
-      image,
-      jobTitle: dict.seo.jobTitle,
-      sameAs: [profile.linkedin, profile.github].filter(Boolean),
-      worksFor: employer ? { "@type": "Organization", name: employer } : undefined,
-      alumniOf: experiences.filter((e) => e.type === "education").map((e) => ({ "@type": "EducationalOrganization", name: e.company })),
-    },
+    founder: personJsonLd(lang, profile, experiences),
   };
 
   return (
@@ -65,7 +56,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
         <Services lang={lang} dict={dict.services} vat={legal.vatNote ?? dict.footer.vat} services={services} />
         <Process dict={dict.process} />
         <Testimonials lang={lang} dict={dict.testimonials} testimonials={testimonials} projects={projects} />
-        <About dict={dict.about} faq={dict.faq} profile={profile} faqs={faqs} />
+        <About lang={lang} dict={dict.about} faq={dict.faq} profile={profile} faqs={faqs} />
         <Contact lang={lang} dict={dict.contact} profile={profile} services={services} />
       </main>
       <Footer lang={lang} dict={dict.footer} />

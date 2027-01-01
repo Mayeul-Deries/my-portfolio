@@ -76,7 +76,8 @@
     "groups": {
       "sites": "Sites web",
       "tools": "Automatisation et outils"
-    }
+    },
+    "scope": "Le contenu exact est défini ensemble dans le devis."
   },
   "work": {
     "title": "Réalisations",
@@ -103,7 +104,7 @@
       {
         "title": "Devis au forfait",
         "text": "Ce que je réalise, à quel prix, pour quelle date : tout est écrit. Le montant ne bouge plus.",
-        "tag": "Sous 48 h ouvrées"
+        "tag": "Sous 48 h ouvrées"
       },
       {
         "title": "Construction",
@@ -127,7 +128,8 @@
     "remote": "et à distance",
     "replyLabel": "Réponse",
     "reply": "Sous 48 h ouvrées",
-    "toolsLabel": "Outils"
+    "toolsLabel": "Outils",
+    "more": "Mon parcours"
   },
   "faq": {
     "title": "Questions fréquentes"
@@ -235,11 +237,16 @@
     "work": "Voir les réalisations"
   },
   "footer": {
-    "tagline": "Mayeul Deries, développeur web à Grenoble",
     "label": "Pied de page",
     "legal": "Mentions légales",
     "privacy": "Confidentialité",
-    "vat": "TVA non applicable, art. 293 B du CGI"
+    "vat": "TVA non applicable, art. 293 B du CGI",
+    "trades": "Pour votre activité",
+    "profile": "Mon parcours",
+    "text": "Sites internet, automatisations et applications sur mesure. Basé à Grenoble, je travaille aussi à distance.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "home": "Accueil"
   },
   "seo": {
     "title": "Sites web et automatisations | Mayeul Deries, développeur à Grenoble",
@@ -251,5 +258,16 @@
     "client": "Client",
     "personal": "Projet personnel",
     "school": "Projet d'école"
+  },
+  "profilePage": {
+    "description": "Mayeul Deries, développeur web freelance à Grenoble : parcours chez Sopra Steria, Capgemini, GTRsuite et STMicroelectronics, formation et réalisations.",
+    "work": "Expériences",
+    "education": "Formation",
+    "skills": "Outils que j'utilise",
+    "links": "Me retrouver ailleurs",
+    "present": "aujourd'hui",
+    "projects": "Voir mes réalisations",
+    "ctaTitle": "Un projet en tête ?",
+    "cta": "Demander un devis"
   }
 }

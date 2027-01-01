@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ArrowLink";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { CtaCard } from "@/components/CtaCard";
 import { Footer } from "@/components/customs/Footer";
 import { Navbar } from "@/components/customs/Navbar";
 import { Button } from "@/components/ui/button";
@@ -208,20 +207,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </Card>
           )}
 
-          <Card variant="accent" className={cn(card, "relative justify-between gap-6", hasResult ? "lg:col-span-4" : "lg:col-span-12")}>
-            <h2 className="max-w-[18em] text-2xl font-bold leading-tight text-pretty">{t.ctaTitle}</h2>
-            {/* The ::after makes the whole card the link. */}
-            <Link
-              href={`${home}#contact`}
-              className="group flex min-h-11 items-center justify-between gap-3 font-semibold after:absolute after:inset-0 after:rounded-[inherit]"
-            >
-              {t.cta}
-              <ArrowRight
-                aria-hidden="true"
-                className="size-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
-          </Card>
+          <CtaCard title={t.ctaTitle} cta={t.cta} href={`${home}#contact`} className={hasResult ? "lg:col-span-4" : "lg:col-span-12"} />
         </article>
 
         {next && (

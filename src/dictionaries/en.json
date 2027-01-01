@@ -76,7 +76,8 @@
     "groups": {
       "sites": "Websites",
       "tools": "Automation and tools"
-    }
+    },
+    "scope": "We agree on the exact content together in the quote."
   },
   "work": {
     "title": "Work",
@@ -127,7 +128,8 @@
     "remote": "and remote",
     "replyLabel": "Reply",
     "reply": "Within 2 business days",
-    "toolsLabel": "Tools"
+    "toolsLabel": "Tools",
+    "more": "My background"
   },
   "faq": {
     "title": "Frequently asked questions"
@@ -235,11 +237,16 @@
     "work": "See the work"
   },
   "footer": {
-    "tagline": "Mayeul Deries, web developer in Grenoble, France",
     "label": "Footer",
     "legal": "Legal notice",
     "privacy": "Privacy",
-    "vat": "VAT not applicable, art. 293 B of the French tax code"
+    "vat": "VAT not applicable, art. 293 B of the French tax code",
+    "trades": "For your business",
+    "profile": "My background",
+    "text": "Websites, automation and custom applications. Based in Grenoble, France, I also work remotely.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "home": "Home"
   },
   "seo": {
     "title": "Websites and automations | Mayeul Deries, developer in Grenoble, France",
@@ -251,5 +258,16 @@
     "client": "Client",
     "personal": "Personal project",
     "school": "School project"
+  },
+  "profilePage": {
+    "description": "Mayeul Deries, freelance web developer in Grenoble, France: experience at Sopra Steria, Capgemini, GTRsuite and STMicroelectronics, and projects.",
+    "work": "Experience",
+    "education": "Education",
+    "skills": "Tools I use",
+    "links": "Find me elsewhere",
+    "present": "today",
+    "projects": "See my projects",
+    "ctaTitle": "Have a project in mind?",
+    "cta": "Request a quote"
   }
 }

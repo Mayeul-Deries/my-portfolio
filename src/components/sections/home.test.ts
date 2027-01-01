@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupOffers, offerSpans, splitHighlight, workSpans } from "./home";
+import { groupOffers, offerSpans, priceLabel, splitHighlight, workSpans } from "./home";
 
 describe("splitHighlight", () => {
   it("isolates the phrase, or gives up when the title lacks it", () => {
@@ -34,4 +34,13 @@ describe("groupOffers", () => {
     ]);
     expect(groups("sitemap-audit")).toEqual([["tools", ["sitemap-audit"]]]);
   });
+});
+
+it("labels a price per project, per day or on quote", () => {
+  const dict = { perDay: "{price} / jour", onQuote: "Sur devis" };
+  const label = (priceFrom: number | null, priceUnit: "project" | "day" = "project") =>
+    priceLabel("fr", { priceFrom, priceUnit }, dict).replace(/\s/g, " ");
+  expect(label(900)).toBe("900 €");
+  expect(label(350, "day")).toBe("350 € / jour");
+  expect(label(null)).toBe("Sur devis");
 });

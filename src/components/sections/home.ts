@@ -31,6 +31,17 @@ export const groupOffers = <T extends { slug: string }>(offers: T[]) =>
     .map((key) => ({ key, offers: offers.filter((o) => o.slug.startsWith("site-") === (key === "sites")) }))
     .filter((group) => group.offers.length > 0);
 
+/** An offer's price as shown to visitors. */
+export const priceLabel = (
+  lang: string,
+  { priceFrom, priceUnit }: { priceFrom: number | null; priceUnit: "project" | "day" },
+  dict: { perDay: string; onQuote: string },
+) => {
+  if (priceFrom === null) return dict.onQuote;
+  const price = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(priceFrom);
+  return priceUnit === "day" ? dict.perDay.replace("{price}", price) : price;
+};
+
 // Full class names: Tailwind cannot see computed ones.
 export const spanClass: Record<number, string> = {
   5: "col-span-12 lg:col-span-5",
