@@ -6,7 +6,6 @@
     "work": "Work",
     "process": "Process",
     "about": "About",
-    "faq": "FAQ",
     "cta": "Request a quote",
     "theme": "Toggle theme",
     "menu": "Menu",
@@ -242,11 +241,11 @@
     "privacy": "Privacy",
     "vat": "VAT not applicable, art. 293 B of the French tax code",
     "trades": "For your business",
-    "profile": "My background",
     "text": "Websites, automation and custom applications. Based in Grenoble, France, I also work remotely.",
     "navigation": "Navigation",
     "contact": "Contact",
-    "home": "Home"
+    "home": "Home",
+    "profile": "Background"
   },
   "seo": {
     "title": "Websites and automations | Mayeul Deries, developer in Grenoble, France",

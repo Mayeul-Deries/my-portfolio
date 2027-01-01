@@ -58,7 +58,10 @@ const Timeline = ({ lang, id, title, present, items, narrow }: TimelineProps) =>
       </h2>
       <ol role="list" className="mt-5">
         {items.map((e) => (
-          <li key={`${e.company}-${e.start}`} className={cn("grid gap-x-8 gap-y-1 border-t py-5 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)]", narrow && "lg:grid-cols-1")}>
+          <li
+            key={`${e.company}-${e.start}`}
+            className={cn("grid gap-x-8 gap-y-1 border-t py-5 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)]", narrow && "lg:grid-cols-1")}
+          >
             <p className="text-sm text-muted-foreground md:pt-1">
               {date(e.start)} – {e.end ? date(e.end) : present}
             </p>
@@ -98,11 +101,13 @@ export default async function ProfilePage({ params }: Props) {
           mainEntity: personJsonLd(lang, profile, experiences),
         }}
       />
-      <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr", "mayeul-deries")} />
+      <Navbar lang={lang} dict={dict.nav} alternateHref={localePath(lang === "fr" ? "en" : "fr", "mayeul-deries")} current="about" />
       <main id="main" className={cn(wrap, "break-words pt-2 pb-16 text-[1.0625rem] leading-[1.6] md:pb-24")}>
         <div className={grid}>
           <div className={cn(padded, "col-span-12 md:p-[clamp(2rem,4vw,3.25rem)] lg:col-span-7")}>
-            <h1 className="text-[clamp(2.5rem,1.6rem+3.6vw,4.25rem)] font-bold leading-[1.04] tracking-[-0.04em] text-pretty">Mayeul Deries</h1>
+            <h1 className="text-[clamp(2.5rem,1.6rem+3.6vw,4.25rem)] font-bold leading-[1.04] tracking-[-0.04em] text-pretty">
+              Mayeul Deries
+            </h1>
             <p className="mt-3 text-[clamp(1.0625rem,1rem+0.35vw,1.25rem)] font-semibold text-accent-ink">
               {[dict.seo.jobTitle, profile.location].filter(Boolean).join(" · ")}
             </p>

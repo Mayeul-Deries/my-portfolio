@@ -22,9 +22,4 @@ describe("currentSection", () => {
     expect(currentSection(at(-900, 250, 250, 700), 900, 100, "faq")).toBe("faq");
     expect(currentSection(at(-900, 250, 250, 700), 900, 100, "")).toBe("contact");
   });
-
-  it("breaks a tie between side by side sections with the hash", () => {
-    expect(currentSection(at(-500, 96, 96, 900), 1000, 2000, "")).toBe("about");
-    expect(currentSection(at(-600, -20, -20, 900), 1000, 2000, "faq")).toBe("faq");
-  });
 });

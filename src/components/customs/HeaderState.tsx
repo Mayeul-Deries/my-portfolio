@@ -9,7 +9,8 @@ export const HeaderState = () => {
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!header) return;
     // Only the home page has a hero; sub-pages keep their server-rendered current link.
-    const sections = document.getElementById("top") ? [...document.querySelectorAll<HTMLElement>("main section[id]")] : [];
+    // The FAQ has no link of its own: it counts as About.
+    const sections = document.getElementById("top") ? [...document.querySelectorAll<HTMLElement>("main section[id]:not(#faq)")] : [];
     let frame = 0;
 
     const update = () => {

@@ -11,13 +11,13 @@ import { navLink } from "./navLink";
 import { ThemeChanger } from "./ThemeChanger";
 
 // alternateHref: the same page in the other language. current: the section a sub-page belongs to.
-type Props = { lang: Locale; dict: Dictionary["nav"]; alternateHref: string; current?: "work" };
+type Props = { lang: Locale; dict: Dictionary["nav"]; alternateHref: string; current?: "work" | "about" };
 
 export const Navbar = async ({ lang, dict, alternateHref, current }: Props) => {
   const home = localePath(lang);
   const items = navItems(lang, dict, await getContent(lang)).map((item) => ({
     ...item,
-    current: current && item.href.endsWith(`#${current}`) ? (true as const) : undefined,
+    current: item.id === current ? (true as const) : undefined,
   }));
   const cta = (
     <a href={`${home}#contact`} className={cn(buttonVariants({ size: "sm" }), "px-4 text-[0.9375rem]")}>
@@ -29,10 +29,7 @@ export const Navbar = async ({ lang, dict, alternateHref, current }: Props) => {
     <header className="site-header sticky top-0 z-50">
       <HeaderState />
       <div className="mx-auto flex h-[72px] max-w-[75rem] items-center gap-5 px-[clamp(14px,3vw,32px)]">
-        <Link
-          href={home}
-          className="flex min-h-11 items-center whitespace-nowrap rounded-md font-display text-[1.0625rem] font-bold"
-        >
+        <Link href={home} className="flex min-h-11 items-center whitespace-nowrap rounded-md font-display text-[1.0625rem] font-bold">
           Mayeul Deries
         </Link>
         <nav aria-label={dict.label} className="ml-auto hidden lg:block">

@@ -6,7 +6,6 @@
     "work": "Réalisations",
     "process": "Méthode",
     "about": "À propos",
-    "faq": "FAQ",
     "cta": "Demander un devis",
     "theme": "Changer de thème",
     "menu": "Menu",
@@ -242,11 +241,11 @@
     "privacy": "Confidentialité",
     "vat": "TVA non applicable, art. 293 B du CGI",
     "trades": "Pour votre activité",
-    "profile": "Mon parcours",
     "text": "Sites internet, automatisations et applications sur mesure. Basé à Grenoble, je travaille aussi à distance.",
     "navigation": "Navigation",
     "contact": "Contact",
-    "home": "Accueil"
+    "home": "Accueil",
+    "profile": "Parcours"
   },
   "seo": {
     "title": "Sites web et automatisations | Mayeul Deries, développeur à Grenoble",
