@@ -1,8 +1,11 @@
+import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 import { redirects, rewrites } from "./src/lib/routes";
 
 // French lives at "/" (best URL for ranking on the name), English at "/en".
 const nextConfig: NextConfig = {
+  // Dev only: lets a phone open the dev server through this machine's own addresses (Wi-Fi, Tailscale).
+  allowedDevOrigins: Object.values(networkInterfaces()).flatMap((list) => list?.map(({ address }) => address) ?? []),
   // Image uploads (4 MB max) go through Server Actions.
   // globalNotFound: with two root layouts, only app/global-not-found.tsx can render a branded 404 for unknown URLs.
   experimental: { serverActions: { bodySizeLimit: "5mb" }, globalNotFound: true },
