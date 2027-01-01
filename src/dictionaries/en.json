@@ -135,8 +135,6 @@
   "contact": {
     "title": "Let's talk about your project.",
     "text": "A website to build, a task that takes too much of your time, an idea for a tool? Tell me what you need in a few lines and I will reply within 2 business days.",
-    "booking": "Book a call",
-    "bookingNote": "20 minutes, free",
     "email": "Send an email",
     "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
@@ -178,9 +176,37 @@
       },
       "sentTitle": "Message sent, thank you!",
       "sentText": "I will reply within 2 business days.",
-      "limited": "You have already sent several messages. Try again in an hour, or email me directly.",
-      "failed": "Your message could not be sent. Try again, or email me directly.",
+      "limited": "You have already sent several requests. Try again in an hour, or email me directly.",
+      "failed": "Your request could not be sent. Try again, or email me directly.",
       "fallback": "Write to {email}"
+    },
+    "call": {
+      "link": "Book a call",
+      "title": "Book a 20-minute call",
+      "text": "20 minutes, free, with no commitment. I will confirm the time by email.",
+      "day": "Day",
+      "time": "Time (in Paris)",
+      "phone": "Your phone number",
+      "submit": "Request this time",
+      "need": "20-minute call",
+      "slot": "Requested time: {slot} (Paris time)",
+      "phoneLine": "Phone: {phone}",
+      "sentTitle": "Request sent, thank you!",
+      "sentText": "You asked for {slot}. It is booked once I have confirmed it by email.",
+      "errors": {
+        "day": "Pick a day.",
+        "time": "Pick a time.",
+        "slot": "This time is no longer available. Please pick another one.",
+        "phone": "Enter a valid phone number."
+      },
+      "chooseTime": "Pick a time",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "mode": {
+      "label": "How would you like to get in touch?",
+      "message": "Write a message",
+      "call": "Book a call"
     }
   },
   "caseStudy": {

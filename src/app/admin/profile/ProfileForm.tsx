@@ -37,7 +37,7 @@ export function ProfileForm({ action, saved, profile: p }: Props) {
             />
             <Field label="Compétences" name="skills" defaultValue={p.skills.join("\n")} errors={e.skills} hint="Une par ligne." multiline />
           </Section>
-          <Section title="Disponibilité et réservation">
+          <Section title="Disponibilité">
             <div className="grid gap-4 sm:grid-cols-2">
               <SelectField label="Disponibilité" name="availability_status" defaultValue={p.availability_status} errors={e.availability_status}>
                 {Object.entries(availabilityStatuses).map(([value, label]) => (
@@ -46,14 +46,6 @@ export function ProfileForm({ action, saved, profile: p }: Props) {
                   </option>
                 ))}
               </SelectField>
-              <Field
-                label="Lien de réservation (optionnel)"
-                name="booking_url"
-                type="url"
-                defaultValue={p.booking_url ?? ""}
-                errors={e.booking_url}
-                hint="Page Cal.com pour l’appel découverte."
-              />
             </div>
           </Section>
           <Section title="Contacts">

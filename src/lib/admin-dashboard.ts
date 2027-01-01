@@ -49,7 +49,6 @@ export function todos({ profile, services, projects, faqs, testimonials, experie
   const add = (text: string, href: string, action: string) => list.push({ text, href, action });
 
   if (!profile.siret || !profile.address) add("SIRET ou adresse à renseigner", "/admin/legal", "Mentions légales");
-  if (!profile.booking_url) add("Lien de réservation vide", "/admin/profile", "Profil");
   // Without the 0003 column there is nothing to flag: the site still highlights its default offer.
   if (services.some((s) => s.featured !== undefined) && !services.some((s) => s.featured && s.published))
     add("Aucune offre publiée n’est mise en avant", "/admin/services", "Offres");

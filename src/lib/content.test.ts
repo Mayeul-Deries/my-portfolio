@@ -66,7 +66,6 @@ const profile: ProfileRow = {
   github_url: "https://github.test",
   headline: null,
   availability_status: "available",
-  booking_url: null,
 };
 
 const service = (slug: string, sort_order: number): ServiceRow => ({
@@ -224,10 +223,10 @@ describe("localize: case-study and availability fields", () => {
     expect(headline(l("Titre"))).toBe("Titre-en");
   });
 
-  it("turns the availability status into a boolean and exposes the booking URL", () => {
-    expect(localize(rows, "fr").profile).toMatchObject({ available: true, bookingUrl: null });
-    const busy = { ...profile, availability_status: "unavailable" as const, booking_url: "https://cal.test/me" };
-    expect(localize({ ...rows, profile: busy }, "fr").profile).toMatchObject({ available: false, bookingUrl: "https://cal.test/me" });
+  it("turns the availability status into a boolean", () => {
+    expect(localize(rows, "fr").profile).toMatchObject({ available: true });
+    const busy = { ...profile, availability_status: "unavailable" as const };
+    expect(localize({ ...rows, profile: busy }, "fr").profile).toMatchObject({ available: false });
   });
 });
 

@@ -153,15 +153,14 @@ const validProfile = {
 };
 
 describe("parseProfile", () => {
-  it("parses a valid form with no headline or booking link", () => {
+  it("parses a valid form with no headline", () => {
     const r = parseProfile(form(validProfile));
-    expect(r.data).toMatchObject({ skills: ["TS", "React"], headline: null, booking_url: null, whatsapp: "33612345678" });
+    expect(r.data).toMatchObject({ skills: ["TS", "React"], headline: null, whatsapp: "33612345678" });
   });
 
-  it("rejects an unknown availability or a non-http booking link", () => {
-    const errors = fieldErrors(parseProfile(form({ ...validProfile, availability_status: "busy", booking_url: "javascript:alert(1)" })).error!);
+  it("rejects an unknown availability", () => {
+    const errors = fieldErrors(parseProfile(form({ ...validProfile, availability_status: "busy" })).error!);
     expect(errors.availability_status).toBeDefined();
-    expect(errors.booking_url).toBeDefined();
   });
 
   it("rejects a formatted WhatsApp number", () => {

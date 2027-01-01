@@ -14,3 +14,12 @@ export type ContactState = {
 };
 
 export const initialContactState: ContactState = { status: "idle", errors: {}, values: {} };
+
+export const PHONE_MAX = 30;
+export type CallField = "name" | "email" | "phone" | "day" | "time";
+export type CallState = {
+  status: ContactState["status"];
+  errors: Partial<Record<CallField, ContactError | "invalid" | "slot">>;
+  /** The accepted slot, written in the visitor's language. */
+  slot?: string;
+};

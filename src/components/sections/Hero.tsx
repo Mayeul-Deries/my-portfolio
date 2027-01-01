@@ -78,8 +78,7 @@ export const Hero = ({ dict, profile, hasWork }: Props) => {
         </figure>
 
         <a
-          href={profile.bookingUrl ?? "#contact"}
-          {...(profile.bookingUrl && { target: "_blank", rel: "noopener noreferrer" })}
+          href="#call"
           className={cn(card, accentCard, half, "group flex flex-col justify-between gap-4 p-6 focus-visible:-outline-offset-8")}
         >
           <span className="font-display text-2xl font-bold leading-[1.15] tracking-[-0.025em] text-pretty">{dict.call}</span>

@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
-import { CircleCheck } from "lucide-react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { inputClass } from "@/components/ui/input-class";
 import { sendContact } from "@/lib/contact-action";
-import { HONEYPOT, initialContactState, LIMITS, OTHER_NEED, type ContactField, type ContactState } from "@/lib/contact-fields";
+import { initialContactState, LIMITS, OTHER_NEED, type ContactField, type ContactState } from "@/lib/contact-fields";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { Failure, Honeypot, Privacy, Sent, useAnswerFocus, useSubmit } from "./form-parts";
 
 type Props = {
   lang: Locale;
@@ -19,28 +18,14 @@ type Props = {
   permalink: string;
 };
 
-const link = "font-semibold text-accent-ink underline underline-offset-4 hover:decoration-2";
-
 export function ContactForm({ lang, dict, email, needs, privacyHref, permalink }: Props) {
   // Without JS the form posts to the action and `serverState` renders the answer. With JS the action is called by hand:
   // React then never resets the fields, and a network failure can be caught instead of crashing the page.
   const [serverState, formAction] = useActionState(sendContact, initialContactState, permalink);
   const [clientState, setClientState] = useState<ContactState>();
-  const [pending, startTransition] = useTransition();
   const state = clientState ?? serverState;
   const root = useRef<HTMLDivElement>(null);
-  // Set at once, unlike `pending`: two submits in the same task must not both go through.
-  const sending = useRef(false);
-
-  // First invalid field, or else the message that replaced or follows the form.
-  useEffect(() => {
-    if (state.status === "idle") return;
-    const target = root.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
-    const element = target ?? root.current?.querySelector<HTMLElement>("[data-focus]");
-    element?.focus({ preventScroll: true });
-    // Centred, so the sticky header never hides it.
-    element?.scrollIntoView({ block: "center" });
-  }, [state]);
+  useAnswerFocus(root, state);
 
   // The offer buttons (Services) are plain links to #contact carrying the offer's slug.
   useEffect(() => {
@@ -53,31 +38,15 @@ export function ContactForm({ lang, dict, email, needs, privacyHref, permalink }
     return () => document.removeEventListener("click", preselect);
   }, []);
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (sending.current) return;
-    sending.current = true;
-    const formData = new FormData(event.currentTarget);
-    startTransition(async () => {
-      try {
-        setClientState(await sendContact(initialContactState, formData));
-      } catch {
-        setClientState({ status: "failed", errors: {}, values: {} });
-      } finally {
-        sending.current = false;
-      }
-    });
-  };
+  const { pending, submit } = useSubmit(
+    async (formData) => setClientState(await sendContact(initialContactState, formData)),
+    () => setClientState({ status: "failed", errors: {}, values: {} }),
+  );
 
-  // autoFocus brings the answer into view when the page was reloaded by a submit without JS.
   if (state.status === "sent")
     return (
-      <div ref={root} className="flex h-full flex-col items-start justify-center gap-3">
-        <CircleCheck aria-hidden className="size-10 text-accent-ink" />
-        <h3 data-focus tabIndex={-1} autoFocus className="text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] font-bold leading-[1.1]">
-          {dict.sentTitle}
-        </h3>
-        <p className="max-w-[34em] text-muted-foreground">{dict.sentText}</p>
+      <div ref={root} className="h-full">
+        <Sent title={dict.sentTitle} text={dict.sentText} />
       </div>
     );
 
@@ -116,10 +85,7 @@ export function ContactForm({ lang, dict, email, needs, privacyHref, permalink }
       <form action={formAction} onSubmit={submit} noValidate aria-labelledby="contact-title" className="grid gap-4 @lg:grid-cols-2">
         <p className="text-sm text-muted-foreground @lg:col-span-2">{dict.required}</p>
         <input type="hidden" name="locale" value={lang} />
-        {/* Honeypot: off screen, out of the tab order and hidden from screen readers. */}
-        <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
-          <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
-        </div>
+        <Honeypot />
         <div className={group}>
           {label("name", dict.name)}
           <input {...field("name")} required maxLength={LIMITS.name} autoComplete="name" className={cn(inputClass, "h-12")} />
@@ -164,22 +130,14 @@ export function ContactForm({ lang, dict, email, needs, privacyHref, permalink }
         </div>
 
         {(state.status === "failed" || state.status === "limited") && (
-          <div role="alert" data-focus tabIndex={-1} autoFocus className="rounded-lg border-2 border-destructive p-4 @lg:col-span-2">
-            <p className="font-medium">{dict[state.status]}</p>
-            <a href={`mailto:${email}`} className={cn(link, "mt-1 inline-flex min-h-11 items-center break-all")}>
-              {dict.fallback.replace("{email}", email)}
-            </a>
-          </div>
+          <Failure message={dict[state.status]} fallback={dict.fallback} email={email} className="@lg:col-span-2" />
         )}
 
         <div className="@lg:col-span-2">
           <Button type="submit" size="lg" disabled={pending} className="w-full @lg:w-auto">
             {pending ? dict.sending : dict.submit}
           </Button>
-          <p className="mt-3 text-sm text-muted-foreground">{dict.privacy}</p>
-          <Link href={privacyHref} className={cn(link, "inline-flex min-h-11 items-center text-sm")}>
-            {dict.privacyLink}
-          </Link>
+          <Privacy text={dict.privacy} label={dict.privacyLink} href={privacyHref} />
         </div>
       </form>
     </div>

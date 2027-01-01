@@ -2,8 +2,9 @@
 
 import { headers } from "next/headers";
 import { after } from "next/server";
-import { clientIp, contactErrors, contactSchema, hashIp, notifyByEmail, readContact } from "./contact";
-import { HONEYPOT, initialContactState, LIMITS, OTHER_NEED, type ContactState } from "./contact-fields";
+import { formatSlot, isBookable } from "./call-slots";
+import { callSchema, clientIp, contactErrors, contactSchema, hashIp, notifyByEmail, readCall, readContact, type Lead } from "./contact";
+import { HONEYPOT, initialContactState, LIMITS, OTHER_NEED, type CallField, type CallState, type ContactState } from "./contact-fields";
 import { db } from "./db";
 import { getDictionary } from "./i18n";
 
@@ -29,19 +30,54 @@ export async function sendContact(_previous: ContactState, formData: FormData): 
   let needTitle = need === OTHER_NEED ? getDictionary(locale).contact.form.other : undefined;
   if (!needTitle) {
     const { data, error } = await db.from("services").select("title").eq("slug", need).eq("published", true).maybeSingle();
-    if (error) return failed("need lookup", error.code, state);
+    if (error) {
+      logFailure("need lookup", error.code);
+      return state("failed");
+    }
     needTitle = data?.title[locale];
     if (!needTitle) return state("invalid", { need: "required" });
   }
 
-  const ipHash = hashIp(clientIp(await headers()));
   const lead = { name, email, company: company || null, project_type: needTitle, message, locale } as const;
+  return state(await saveLead(lead, "Formulaire du site"));
+}
+
+// Same rules as sendContact: a public endpoint. No previous state, the call form needs JS.
+export async function sendCall(formData: FormData): Promise<CallState> {
+  if (!(formData instanceof FormData)) return { status: "failed", errors: {} };
+  const input = readCall(formData);
+  const locale = formData.get("locale") === "en" ? "en" : "fr";
+  const { day, time } = input;
+  // Bots get the normal success and nothing is stored.
+  if (formData.get(HONEYPOT)) return { status: "sent", errors: {}, slot: "" };
+
+  const parsed = callSchema.safeParse(input);
+  const errors: CallState["errors"] = parsed.success ? {} : contactErrors<CallField, NonNullable<CallState["errors"][CallField]>>(parsed.error);
+  if (day && time && !isBookable(day, time, new Date())) errors.day = "slot";
+  if (!parsed.success || errors.day) return { status: "invalid", errors };
+  const { name, email, phone } = parsed.data;
+
+  // Written in French whatever the visitor's language: the owner reads it in the admin.
+  const { call } = getDictionary("fr").contact;
+  const slot = formatSlot(day, time, "fr", true);
+  const message = `${call.slot.replace("{slot}", slot)}\n${call.phoneLine.replace("{phone}", phone)}`;
+  const lead = { name, email, company: null, project_type: call.need, message, locale } as const;
+  const status = await saveLead(lead, "Demande d'appel", `Nouvelle demande de ${name} : ${call.need}, ${slot}`);
+  return { status, errors: {}, slot: formatSlot(day, time, locale) };
+}
+
+// Insert, rate limit and notification, shared by both forms.
+async function saveLead(lead: Lead, source: string, subject?: string): Promise<"sent" | "limited" | "failed"> {
+  const ipHash = hashIp(clientIp(await headers()));
   const inserted = await db
     .from("leads")
-    .insert({ ...lead, source: "Formulaire du site", ip_hash: ipHash })
+    .insert({ ...lead, source, ip_hash: ipHash })
     .select("id")
     .single();
-  if (inserted.error) return failed("insert", inserted.error.code, state);
+  if (inserted.error) {
+    logFailure("insert", inserted.error.code);
+    return "failed";
+  }
 
   // Counted after the insert, so parallel submissions cannot all slip under the limit.
   const since = new Date(Date.now() - 3_600_000).toISOString();
@@ -51,15 +87,14 @@ export async function sendContact(_previous: ContactState, formData: FormData): 
   if ((recent.count ?? 0) > PER_HOUR) {
     const removed = await db.from("leads").delete().eq("id", inserted.data.id);
     if (removed.error) console.error(`Contact rate limit delete failed: ${removed.error.code}`);
-    return state("limited");
+    return "limited";
   }
 
-  after(() => notifyByEmail(lead));
-  return state("sent");
+  after(() => notifyByEmail(lead, subject));
+  return "sent";
 }
 
 // The error code only: database messages can quote the submitted values.
-function failed(step: string, code: string, state: (status: "failed") => ContactState) {
+function logFailure(step: string, code: string) {
   console.error(`Contact ${step} failed: ${code}`);
-  return state("failed");
 }

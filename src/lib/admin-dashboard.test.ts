@@ -5,7 +5,7 @@ const l = (fr: string, en = `${fr}-en`) => ({ fr, en });
 
 const content = (over: object = {}) =>
   ({
-    profile: { siret: "12345678900011", address: "1 rue X", booking_url: "https://cal.com/x", bio: l("Bio") },
+    profile: { siret: "12345678900011", address: "1 rue X", bio: l("Bio") },
     services: [{ id: "s1", title: l("Vitrine"), price_from: 990, published: true, featured: true }],
     projects: [{ id: "p1", title: l("Outil"), slug: "outil", image_path: "a.png", context: l("Pb"), published: true }],
     faqs: [],
@@ -21,7 +21,7 @@ describe("todos", () => {
     expect(todos(content())).toEqual([]);
   });
 
-  it("flags missing legal fields, booking link, price and featured offer", () => {
+  it("flags missing legal fields, price and featured offer", () => {
     const result = texts(
       content({
         profile: {},
@@ -30,7 +30,6 @@ describe("todos", () => {
     );
     expect(result).toEqual([
       "SIRET ou adresse à renseigner",
-      "Lien de réservation vide",
       "Aucune offre publiée n’est mise en avant",
       "« Auto » sans prix, affichée « Sur devis »",
     ]);

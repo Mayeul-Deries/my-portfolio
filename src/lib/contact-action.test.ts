@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { clientIp, hashIp } from "./contact";
-import { sendContact } from "./contact-action";
+import { sendCall, sendContact } from "./contact-action";
 import { HONEYPOT, initialContactState, LIMITS, OTHER_NEED } from "./contact-fields";
 
 const mocks = vi.hoisted(() => ({
@@ -120,6 +120,73 @@ it("reports a database failure without sending an email", async () => {
   expect(mocks.tasks).toEqual([]);
 });
 
+describe("call request", () => {
+  const call = (fields: Record<string, string> = {}) => {
+    const fd = new FormData();
+    const all = { name: "Ada", email: "ada@example.com", phone: "+33 6 12 34 56 78", day: "2027-01-05", time: "14:30", locale: "en" };
+    for (const [k, v] of Object.entries({ ...all, ...fields })) fd.set(k, v);
+    return sendCall(fd);
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-30T10:00:00Z") });
+    return () => {
+      vi.useRealTimers();
+    };
+  });
+
+  it("stores a French lead and puts the slot in the e-mail subject", async () => {
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    const fetch = vi.fn(async () => new Response("{}"));
+    vi.stubGlobal("fetch", fetch);
+    expect(await call()).toEqual({ status: "sent", errors: {}, slot: "Tuesday 5 January at 14:30" });
+    expect(mocks.leads).toMatchObject([
+      {
+        project_type: "Appel de 20 minutes",
+        // The dictionary uses non-breaking spaces before the colons.
+        message: expect.stringMatching(/^Créneau demandé\s: mardi 5 janvier 2027 à 14:30 \(heure de Paris\)\nTéléphone\s: \+33 6 12 34 56 78$/),
+        company: null,
+        locale: "en",
+        source: "Demande d'appel",
+        ip_hash: hashIp("203.0.113.7"),
+      },
+    ]);
+    await mocks.tasks[0]();
+    const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string).subject).toContain("mardi 5 janvier 2027 à 14:30");
+  });
+
+  it("reports each bad field and stores nothing", async () => {
+    const result = await call({ name: "", email: "nope", phone: "call me", day: "", time: "" });
+    expect(result.errors).toEqual({ name: "required", email: "email", phone: "invalid", day: "required", time: "required" });
+    for (const phone of ["12345", "1".repeat(16), "06+12345678"]) expect((await call({ phone })).errors).toEqual({ phone: "invalid" });
+    expect((await call({ phone: `1234567${" ".repeat(30)}8` })).status).toBe("sent");
+    mocks.leads = [];
+    expect((await call({ phone: "(0)".repeat(11) })).errors).toEqual({ phone: "tooLong" });
+    expect(mocks.leads).toEqual([]);
+  });
+
+  it.each([
+    ["2027-01-01", "14:30"],
+    ["2027-01-02", "14:30"],
+    ["2026-12-30", "14:30"],
+    ["2027-03-01", "14:30"],
+    ["2027-01-05", "18:00"],
+  ])("refuses the slot %s %s", async (day, time) => {
+    expect(await call({ day, time })).toEqual({ status: "invalid", errors: { day: "slot" } });
+    expect(mocks.leads).toEqual([]);
+  });
+
+  it("shares the honeypot and the hourly limit with the message form", async () => {
+    expect((await call({ [HONEYPOT]: "spam" })).status).toBe("sent");
+    expect(mocks.leads).toEqual([]);
+    for (let i = 0; i < 5; i++) await send();
+    expect((await call()).status).toBe("limited");
+    expect(mocks.leads).toHaveLength(5);
+    expect((await sendCall({} as FormData)).status).toBe("failed");
+  });
+});
+
 describe("email notification", () => {
   it("is not sent without RESEND_API_KEY", async () => {
     const fetch = vi.fn();
@@ -154,9 +221,11 @@ describe("email notification", () => {
   });
 });
 
-it("prefers the client IP headers that Vercel controls", () => {
+it("prefers the client IP header that Cloudflare controls", () => {
   const headers = new Headers({ "x-forwarded-for": "1.1.1.1, 2.2.2.2", "x-real-ip": "3.3.3.3" });
   expect(clientIp(headers)).toBe("3.3.3.3");
+  headers.set("cf-connecting-ip", "4.4.4.4");
+  expect(clientIp(headers)).toBe("4.4.4.4");
   expect(clientIp(new Headers({ "x-forwarded-for": "1.1.1.1, 2.2.2.2" }))).toBe("1.1.1.1");
   expect(clientIp(new Headers())).toBe("unknown");
 });

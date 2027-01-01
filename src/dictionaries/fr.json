@@ -134,9 +134,7 @@
   },
   "contact": {
     "title": "Parlons de votre projet.",
-    "text": "Un site à créer, une tâche qui vous prend trop de temps, une idée d'outil ? Expliquez-moi votre besoin en quelques lignes, je vous réponds sous 48 h ouvrées.",
-    "booking": "Réserver un appel",
-    "bookingNote": "20 minutes, gratuit",
+    "text": "Un site à créer, une tâche qui vous prend trop de temps, une idée d'outil ? Expliquez-moi votre besoin en quelques lignes, je vous réponds sous 48 h ouvrées.",
     "email": "Écrire un e-mail",
     "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
@@ -177,10 +175,38 @@
         }
       },
       "sentTitle": "Message envoyé, merci !",
-      "sentText": "Je vous réponds sous 48 h ouvrées.",
-      "limited": "Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure, ou écrivez-moi directement par e-mail.",
-      "failed": "Votre message n’a pas pu être envoyé. Réessayez, ou écrivez-moi directement par e-mail.",
+      "sentText": "Je vous réponds sous 48 h ouvrées.",
+      "limited": "Vous avez déjà envoyé plusieurs demandes. Réessayez dans une heure, ou écrivez-moi directement par e-mail.",
+      "failed": "Votre demande n’a pas pu être envoyée. Réessayez, ou écrivez-moi directement par e-mail.",
       "fallback": "Écrire à {email}"
+    },
+    "call": {
+      "link": "Réserver un appel",
+      "title": "Réserver un appel de 20 minutes",
+      "text": "20 minutes, gratuit et sans engagement. Je vous confirme le créneau par e-mail.",
+      "day": "Jour",
+      "time": "Heure (à Paris)",
+      "phone": "Votre téléphone",
+      "submit": "Demander ce créneau",
+      "need": "Appel de 20 minutes",
+      "slot": "Créneau demandé : {slot} (heure de Paris)",
+      "phoneLine": "Téléphone : {phone}",
+      "sentTitle": "Demande envoyée, merci !",
+      "sentText": "Vous avez demandé le créneau du {slot}. Il est réservé dès que je vous l'ai confirmé par e-mail.",
+      "errors": {
+        "day": "Choisissez un jour.",
+        "time": "Choisissez une heure.",
+        "slot": "Ce créneau n'est plus disponible. Choisissez-en un autre.",
+        "phone": "Indiquez un numéro de téléphone valide."
+      },
+      "chooseTime": "Choisissez une heure",
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant"
+    },
+    "mode": {
+      "label": "Comment voulez-vous me contacter ?",
+      "message": "Écrire un message",
+      "call": "Réserver un appel"
     }
   },
   "caseStudy": {

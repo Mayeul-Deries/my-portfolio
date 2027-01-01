@@ -247,7 +247,7 @@ describe("filterRows", () => {
 });
 
 it("keeps the profile form and the legal notice form on separate columns", () => {
-  const profileKeys = ["bio", "roles", "skills", "location", "headline", "availability_status", "booking_url", "email", "whatsapp"];
+  const profileKeys = ["bio", "roles", "skills", "location", "headline", "availability_status", "email", "whatsapp"];
   const legal = parseLegal(new FormData());
   expect(legal.success && Object.keys(legal.data).filter((key) => profileKeys.includes(key))).toEqual([]);
   const profile = parseProfile(

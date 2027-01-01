@@ -144,7 +144,6 @@ export const profileSchema = z.object({
   location: requiredLocalized,
   headline: optionalLocalized,
   availability_status: z.enum(["available", "unavailable"], { error: "Statut inconnu" }),
-  booking_url: optionalUrl,
   email: z.email({ error: "Email invalide" }),
   // Digits only, country code included: Contact builds the wa.me link from it.
   whatsapp: z.string().regex(/^\d{8,15}$/, "8 à 15 chiffres, indicatif inclus, sans + ni espaces"),
@@ -160,7 +159,6 @@ export const parseProfile = (fd: FormData) =>
     location: localized(fd, "location"),
     headline: localized(fd, "headline"),
     availability_status: text(fd, "availability_status"),
-    booking_url: optionalText(fd, "booking_url"),
     email: text(fd, "email"),
     whatsapp: text(fd, "whatsapp"),
     linkedin_url: text(fd, "linkedin_url"),

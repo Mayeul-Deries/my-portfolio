@@ -55,7 +55,6 @@ export type ProfileRow = {
   github_url: string;
   headline: Localized<string> | null;
   availability_status: AvailabilityStatus;
-  booking_url: string | null;
   // Added by 0003_admin_v2.sql: absent until the migration is applied.
   legal_name?: string | null;
   legal_status?: string | null;
@@ -163,7 +162,6 @@ export function localize({ projects, experiences, profile, services, testimonial
       roles: profile.roles[lang],
       headline: profile.headline?.[lang] || null,
       available: profile.availability_status === "available",
-      bookingUrl: profile.booking_url,
       skills: profile.skills,
       location: profile.location[lang],
       email: profile.email,

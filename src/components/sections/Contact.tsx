@@ -3,7 +3,9 @@ import { WhatsAppLink } from "@/components/customs/WhatsAppLink";
 import type { Content } from "@/lib/content";
 import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { CallForm } from "./CallForm";
 import { ContactForm } from "./ContactForm";
+import { ContactPanel } from "./ContactPanel";
 import { spanClass } from "./home";
 import { accentCard, block, card, grid, padded, wrap } from "./layout";
 
@@ -31,18 +33,13 @@ export const Contact = ({ lang, dict, profile, services }: Props) => {
               <p className="mt-5 max-w-[32em] text-pretty">{dict.text}</p>
             </div>
             <ul role="list" className="mt-auto @3xl:self-end">
-              {profile.bookingUrl && (
-                <li>
-                  <a href={profile.bookingUrl} target="_blank" rel="noopener noreferrer" className={row}>
-                    <CalendarDays aria-hidden className={icon} />
-                    <span>
-                      {dict.booking}
-                      <span className="block text-sm font-normal">{dict.bookingNote}</span>
-                    </span>
-                    {arrow}
-                  </a>
-                </li>
-              )}
+              <li>
+                <a href="#call" className={row}>
+                  <CalendarDays aria-hidden className={icon} />
+                  {dict.call.link}
+                  {arrow}
+                </a>
+              </li>
               <li>
                 <a href={`mailto:${profile.email}`} className={row}>
                   <Mail aria-hidden className={icon} />
@@ -67,15 +64,21 @@ export const Contact = ({ lang, dict, profile, services }: Props) => {
             </ul>
           </div>
         </div>
-        <div className={cn(padded, spanClass[7], "@container")}>
-          <ContactForm
-            lang={lang}
-            dict={dict.form}
-            email={profile.email}
-            needs={services.map(({ slug, title }) => ({ slug, title }))}
-            privacyHref={localePath(lang, "privacy")}
-            // No fragment on purpose: after a submit without JS, browsers ignore autofocus when the URL has one.
-            permalink={localePath(lang)}
+        <div id="call" className={cn(padded, spanClass[7], "scroll-mt-20")}>
+          <ContactPanel
+            dict={dict.mode}
+            message={
+              <ContactForm
+                lang={lang}
+                dict={dict.form}
+                email={profile.email}
+                needs={services.map(({ slug, title }) => ({ slug, title }))}
+                privacyHref={localePath(lang, "privacy")}
+                // No fragment on purpose: after a submit without JS, browsers ignore autofocus when the URL has one.
+                permalink={localePath(lang)}
+              />
+            }
+            call={<CallForm lang={lang} dict={dict} email={profile.email} privacyHref={localePath(lang, "privacy")} />}
           />
         </div>
       </div>

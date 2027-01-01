@@ -21,7 +21,7 @@ Local proximity in the Grenoble area, a developer who actually ships production 
 
 ## Operating Context
 
-- Entry point: free 20-minute discovery call (Cal.com link, optional) or contact form / WhatsApp / email; reply within 48 business hours.
+- Entry point: free 20-minute discovery call (request form with a small calendar on the site, confirmed by hand) or contact form / WhatsApp / email; reply within 48 business hours.
 - Fixed-price quotes after the call; one month of follow-up included, maintenance and hosting discussed in the quote (no recurring price shown).
 - Bilingual FR (default, `/`) and EN (`/en`).
 
