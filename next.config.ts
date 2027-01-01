@@ -4,6 +4,8 @@ import { redirects, rewrites } from "./src/lib/routes";
 
 // French lives at "/" (best URL for ranking on the name), English at "/en".
 const nextConfig: NextConfig = {
+  // Self-contained server for the Docker image.
+  output: "standalone",
   // Dev only: lets a phone open the dev server through this machine's own addresses (Wi-Fi, Tailscale).
   allowedDevOrigins: Object.values(networkInterfaces()).flatMap((list) => list?.map(({ address }) => address) ?? []),
   // Image uploads (4 MB max) go through Server Actions.

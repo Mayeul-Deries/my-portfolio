@@ -1,0 +1,29 @@
+# Deployed by Dokploy, which writes the variables of its Environment tab to .env next to this file.
+# The domains are set in Dokploy (Domains tab, service "web", port 3000).
+services:
+  web:
+    build:
+      context: .
+      # The pages are built from Supabase content: a cached build would bring back old texts.
+      no_cache: true
+      secrets:
+        - env
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - dokploy-network
+    healthcheck:
+      test:
+        ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+secrets:
+  env:
+    file: .env
+
+networks:
+  dokploy-network:
+    external: true

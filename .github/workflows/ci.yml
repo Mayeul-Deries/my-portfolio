@@ -20,4 +20,4 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      # No build here: it needs the Supabase secrets, and Vercel already builds every preview.
+      # No build here: it needs the Supabase secrets, and Dokploy builds on deploy.
