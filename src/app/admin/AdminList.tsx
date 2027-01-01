@@ -16,6 +16,8 @@ export type AdminRow = {
   detail?: React.ReactNode;
   thumb?: React.ReactNode;
   published: boolean;
+  /** Published, yet visitors cannot see it: the row has no public page. */
+  noPage?: boolean;
   featured?: boolean;
   /** Public page of a published row. */
   viewHref?: string;
@@ -140,7 +142,13 @@ export function AdminList({ title, newLabel, basePath, saved, rows, total, empty
                     {row.label}
                   </Link>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-                    <Badge variant={row.published ? "accent" : "outline"}>{row.published ? "Publié" : "Masqué"}</Badge>
+                    {row.noPage ? (
+                      <Badge variant="outline" className="border-warning text-warning">
+                        Publié, sans page
+                      </Badge>
+                    ) : (
+                      <Badge variant={row.published ? "accent" : "outline"}>{row.published ? "Publié" : "Masqué"}</Badge>
+                    )}
                     {feature && row.featured && (
                       <span className="inline-flex items-center gap-1 font-medium text-accent-ink sm:hidden">
                         <Star aria-hidden="true" className="size-3.5 fill-current" />

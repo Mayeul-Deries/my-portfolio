@@ -41,6 +41,7 @@ export default async function ProjectsAdmin({ searchParams }: Props) {
       </span>
     ),
     published: p.published,
+    noPage: p.published && !p.slug,
     featured: p.featured,
     viewHref: p.published && p.slug ? `/work/${p.slug}` : undefined,
   }));
