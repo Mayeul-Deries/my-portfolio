@@ -193,14 +193,14 @@
       "slot": "Requested time: {slot} (Paris time)",
       "phoneLine": "Phone: {phone}",
       "sentTitle": "Request sent, thank you!",
-      "sentText": "You asked for {slot}. It is booked once I have confirmed it by email.",
+      "sentSlot": "{slot} (Paris time)",
+      "sentText": "This time is booked once I have confirmed it by email.",
       "errors": {
         "day": "Pick a day.",
         "time": "Pick a time.",
         "slot": "This time is no longer available. Please pick another one.",
         "phone": "Enter a valid phone number."
       },
-      "chooseTime": "Pick a time",
       "previousMonth": "Previous month",
       "nextMonth": "Next month"
     },

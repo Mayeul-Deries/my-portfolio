@@ -60,8 +60,8 @@ it("refuses anything that cannot be booked", () => {
   // Today, a Saturday, a holiday, too far, malformed, impossible.
   for (const day of ["2026-03-04", "2026-03-07", "2026-05-01", "2026-05-04", "2026-3-5", "", "nope", "2026-02-30", "2026-13-45"])
     expect(isBookable(day, "09:00", now)).toBe(false);
-  for (const time of ["08:30", "12:15", "18:00", "9:00", ""]) expect(isBookable("2026-03-05", time, now)).toBe(false);
-  expect([TIMES.length, TIMES[0], TIMES[7], TIMES.at(-1)]).toEqual([18, "09:00", "12:30", "17:30"]);
+  for (const time of ["08:00", "12:15", "18:00", "9:00", ""]) expect(isBookable("2026-03-05", time, now)).toBe(false);
+  expect([TIMES.length, TIMES[0], TIMES.at(-1)]).toEqual([18, "09:00", "17:30"]);
 });
 
 it("writes the slot in the visitor's language", () => {

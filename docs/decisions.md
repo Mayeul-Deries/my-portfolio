@@ -55,7 +55,7 @@ Every response gets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-
 The home shows at most 4 case studies, featured first, and links to `/realisations` (`/en/work`), which lists them all, so the home stays short when projects are added from the admin. Supersedes the 6-card limit and the temporary redirects of the index URLs to the home anchor. Offers are grouped as websites / automation and tools, so prices ascend inside each group.
 
 ### 2026-12-30 — Call requests on the site instead of Cal.com
-The contact section offers a small calendar (Monday to Friday, 9:00 to 17:30, from the next day). It stores a request in `leads` and emails it; the owner confirms by hand, so two people can ask for the same slot. Rejected: Cal.com, one more account and third party for very few calls. `profile.booking_url` stays in the database, unused.
+The contact section offers a small calendar (Monday to Friday, every half hour from 9:00 to 17:30, from the next day). It stores a request in `leads` and emails it; the owner confirms by hand, so two people can ask for the same slot. Rejected: Cal.com, one more account and third party for very few calls. `profile.booking_url` stays in the database, unused.
 
 ### 2026-12-30 — One page per trade, in French only
 `src/lib/trades.ts` holds one page per line of business, linked from the footer, to answer searches such as "création site internet artisan Grenoble". Each page needs its own problems, examples and questions: near-identical pages fall under Google's doorway rule. `/mayeul-deries` targets searches for the name.

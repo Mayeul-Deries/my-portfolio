@@ -53,12 +53,15 @@ export const Honeypot = () => (
 );
 
 // autoFocus brings the answer into view when the page was reloaded by a submit without JS.
-export const Sent = ({ title, text, className }: { title: string; text: string; className?: string }) => (
+type SentProps = { title: string; detail?: string; text: string; className?: string };
+
+export const Sent = ({ title, detail, text, className }: SentProps) => (
   <div className={cn("flex h-full flex-col items-start justify-center gap-3", className)}>
     <CircleCheck aria-hidden className="size-10 text-accent-ink" />
     <h3 data-focus tabIndex={-1} autoFocus className="text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] font-bold leading-[1.1]">
       {title}
     </h3>
+    {detail && <p className="text-xl font-semibold tabular-nums first-letter:uppercase">{detail}</p>}
     <p className="max-w-[34em] text-muted-foreground">{text}</p>
   </div>
 );

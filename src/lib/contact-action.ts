@@ -13,8 +13,6 @@ const PER_HOUR = 5;
 // A public endpoint: every argument is untrusted, and the previous state is ignored altogether.
 export async function sendContact(_previous: ContactState, formData: FormData): Promise<ContactState> {
   if (!(formData instanceof FormData)) return { ...initialContactState, status: "failed" };
-  // Bots get the normal success and nothing is stored.
-  if (formData.get(HONEYPOT)) return { ...initialContactState, status: "sent" };
 
   const input = readContact(formData);
   const locale = formData.get("locale") === "en" ? "en" : "fr";
@@ -39,7 +37,7 @@ export async function sendContact(_previous: ContactState, formData: FormData): 
   }
 
   const lead = { name, email, company: company || null, project_type: needTitle, message, locale } as const;
-  return state(await saveLead(lead, "Formulaire du site"));
+  return state(await saveLead(lead, "Formulaire du site", `Nouvelle demande de ${name} : ${needTitle}`, !!formData.get(HONEYPOT)));
 }
 
 // Same rules as sendContact: a public endpoint. No previous state, the call form needs JS.
@@ -48,11 +46,11 @@ export async function sendCall(formData: FormData): Promise<CallState> {
   const input = readCall(formData);
   const locale = formData.get("locale") === "en" ? "en" : "fr";
   const { day, time } = input;
-  // Bots get the normal success and nothing is stored.
-  if (formData.get(HONEYPOT)) return { status: "sent", errors: {}, slot: "" };
 
   const parsed = callSchema.safeParse(input);
-  const errors: CallState["errors"] = parsed.success ? {} : contactErrors<CallField, NonNullable<CallState["errors"][CallField]>>(parsed.error);
+  const errors: CallState["errors"] = parsed.success
+    ? {}
+    : contactErrors<CallField, NonNullable<CallState["errors"][CallField]>>(parsed.error);
   if (day && time && !isBookable(day, time, new Date())) errors.day = "slot";
   if (!parsed.success || errors.day) return { status: "invalid", errors };
   const { name, email, phone } = parsed.data;
@@ -62,16 +60,17 @@ export async function sendCall(formData: FormData): Promise<CallState> {
   const slot = formatSlot(day, time, "fr", true);
   const message = `${call.slot.replace("{slot}", slot)}\n${call.phoneLine.replace("{phone}", phone)}`;
   const lead = { name, email, company: null, project_type: call.need, message, locale } as const;
-  const status = await saveLead(lead, "Demande d'appel", `Nouvelle demande de ${name} : ${call.need}, ${slot}`);
+  const status = await saveLead(lead, "Demande d'appel", `Nouvelle demande de ${name} : ${call.need}, ${slot}`, !!formData.get(HONEYPOT));
   return { status, errors: {}, slot: formatSlot(day, time, locale) };
 }
 
 // Insert, rate limit and notification, shared by both forms.
-async function saveLead(lead: Lead, source: string, subject?: string): Promise<"sent" | "limited" | "failed"> {
+// A filled honeypot only marks the request: a browser extension can fill it too, and a real client must never be lost.
+async function saveLead(lead: Lead, source: string, subject: string, suspect: boolean): Promise<"sent" | "limited" | "failed"> {
   const ipHash = hashIp(clientIp(await headers()));
   const inserted = await db
     .from("leads")
-    .insert({ ...lead, source, ip_hash: ipHash })
+    .insert({ ...lead, source: suspect ? `${source} (spam ?)` : source, ip_hash: ipHash })
     .select("id")
     .single();
   if (inserted.error) {
@@ -90,7 +89,7 @@ async function saveLead(lead: Lead, source: string, subject?: string): Promise<"
     return "limited";
   }
 
-  after(() => notifyByEmail(lead, subject));
+  after(() => notifyByEmail(lead, suspect ? `[Spam ?] ${subject}` : subject));
   return "sent";
 }
 

@@ -33,7 +33,11 @@ vi.mock("./db", () => ({
       }),
       select: () =>
         table === "leads"
-          ? { eq: (_: string, hash: string) => ({ gte: async () => ({ count: mocks.leads.filter((l) => l.ip_hash === hash).length, error: null }) }) }
+          ? {
+              eq: (_: string, hash: string) => ({
+                gte: async () => ({ count: mocks.leads.filter((l) => l.ip_hash === hash).length, error: null }),
+              }),
+            }
           : {
               eq: (_: string, slug: string) => ({
                 eq: () => ({
@@ -101,10 +105,10 @@ describe("validation", () => {
   });
 });
 
-it("answers success to a filled honeypot and stores nothing", async () => {
+it("keeps a request with a filled honeypot, marked as possible spam", async () => {
   expect((await send({ [HONEYPOT]: "spam" })).status).toBe("sent");
-  expect(mocks.leads).toEqual([]);
-  expect(mocks.tasks).toEqual([]);
+  expect(mocks.leads).toMatchObject([{ source: "Formulaire du site (spam ?)" }]);
+  expect(mocks.tasks).toHaveLength(1);
 });
 
 it("keeps 5 leads per hour and per IP, then refuses the 6th", async () => {
@@ -123,7 +127,7 @@ it("reports a database failure without sending an email", async () => {
 describe("call request", () => {
   const call = (fields: Record<string, string> = {}) => {
     const fd = new FormData();
-    const all = { name: "Ada", email: "ada@example.com", phone: "+33 6 12 34 56 78", day: "2027-01-05", time: "14:30", locale: "en" };
+    const all = { name: "Ada", email: "ada@example.com", phone: "+33 6 12 34 56 78", day: "2027-01-05", time: "14:00", locale: "en" };
     for (const [k, v] of Object.entries({ ...all, ...fields })) fd.set(k, v);
     return sendCall(fd);
   };
@@ -139,12 +143,14 @@ describe("call request", () => {
     vi.stubEnv("RESEND_API_KEY", "re_test");
     const fetch = vi.fn(async () => new Response("{}"));
     vi.stubGlobal("fetch", fetch);
-    expect(await call()).toEqual({ status: "sent", errors: {}, slot: "Tuesday 5 January at 14:30" });
+    expect(await call()).toEqual({ status: "sent", errors: {}, slot: "Tuesday 5 January at 14:00" });
     expect(mocks.leads).toMatchObject([
       {
         project_type: "Appel de 20 minutes",
         // The dictionary uses non-breaking spaces before the colons.
-        message: expect.stringMatching(/^Créneau demandé\s: mardi 5 janvier 2027 à 14:30 \(heure de Paris\)\nTéléphone\s: \+33 6 12 34 56 78$/),
+        message: expect.stringMatching(
+          /^Créneau demandé\s: mardi 5 janvier 2027 à 14:00 \(heure de Paris\)\nTéléphone\s: \+33 6 12 34 56 78$/,
+        ),
         company: null,
         locale: "en",
         source: "Demande d'appel",
@@ -153,7 +159,7 @@ describe("call request", () => {
     ]);
     await mocks.tasks[0]();
     const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
-    expect(JSON.parse(init.body as string).subject).toContain("mardi 5 janvier 2027 à 14:30");
+    expect(JSON.parse(init.body as string).subject).toContain("mardi 5 janvier 2027 à 14:00");
   });
 
   it("reports each bad field and stores nothing", async () => {
@@ -167,10 +173,10 @@ describe("call request", () => {
   });
 
   it.each([
-    ["2027-01-01", "14:30"],
-    ["2027-01-02", "14:30"],
-    ["2026-12-30", "14:30"],
-    ["2027-03-01", "14:30"],
+    ["2027-01-01", "14:00"],
+    ["2027-01-02", "14:00"],
+    ["2026-12-30", "14:00"],
+    ["2027-03-01", "14:00"],
     ["2027-01-05", "18:00"],
   ])("refuses the slot %s %s", async (day, time) => {
     expect(await call({ day, time })).toEqual({ status: "invalid", errors: { day: "slot" } });
@@ -178,9 +184,9 @@ describe("call request", () => {
   });
 
   it("shares the honeypot and the hourly limit with the message form", async () => {
-    expect((await call({ [HONEYPOT]: "spam" })).status).toBe("sent");
-    expect(mocks.leads).toEqual([]);
-    for (let i = 0; i < 5; i++) await send();
+    expect(await call({ [HONEYPOT]: "spam" })).toMatchObject({ status: "sent", slot: "Tuesday 5 January at 14:00" });
+    expect(mocks.leads).toMatchObject([{ source: "Demande d'appel (spam ?)" }]);
+    for (let i = 0; i < 4; i++) await send();
     expect((await call()).status).toBe("limited");
     expect(mocks.leads).toHaveLength(5);
     expect((await sendCall({} as FormData)).status).toBe("failed");

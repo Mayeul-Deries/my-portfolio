@@ -193,14 +193,14 @@
       "slot": "Créneau demandé : {slot} (heure de Paris)",
       "phoneLine": "Téléphone : {phone}",
       "sentTitle": "Demande envoyée, merci !",
-      "sentText": "Vous avez demandé le créneau du {slot}. Il est réservé dès que je vous l'ai confirmé par e-mail.",
+      "sentSlot": "{slot} (heure de Paris)",
+      "sentText": "Ce créneau est réservé dès que je vous l'ai confirmé par e-mail.",
       "errors": {
         "day": "Choisissez un jour.",
         "time": "Choisissez une heure.",
         "slot": "Ce créneau n'est plus disponible. Choisissez-en un autre.",
         "phone": "Indiquez un numéro de téléphone valide."
       },
-      "chooseTime": "Choisissez une heure",
       "previousMonth": "Mois précédent",
       "nextMonth": "Mois suivant"
     },

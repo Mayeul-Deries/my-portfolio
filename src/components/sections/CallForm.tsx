@@ -39,7 +39,7 @@ export function CallForm({ lang, dict: { form, call }, email, privacyHref }: Pro
   if (state?.status === "sent")
     return (
       <div ref={root} className="h-full">
-        <Sent title={call.sentTitle} text={call.sentText.replace("{slot}", state.slot!)} />
+        <Sent title={call.sentTitle} detail={call.sentSlot.replace("{slot}", state.slot!)} text={call.sentText} />
       </div>
     );
 
@@ -147,33 +147,28 @@ export function CallForm({ lang, dict: { form, call }, email, privacyHref }: Pro
             {error("day")}
           </div>
           <div className="flex min-w-0 flex-col gap-4">
-            <div className="flex min-w-0 flex-col">
-              <label htmlFor="call-time" className={labelClass}>
-                {call.time}
-              </label>
-              <select
-                id="call-time"
-                name="time"
-                required
-                defaultValue=""
-                disabled={!date}
-                {...invalid("time")}
-                className={cn(inputClass, "h-12 tabular-nums")}
-              >
-                <option value="" disabled>
-                  {call.chooseTime}
-                </option>
-                {TIMES.map((time) => (
-                  <option key={time}>{time}</option>
-                ))}
-              </select>
+            <div>
+              <fieldset role="radiogroup" {...invalid("time")} className="min-w-0">
+                <legend className={labelClass}>{call.time}</legend>
+                {/* Six per row: three hours each, so the 18 times take three rows. */}
+                <div className="grid grid-cols-4 gap-1 @2xs:grid-cols-6 @lg:gap-1.5">
+                  {TIMES.map((time) => (
+                    <label key={time} className={cn(cell, "border border-input text-sm has-checked:border-primary")}>
+                      <input type="radio" name="time" value={time} disabled={!date} className="sr-only" />
+                      {time}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
               {error("time")}
             </div>
             {input("name", form.name, { maxLength: LIMITS.name, autoComplete: "name" })}
-            {input("phone", call.phone, { type: "tel", maxLength: PHONE_MAX, autoComplete: "tel" })}
           </div>
         </div>
-        {input("email", form.email, { type: "email", maxLength: LIMITS.email, autoComplete: "email" })}
+        <div className="grid gap-4 @lg:grid-cols-[14.25rem_minmax(0,1fr)] @lg:gap-6">
+          {input("phone", call.phone, { type: "tel", maxLength: PHONE_MAX, autoComplete: "tel" })}
+          {input("email", form.email, { type: "email", maxLength: LIMITS.email, autoComplete: "email" })}
+        </div>
         {(state?.status === "failed" || state?.status === "limited") && (
           <Failure message={form[state.status]} fallback={form.fallback} email={email} />
         )}

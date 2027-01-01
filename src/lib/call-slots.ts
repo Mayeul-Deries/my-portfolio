@@ -1,7 +1,7 @@
 // Bookable slots of the "20-minute call" request. Shared by the form and the server action: keep it free of imports.
 // Days are "YYYY-MM-DD" strings handled at UTC midnight, so no time zone or DST can shift them.
 
-// Every 30 minutes from 09:00 to 17:30.
+// Every half hour from 09:00 to 17:30.
 export const TIMES = Array.from({ length: 18 }, (_, i) => `${String(9 + (i >> 1)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);
 
 // shortcut: fixed-date French holidays only; Easter-based ones are not handled because every request is confirmed by hand.
@@ -47,7 +47,7 @@ export function isBookable(day: string, time: string, now: Date) {
   return TIMES.includes(time) && date >= first && date <= last && iso(date) === day && isOpen(date);
 }
 
-/** "mardi 6 janvier à 14:30" / "Tuesday 6 January at 14:30", with the year on demand. */
+/** "mardi 6 janvier à 14:00" / "Tuesday 6 January at 14:00", with the year on demand. */
 export function formatSlot(day: string, time: string, locale: "fr" | "en", withYear = false) {
   const parts = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
     timeZone: "UTC",
