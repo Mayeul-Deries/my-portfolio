@@ -47,8 +47,8 @@ const copy: Localized<LegalCopy> = {
               est enregistré dans votre navigateur et ne m’est pas transmis.
             </p>
             <p>
-              L’hébergeur, {legal.host.name}, traite les données techniques de connexion (adresse IP, date, page demandée) pour servir le
-              site et le sécuriser. Il est établi aux États-Unis : ces données peuvent être transférées hors de l’Union européenne.
+              {legal.host.name}, qui diffuse ce site, traite les données techniques de connexion (adresse IP, date, page demandée) pour servir le
+              site et le sécuriser. Ce prestataire est établi aux États-Unis : ces données peuvent être transférées hors de l’Union européenne.
             </p>
           </>
         ),
@@ -102,7 +102,7 @@ const copy: Localized<LegalCopy> = {
               and is not sent to me.
             </p>
             <p>
-              The hosting provider, {legal.host.name}, processes technical connection data (IP address, date, requested page) to serve and
+              {legal.host.name}, which delivers this site, processes technical connection data (IP address, date, requested page) to serve and
               secure the site. It is based in the United States: this data may be transferred outside the European Union.
             </p>
           </>

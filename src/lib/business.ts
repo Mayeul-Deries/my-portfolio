@@ -1,11 +1,12 @@
-// Displayed as-is on the legal pages. TODO values must be filled in before the site goes live.
+// Fallbacks of the legal notice, overridden in the admin (Mentions légales).
 export const business = {
   name: "Mayeul Deries",
-  siret: "TODO",
-  address: "TODO",
+  // Null until the micro-entreprise exists: the pages then leave out the SIRET, the address, the status and the VAT note.
+  siret: null,
+  address: null,
   host: {
-    name: "Vercel Inc.",
-    address: "440 N Barranca Ave #4133, Covina, CA 91723, USA",
-    website: "https://vercel.com",
+    name: "Cloudflare, Inc.",
+    address: "101 Townsend Street, San Francisco, CA 94107, USA",
+    website: "https://www.cloudflare.com",
   },
 };

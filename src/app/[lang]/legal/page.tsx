@@ -13,14 +13,17 @@ const copy: Localized<LegalCopy> = {
         title: "Éditeur du site",
         body: (
           <>
-            <p>{name}, entrepreneur individuel sous le régime de la micro-entreprise.</p>
+            <p>
+              {name}
+              {siret && ", entrepreneur individuel sous le régime de la micro-entreprise"}.
+            </p>
             {status && <p>Statut : {status}</p>}
-            <p>SIRET : {siret}</p>
-            <p>Adresse : {address}</p>
+            {siret && <p>SIRET : {siret}</p>}
+            {address && <p>Adresse : {address}</p>}
             <p>
               E-mail : <a href={`mailto:${email}`}>{email}</a>
             </p>
-            <p>{vatNote ?? "TVA non applicable, art. 293 B du CGI."}</p>
+            {siret && <p>{vatNote ?? "TVA non applicable, art. 293 B du CGI."}</p>}
           </>
         ),
       },
@@ -29,7 +32,8 @@ const copy: Localized<LegalCopy> = {
         title: "Hébergeur",
         body: (
           <p>
-            {host.name}, {host.address}. <a href={host.website}>{host.website}</a>
+            Ce site fonctionne sur un serveur privé et il est diffusé par le réseau de {host.name}, {host.address}.{" "}
+            <a href={host.website}>{host.website}</a>
           </p>
         ),
       },
@@ -52,14 +56,17 @@ const copy: Localized<LegalCopy> = {
         title: "Publisher",
         body: (
           <>
-            <p>{name}, sole trader registered as a French micro-entreprise.</p>
+            <p>
+              {name}
+              {siret && ", sole trader registered as a French micro-entreprise"}.
+            </p>
             {status && <p>Status: {status}</p>}
-            <p>SIRET: {siret}</p>
-            <p>Address: {address}</p>
+            {siret && <p>SIRET: {siret}</p>}
+            {address && <p>Address: {address}</p>}
             <p>
               Email: <a href={`mailto:${email}`}>{email}</a>
             </p>
-            <p>{vatNote ?? "VAT not applicable, art. 293 B of the French tax code."}</p>
+            {siret && <p>{vatNote ?? "VAT not applicable, art. 293 B of the French tax code."}</p>}
           </>
         ),
       },
@@ -68,7 +75,8 @@ const copy: Localized<LegalCopy> = {
         title: "Hosting provider",
         body: (
           <p>
-            {host.name}, {host.address}. <a href={host.website}>{host.website}</a>
+            This website runs on a private server and is delivered through the network of {host.name}, {host.address}.{" "}
+            <a href={host.website}>{host.website}</a>
           </p>
         ),
       },

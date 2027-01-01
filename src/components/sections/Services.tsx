@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { groupOffers, offerSpans, priceLabel, spanClass } from "./home";
 import { block, cardTitle, grid, h2, intro, padded, wrap } from "./layout";
 
-type Props = { lang: Locale; dict: Dictionary["services"]; vat: string; services: Content["services"] };
+type Props = { lang: Locale; dict: Dictionary["services"]; vat: string | null; services: Content["services"] };
 
 export const Services = ({ lang, dict, vat, services }: Props) => {
   if (!services.length) return null;
@@ -35,7 +35,11 @@ export const Services = ({ lang, dict, vat, services }: Props) => {
                   return (
                     <li key={service.slug} className={cn(spanClass[spans[i]], "flex min-w-0")}>
                       <article
-                        className={cn(padded, "flex w-full flex-col gap-[18px]", service.featured && "border-2 border-accent-ink bg-accent")}
+                        className={cn(
+                          padded,
+                          "flex w-full flex-col gap-[18px]",
+                          service.featured && "border-2 border-accent-ink bg-accent",
+                        )}
                       >
                         <div>
                           <OfferTitle id={titleId} className={cn("text-[clamp(1.5rem,1.2rem+0.9vw,2rem)]", cardTitle)}>
@@ -45,7 +49,10 @@ export const Services = ({ lang, dict, vat, services }: Props) => {
                         </div>
                         <ul
                           role="list"
-                          className={cn("grid content-start gap-x-6 gap-y-[9px] text-[0.9375rem]", spans[i] >= 7 && "min-[720px]:grid-cols-2")}
+                          className={cn(
+                            "grid content-start gap-x-6 gap-y-[9px] text-[0.9375rem]",
+                            spans[i] >= 7 && "min-[720px]:grid-cols-2",
+                          )}
                         >
                           {service.deliverables.map((item) => (
                             <li key={item} className="flex min-w-0 items-start gap-2.5">
@@ -91,7 +98,7 @@ export const Services = ({ lang, dict, vat, services }: Props) => {
           <p>
             <strong className="font-semibold text-foreground">{dict.support}</strong> {dict.note}
           </p>
-          <p>{vat}</p>
+          {vat && <p>{vat}</p>}
         </div>
       </div>
     </section>

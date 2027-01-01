@@ -29,7 +29,7 @@ Local proximity in the Grenoble area, a developer who actually ships production 
 
 - Next.js App Router on Vercel, Supabase (Postgres + auth, server-only access), Tailwind v4 tokens, shadcn. Content lives in the DB and goes live immediately via the admin.
 - Offers (floor prices, "À partir de"): Site vitrine 990 €, Site vitrine complet 1 790 € (slug `site-vitrine-admin`; self-editing is one deliverable among others) (highlighted by style only), Automatisation & IA 600 € (on quote if complex), Application sur mesure 2 500 €.
-- VAT franchise: never write "HT"; show "TVA non applicable, art. 293 B du CGI".
+- VAT franchise: never write "HT"; show "TVA non applicable, art. 293 B du CGI", once the SIRET is filled in.
 - Undecided: micro-entreprise not created yet (SIRET/address pending, legal fields are placeholders); the site does not go live on `main` before that.
 - Preview deployments share the production database: schema changes must be additive only.
 

@@ -15,8 +15,6 @@ const link =
   "inline-flex min-h-11 min-w-11 items-center gap-2.5 rounded-md underline-offset-4 hover:text-foreground hover:underline pointer-fine:min-h-8";
 const title = "mb-1 font-semibold text-foreground";
 const icon = "size-4 shrink-0";
-// business.ts placeholders must not be published.
-const real = (value: string) => (value === "TODO" ? null : value);
 
 export const Footer = async ({ lang, dict }: Props) => {
   const content = await getContent(lang);
@@ -24,9 +22,9 @@ export const Footer = async ({ lang, dict }: Props) => {
   const line = [
     legal.name,
     legal.status,
-    real(legal.address),
-    real(legal.siret) && `SIRET ${legal.siret}`,
-    legal.vatNote ?? dict.vat,
+    legal.address,
+    legal.siret && `SIRET ${legal.siret}`,
+    legal.siret && (legal.vatNote ?? dict.vat),
   ].filter(Boolean);
   const pages = [
     { href: localePath(lang), label: dict.home },
@@ -46,7 +44,9 @@ export const Footer = async ({ lang, dict }: Props) => {
         <div
           className={cn(
             "grid gap-x-8 gap-y-10 md:grid-cols-2",
-            french ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_minmax(0,4fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]",
+            french
+              ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_minmax(0,4fr)_minmax(0,5fr)]"
+              : "lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]",
           )}
         >
           <div>

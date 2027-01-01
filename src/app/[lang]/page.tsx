@@ -23,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
   const { profile, projects, experiences, services, testimonials, faqs, legal } = await getContent(lang);
 
   // One consistent identity for Google: same name, title and profiles everywhere.
-  // No address, phone or SIRET: they are still placeholders in lib/business.ts.
+  // No address, phone or SIRET: they do not exist yet.
   const url = SITE_URL + localePath(lang);
   const image = `${SITE_URL}/mayeul-deries.jpg`;
   // Day rates are left out: they are not comparable with project prices.
@@ -53,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Locale 
         <Hero dict={dict.hero} profile={profile} hasWork={workCards(projects).length > 0} />
         <Outcomes dict={dict.outcomes} />
         <Work lang={lang} dict={dict.work} kinds={dict.kinds} projects={projects} />
-        <Services lang={lang} dict={dict.services} vat={legal.vatNote ?? dict.footer.vat} services={services} />
+        <Services lang={lang} dict={dict.services} vat={legal.siret && (legal.vatNote ?? dict.footer.vat)} services={services} />
         <Process dict={dict.process} />
         <Testimonials lang={lang} dict={dict.testimonials} testimonials={testimonials} projects={projects} />
         <About lang={lang} dict={dict.about} faq={dict.faq} profile={profile} faqs={faqs} />
