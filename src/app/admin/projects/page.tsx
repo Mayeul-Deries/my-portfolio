@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/admin";
 import { filterRows, type ListFilter } from "@/lib/admin-crud";
 import type { ProjectRow } from "@/lib/content";
 import { db, mediaUrl } from "@/lib/db";
+import { localePath } from "@/lib/routes";
 import { projectKinds } from "@/lib/schemas";
 import { AdminList } from "../AdminList";
 import { deleteProject, featureProject, moveProject, togglePublished } from "./actions";
@@ -43,7 +44,7 @@ export default async function ProjectsAdmin({ searchParams }: Props) {
     published: p.published,
     noPage: p.published && !p.slug,
     featured: p.featured,
-    viewHref: p.published && p.slug ? `/work/${p.slug}` : undefined,
+    viewHref: p.published && p.slug ? localePath("fr", "work") : undefined,
   }));
 
   return (

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { ProjectRow } from "@/lib/content";
+import { localePath } from "@/lib/routes";
 import { projectIcons, projectKinds } from "@/lib/schemas";
 import { AdminForm } from "../../AdminForm";
 import { Field, LocalizedField, Rows, Section, SelectField, SwitchField } from "../../fields";
@@ -25,7 +26,7 @@ export function ProjectForm({ action, remove, saved, project: p, imageUrl }: Pro
       action={action}
       title={title}
       back={{ href: "/admin/projects", label: "Réalisations" }}
-      viewHref={p?.published && p.slug ? `/work/${p.slug}` : undefined}
+      viewHref={p?.published && p.slug ? localePath("fr", "work") : undefined}
       saved={saved}
       remove={remove && { name: title, action: remove }}
     >
